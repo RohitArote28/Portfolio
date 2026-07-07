@@ -1,0 +1,97 @@
+// Project data -- single source of truth for all project cards
+
+export const PROJECTS = [
+  {
+    id: 'synapse',
+    slug: 'synapse',
+    title: 'SYNAPSE',
+    description:
+      'A mood-first music experience that makes discovering, sharing, and enjoying music feel more personal through AI-powered recommendations and collaborative listening.',
+    tags: ['AI Experience', 'UX Research'],
+    video: '/synapse.mp4',
+    image: null,
+    align: 'right', // text block is on the right, preview on the left
+    caseStudy: '/projects/synapse',
+  },
+  {
+    id: 'youtube',
+    slug: 'youtube-reimagined',
+    title: 'Youtube Reimagined',
+    description:
+      'Redesigned the YouTube experience by improving comment discovery, moderation, and community engagement through AI-assisted features.',
+    tags: ['AI Features', 'Product Thinking'],
+    video: '/youtube.mp4',
+    image: null,
+    align: 'left', // text block is on the left, preview on the right
+    caseStudy: '/projects/youtube-reimagined',
+  },
+  {
+    id: 'finance',
+    slug: 'finance-dashboard',
+    title: 'Flowpay Dashboard',
+    description:
+      'Designed a finance dashboard that transforms complex financial data into clear insights for budgeting, spending, and decision-making.',
+    tags: ['Dashboard Design', 'Data Visualization'],
+    video: '/flowpay.mp4',
+    image: null,
+    align: 'right',
+    caseStudy: '/projects/finance-dashboard',
+  },
+  {
+    id: 'medical',
+    slug: 'careplus',
+    title: 'Careplus',
+    description:
+      'Designed a healthcare platform that helps patients quickly find doctors, book appointments, and access essential medical information.',
+    tags: ['Responsive Design', 'Accessibility'],
+    video: '/careplus.mp4',
+    image: null,
+    align: 'left',
+    caseStudy: '/projects/careplus',
+  },
+]
+
+export const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+]
+
+export const PERSONAL = {
+  // ── YOUR PERSONAL DETAILS ──
+  name: 'Rohit Arote',
+  title: 'Product Designer',
+  headline: 'Designing thoughtful digital products that people enjoy using.',
+  subline: "I'm Rohit Arote, I design products that improve user experience through research, interaction design, and thoughtful visual systems.",
+  tagline: 'Design driven by clarity, function, and precision.',
+
+  // ── YOUR LINKS (PASTE YOUR URLs HERE) ──
+  email: 'rohitarote28@gmail.com', // <-- PASTE YOUR EMAIL HERE
+  linkedin: 'https://www.linkedin.com/in/rohit-arote-/', // <-- PASTE YOUR LINKEDIN URL HERE
+  twitter: 'https://x.com/Rohit_Arote_',
+  resumeUrl: '/Rohit_UIUX_Designer_Resume.pdf',
+}
+
+export const FOOTER_LINKS = {
+  pages: [
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/#projects' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
+  ],
+  projects: [
+    { label: 'Synapse', href: '/projects/synapse' },
+    { label: 'Reimagined Youtube', href: '/projects/youtube-reimagined' },
+    { label: 'Flowpay(Dashboard)', href: '/projects/finance-dashboard' },
+    { label: 'Careplus', href: '/projects/careplus' },
+  ],
+  connect: [
+    { label: 'Email', href: `mailto:${PERSONAL.email}` },
+    { label: 'Linkedin', href: PERSONAL.linkedin },
+    { label: 'Twitter', href: PERSONAL.twitter },
+    { label: 'Contact', href: '/contact' },
+    { label: 'Resume', href: PERSONAL.resumeUrl },
+  ],
+}
+
