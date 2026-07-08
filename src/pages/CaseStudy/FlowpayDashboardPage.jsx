@@ -35,8 +35,9 @@ export default function FlowpayDashboardPage() {
   return (
     <div className="bg-[#050508] min-h-screen text-white pt-10 pb-0 relative overflow-hidden">
       <Helmet>
-        <title>Flowpay Dashboard — Case Study | Rohit Arote</title>
-        <meta name="description" content="A finance dashboard design concept focusing on transaction clarity, forecasting, and clean visual layouts." />
+        <title>FlowPay Dashboard — Case Study | Rohit Arote</title>
+        <meta name="description" content="A comprehensive financial dashboard designed to simplify multi-currency management and automate global transfers." />
+        <link rel="preload" as="video" href="/videos/flowpay.mp4" type="video/mp4" />
       </Helmet>
 
       {/* ── 1. Hero Title Section ── */}

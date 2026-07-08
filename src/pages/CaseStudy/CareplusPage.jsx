@@ -24,6 +24,7 @@ export default function CareplusPage() {
       <Helmet>
         <title>CarePlus — Case Study | Rohit Arote</title>
         <meta name="description" content="A responsive healthcare website designed to bridge the gap between patients and medical professionals." />
+        <link rel="preload" as="video" href="/videos/careplus.mp4" type="video/mp4" />
       </Helmet>
 
       {/* ── 1. Hero Title Section ── */}

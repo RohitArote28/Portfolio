@@ -81,11 +81,12 @@ export default function YoutubeReimaginedPage() {
   return (
     <div className="bg-[#080808] min-h-screen text-white pt-32 pb-0 relative overflow-hidden">
       <Helmet>
-        <title>Youtube Reimagined Ã¢â‚¬â€  Case Study | Rohit Arote</title>
-        <meta name="description" content="A design concept exploring how comments and community interactions can be elevated on YouTube." />
+        <title>Youtube Reimagined — Case Study | Rohit Arote</title>
+        <meta name="description" content="A bold, modern redesign of YouTube focusing on minimalism, ambient modes, and unified media consumption." />
+        <link rel="preload" as="video" href="/videos/youtube.mp4" type="video/mp4" />
       </Helmet>
 
-      {/* Ã¢â€ â‚¬Ã¢â€ â‚¬ 1. Hero Title Section Ã¢â€ â‚¬Ã¢â€ â‚¬ */}
+      {/* ── 1. Hero Title Section ── */}
       <section className="pt-16 pb-8 relative">
         {/* Orange Glow */}
         <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-64 h-64 bg-orange-500/10 blur-[120px] pointer-events-none" />

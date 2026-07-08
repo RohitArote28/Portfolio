@@ -25,8 +25,9 @@ export default function SynapsePage() {
   return (
     <div className="bg-[#050508] min-h-screen">
       <Helmet>
-        <title>Synapse — Case Study | Rohit Arote</title>
-        <meta name="description" content="A next-gen music app redesign case study." />
+        <title>Synapse Music — Case Study | Rohit Arote</title>
+        <meta name="description" content="An AI-powered music streaming conceptual app focusing on collaborative listening and smart discovery." />
+        <link rel="preload" as="video" href="/videos/synapse.mp4" type="video/mp4" />
       </Helmet>
 
       {/* 1. Hero Title Section */}
