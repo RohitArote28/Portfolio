@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { RiArrowRightUpLine, RiArrowRightLine } from 'react-icons/ri'
@@ -7,7 +7,22 @@ import { PERSONAL } from '../../constants/data'
 function ImagePlaceholder({ src, alt, className = "", style = {} }) {
   const [imgError, setImgError] = useState(false)
   const [loaded, setLoaded] = useState(false)
+  const imgRef = useRef(null)
   const filename = src.replace('/', '')
+
+  useEffect(() => {
+    // Reset loaded state when source changes
+    setLoaded(false)
+    setImgError(false)
+
+    if (imgRef.current && imgRef.current.complete) {
+      setLoaded(true)
+      if (imgRef.current.parentElement) {
+        imgRef.current.parentElement.style.backgroundColor = 'transparent';
+      }
+    }
+  }, [src])
+
   return (
     <div className={`w-full h-full relative bg-[#0f0f12] flex items-center justify-center image-hover-zoom ${className}`} style={style}>
       {/* Premium minimal shimmer layout when loading */}
@@ -30,6 +45,7 @@ function ImagePlaceholder({ src, alt, className = "", style = {} }) {
 
       {!imgError && (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           decoding="async"
@@ -51,6 +67,18 @@ export default function AboutPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
+
+  const [activeCard, setActiveCard] = useState(0) // 0 = Beach Front, 1 = OG Front
+  const [isSwapping, setIsSwapping] = useState(false)
+
+  const handleCardClick = () => {
+    if (isSwapping) return
+    setIsSwapping(true)
+    setTimeout(() => {
+      setActiveCard(prev => (prev === 0 ? 1 : 0))
+      setIsSwapping(false)
+    }, 280) // swap depth half-way through the 550ms transition
+  }
 
   const focusAreas = [
     { num: '01', title: 'UX Research & Product Strategy' },
@@ -172,22 +200,57 @@ export default function AboutPage() {
         <div className="container max-w-[1000px]">
           <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1.5fr] gap-12 md:gap-16 items-start">
 
-            {/* Image Column */}
+            {/* Image Column: Interactive Stacked Cards */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col gap-3"
+              className="flex flex-col gap-4 relative"
             >
-              <div className="w-full aspect-[4/5] rounded-2xl border border-white/10 overflow-hidden bg-[#121212] group relative">
-                <ImagePlaceholder
-                  src="/about_beach.png"
-                  alt={`${PERSONAL.name} near the water`}
-                />
+              {/* Stacked Container */}
+              <div
+                onClick={handleCardClick}
+                className="relative w-full aspect-[4/5] group cursor-pointer z-10 select-none pb-4"
+              >
+                {/* Card 1 (Beach Image) */}
+                <div
+                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl ${activeCard === 0
+                    ? isSwapping
+                      ? "-translate-x-[110%] -rotate-[8deg] z-30 opacity-70 scale-95"
+                      : "translate-x-0 translate-y-0 rotate-0 z-20 group-hover:translate-x-[6px] group-hover:translate-y-[6px] group-hover:rotate-[2deg]"
+                    : "translate-x-[8px] translate-y-[8px] rotate-[4deg] z-10 group-hover:-translate-x-6 group-hover:-translate-y-12 group-hover:-rotate-[5deg]"
+                    }`}
+                >
+                  <ImagePlaceholder
+                    src="/about_beach.jpg"
+                    alt={`${PERSONAL.name} near the water`}
+                  />
+                  {/* Subtle Gloss Highlights */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/10 pointer-events-none z-30" />
+                </div>
+
+                {/* Card 2 (OG Image / Portfolio Mockup) */}
+                <div
+                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl ${activeCard === 1
+                    ? isSwapping
+                      ? "-translate-x-[110%] -rotate-[8deg] z-30 opacity-70 scale-95"
+                      : "translate-x-0 translate-y-0 rotate-0 z-20 group-hover:translate-x-[6px] group-hover:translate-y-[6px] group-hover:rotate-[2deg]"
+                    : "translate-x-[8px] translate-y-[8px] rotate-[4deg] z-10 group-hover:-translate-x-6 group-hover:-translate-y-12 group-hover:-rotate-[5deg]"
+                    }`}
+                >
+                  <ImagePlaceholder
+                    src="/about_secondary.jpg"
+                    alt="Rohit Arote secondary profile display"
+                  />
+                  {/* Subtle Gloss Highlights */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/10 pointer-events-none z-30" />
+                </div>
+
               </div>
-              <p className="text-[13px] italic text-[#52525b] tracking-wide pl-1 mt-1">
-                outside of work, I love spending time near the water
+
+              <p className="text-[13px] italic text-[#52525b] tracking-wide pl-1 mt-2">
+                Click cards to cycle: {activeCard === 0 ? "outside of work, I love spending time near the water" : "designing premium & high performance digital products"}
               </p>
             </motion.div>
 

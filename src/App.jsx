@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { AnimatePresence } from 'framer-motion'
+import { Analytics } from '@vercel/analytics/react'
 import MainLayout from './layouts/MainLayout'
 import PageTransition from './components/ui/PageTransition/PageTransition'
 
@@ -52,6 +53,7 @@ export default function App() {
     <HelmetProvider>
       <BrowserRouter>
         <AppRoutes />
+        <Analytics />
       </BrowserRouter>
     </HelmetProvider>
   )
