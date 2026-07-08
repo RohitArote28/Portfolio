@@ -43,15 +43,7 @@ export default function FlowpayDesignSection() {
             className="w-full rounded-3xl overflow-hidden border border-white/5 relative bg-[#121214] image-hover-zoom"
           >
             {/* The actual image tag (it will fail silently or show a broken icon until added, but we put the placeholder behind it) */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
-              <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span className="text-[15px] font-medium text-white/70">Missing Image</span>
-              <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-                Save your image as <strong className="text-white font-semibold">flowpay-dashboard-ui.png</strong> in the <strong className="text-white font-semibold">public</strong> folder to display it here.
-              </span>
-            </div>
+            <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
 
             {/* Image (will overlay the placeholder when it exists) */}
             <img
@@ -107,15 +99,7 @@ export default function FlowpayDesignSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="w-full rounded-3xl overflow-hidden border border-white/5 relative bg-[#121214] image-hover-zoom"
           >
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
-              <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span className="text-[15px] font-medium text-white/70">Missing Image</span>
-              <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-                Save your image as <strong className="text-white font-semibold">flowpay-budget-management.png</strong> in the <strong className="text-white font-semibold">public</strong> folder to display it here.
-              </span>
-            </div>
+            <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
 
             <img
               src="/flowpay-budget-management.png"
@@ -159,15 +143,7 @@ export default function FlowpayDesignSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="w-full rounded-3xl overflow-hidden border border-white/5 relative bg-[#121214] image-hover-zoom"
           >
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
-              <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span className="text-[15px] font-medium text-white/70">Missing Image</span>
-              <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-                Save your image as <strong className="text-white font-semibold">flowpay-transaction-management.png</strong> in the <strong className="text-white font-semibold">public</strong> folder to display it here.
-              </span>
-            </div>
+            <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
             <img src="/flowpay-transaction-management.png" alt="FlowPay Transaction Management" className="w-full h-auto min-h-[400px] object-cover relative z-10" onError={(e) => { e.target.style.opacity = '0'; }} onLoad={(e) => { e.target.style.opacity = '1'; e.target.style.minHeight = 'auto'; }} />
           </motion.div>
 
@@ -204,15 +180,7 @@ export default function FlowpayDesignSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="w-full rounded-[24px] overflow-hidden border border-white/5 relative bg-[#121214] image-hover-zoom"
           >
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0" style={{ borderRadius: '24px' }}>
-              <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span className="text-[15px] font-medium text-white/70">Missing Image</span>
-              <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-                Save your image as <strong className="text-white font-semibold">flowpay-themes.png</strong> in the <strong className="text-white font-semibold">public</strong> folder to display it here.
-              </span>
-            </div>
+            <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
             <img
               src="/flowpay-themes.png"
               alt="FlowPay Themes"
