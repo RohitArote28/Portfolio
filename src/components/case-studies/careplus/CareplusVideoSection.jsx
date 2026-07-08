@@ -40,7 +40,7 @@ export default function CareplusVideoSection() {
               onError={() => setVideoError(true)}
               onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}
             >
-              <source src="/careplus.mp4" type="video/mp4" />
+              <source src="/videos/careplus.mp4" type="video/mp4" />
             </video>
           )}
         </motion.div>

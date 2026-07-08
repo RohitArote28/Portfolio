@@ -173,7 +173,7 @@ export default function YoutubeReimaginedPage() {
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}
               >
-                <source src="/youtube.mp4" type="video/mp4" />
+                <source src="/videos/youtube.mp4" type="video/mp4" />
               </video>
             )}
           </div>

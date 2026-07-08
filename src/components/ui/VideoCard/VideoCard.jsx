@@ -66,10 +66,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '' }) {
               onCanPlay={handleLoaded}
               onError={handleError}
               style={{ display: error ? 'none' : 'block' }}
-              className={`
-                absolute inset-0 h-full w-full object-cover
-                transition-opacity duration-300
-              `}
+              className="absolute inset-0 h-full w-full object-cover"
               aria-label={alt}
             >
               <source src={videoSrc} type="video/mp4" />

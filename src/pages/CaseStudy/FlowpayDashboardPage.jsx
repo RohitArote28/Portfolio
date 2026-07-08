@@ -108,7 +108,7 @@ export default function FlowpayDashboardPage() {
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}
               >
-                <source src="/flowpay.mp4" type="video/mp4" />
+                <source src="/videos/flowpay.mp4" type="video/mp4" />
               </video>
             )}
           </div>

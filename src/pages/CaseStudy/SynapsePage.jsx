@@ -107,7 +107,7 @@ export default function SynapsePage() {
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}
               >
-                <source src="/synapse.mp4" type="video/mp4" />
+                <source src="/videos/synapse.mp4" type="video/mp4" />
               </video>
             )}
           </div>

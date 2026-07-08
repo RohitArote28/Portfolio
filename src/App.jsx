@@ -52,7 +52,7 @@ export default function App() {
   useEffect(() => {
     // Prefetch all case study videos during idle time to make load speeds ultra-fast
     const prefetchVideos = () => {
-      const videos = ['/synapse.mp4', '/youtube.mp4', '/flowpay.mp4', '/careplus.mp4']
+      const videos = ['/videos/synapse.mp4', '/videos/youtube.mp4', '/videos/flowpay.mp4', '/videos/careplus.mp4']
       const fragment = document.createDocumentFragment()
 
       videos.forEach(src => {
