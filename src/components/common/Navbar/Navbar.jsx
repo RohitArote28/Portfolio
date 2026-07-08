@@ -111,7 +111,7 @@ export default function Navbar() {
             exit="exit"
             role="dialog"
             aria-modal="true"
-            className="fixed inset-0 z-40 bg-background-default/95 backdrop-blur-xl flex flex-col pt-24 px-6 pb-12"
+            className="fixed inset-0 z-40 bg-background-default/80 backdrop-blur-lg flex flex-col pt-24 px-6 pb-12"
           >
             <ul className="flex flex-col gap-2 list-none flex-1">
               {NAV_LINKS.map((link, i) => (

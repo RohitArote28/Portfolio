@@ -1,65 +1,79 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { RiArrowRightLine } from 'react-icons/ri'
 import { motion } from 'framer-motion'
 
 function ImagePlaceholder({ src, alt, className = "", style = {}, noBorder = false, noRadius = false, customRadius = null }) {
+  const [imgError, setImgError] = useState(false)
+  const [loaded, setLoaded] = useState(false)
   const filename = src.replace('/', '')
   return (
     <div
-      className={`w-full min-h-[300px] md:min-h-[500px] overflow-hidden relative bg-[#121214] flex items-center justify-center image-hover-zoom ${className}`}
+      className={`w-full min-h-[300px] md:min-h-[500px] overflow-hidden relative bg-[#0f0f12] flex items-center justify-center image-hover-zoom ${className}`}
       style={{
         borderRadius: customRadius !== null ? customRadius : (noRadius ? '0px' : '16px'),
         border: noBorder ? 'none' : '1px solid rgba(255, 255, 255, 0.05)',
         ...style
       }}
     >
-      <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0" style={{ borderRadius: customRadius !== null ? customRadius : (noRadius ? '0px' : '16px') }}>
-        <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-        <span className="text-[15px] font-medium text-white/70">Missing Image</span>
-        <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-          Save your image as <strong className="text-white font-semibold">{filename}</strong> in the <strong className="text-white font-semibold">public</strong> folder.
-        </span>
-      </div>
+      {/* Premium minimal shimmer layout when loading */}
+      {!loaded && !imgError && (
+        <div className="absolute inset-0 bg-gradient-to-r from-[#121214] via-[#1c1c22] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+      )}
 
-      <img
-        src={src}
-        alt={alt}
-        className="max-w-full max-h-[70vh] md:max-h-[800px] w-auto h-auto object-contain relative z-10 transition-opacity duration-300 opacity-0"
-        onError={(e) => { e.target.style.opacity = '0'; }}
-        onLoad={(e) => {
-          e.target.style.opacity = '1';
-          if (e.target.previousElementSibling) {
-            e.target.previousElementSibling.style.display = 'none';
-          }
-          if (e.target.parentElement) {
-            e.target.parentElement.style.width = 'fit-content';
-            e.target.parentElement.style.margin = '0 auto';
-            e.target.parentElement.style.minHeight = 'auto';
-            e.target.parentElement.style.backgroundColor = 'transparent';
-            if (noBorder) {
-              e.target.parentElement.style.border = 'none';
-              e.target.parentElement.style.borderColor = 'transparent';
-            } else {
-              e.target.parentElement.style.borderColor = 'transparent';
-              e.target.parentElement.style.border = 'none';
+      {/* Missing Image Placeholder (Visible only on error) */}
+      {imgError && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0" style={{ borderRadius: customRadius !== null ? customRadius : (noRadius ? '0px' : '16px') }}>
+          <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span className="text-[15px] font-medium text-white/70">Missing Image</span>
+          <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
+            Save your image as <strong className="text-white font-semibold">{filename}</strong> in the <strong className="text-white font-semibold">public</strong> folder.
+          </span>
+        </div>
+      )}
+
+      {!imgError && (
+        <img
+          src={src}
+          alt={alt}
+          className={`max-w-full max-h-[70vh] md:max-h-[800px] w-auto h-auto object-contain relative z-10 transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          onError={() => setImgError(true)}
+          onLoad={(e) => {
+            setLoaded(true)
+            if (e.target.parentElement) {
+              e.target.parentElement.style.width = 'fit-content';
+              e.target.parentElement.style.margin = '0 auto';
+              e.target.parentElement.style.minHeight = 'auto';
+              e.target.parentElement.style.backgroundColor = 'transparent';
+              if (noBorder) {
+                e.target.parentElement.style.border = 'none';
+                e.target.parentElement.style.borderColor = 'transparent';
+              } else {
+                e.target.parentElement.style.borderColor = 'transparent';
+                e.target.parentElement.style.border = 'none';
+              }
+              if (customRadius !== null) {
+                e.target.parentElement.style.borderRadius = customRadius;
+              } else if (noRadius) {
+                e.target.parentElement.style.borderRadius = '0px';
+              }
             }
-            if (customRadius !== null) {
-              e.target.parentElement.style.borderRadius = customRadius;
-            } else if (noRadius) {
-              e.target.parentElement.style.borderRadius = '0px';
-            }
-          }
-        }}
-      />
+          }}
+        />
+      )}
     </div>
   )
 }
 
 export default function YoutubeReimaginedPage() {
+  const [videoError, setVideoError] = useState(false)
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
 
   const cards = [
     { num: '01', title: "Intelligent content ranking", text: "Bubble up insightful comments using NLP content parsing, bypassing generic top comments." },
@@ -79,11 +93,11 @@ export default function YoutubeReimaginedPage() {
   return (
     <div className="bg-[#080808] min-h-screen text-white pt-32 pb-0 relative overflow-hidden">
       <Helmet>
-        <title>Youtube Reimagined Ã¢â‚¬â€ Case Study | Rohit Arote</title>
+        <title>Youtube Reimagined Ã¢â‚¬â€  Case Study | Rohit Arote</title>
         <meta name="description" content="A design concept exploring how comments and community interactions can be elevated on YouTube." />
       </Helmet>
 
-      {/* Ã¢â€â‚¬Ã¢â€â‚¬ 1. Hero Title Section Ã¢â€â‚¬Ã¢â€â‚¬ */}
+      {/* Ã¢â€ â‚¬Ã¢â€ â‚¬ 1. Hero Title Section Ã¢â€ â‚¬Ã¢â€ â‚¬ */}
       <section className="pt-16 pb-8 relative">
         {/* Orange Glow */}
         <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-64 h-64 bg-orange-500/10 blur-[120px] pointer-events-none" />
@@ -136,29 +150,33 @@ export default function YoutubeReimaginedPage() {
       <section className="py-12">
         <div className="container max-w-[1000px]">
           <div className="w-full bg-[#121212] rounded-2xl border border-white/10 overflow-hidden relative shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
-            {/* Missing Video Placeholder */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
-              <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              <span className="text-[15px] font-medium text-white/70">Missing Video</span>
-              <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-                Save your video as <strong className="text-white font-semibold">youtube.mp4</strong> in the <strong className="text-white font-semibold">public</strong> folder to display it here.
-              </span>
-            </div>
+            {videoError && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
+                <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span className="text-[15px] font-medium text-white/70">Missing Video</span>
+                <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
+                  Save your video as <strong className="text-white font-semibold">youtube.mp4</strong> in the <strong className="text-white font-semibold">public</strong> folder to display it here.
+                </span>
+              </div>
+            )}
 
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
-              onError={(e) => { e.target.style.opacity = '0'; }}
-              onCanPlay={(e) => { e.target.style.opacity = '1'; e.target.parentElement.style.minHeight = 'auto'; }}
-            >
-              <source src="/youtube.mp4" type="video/mp4" />
-            </video>
+            {!videoError && (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                poster="/youtube-final-ui-mock.png"
+                className="w-full h-auto object-cover relative z-10"
+                onError={() => setVideoError(true)}
+                onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}
+              >
+                <source src="/youtube.mp4" type="video/mp4" />
+              </video>
+            )}
           </div>
         </div>
       </section>

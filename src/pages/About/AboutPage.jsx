@@ -1,38 +1,47 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { RiArrowRightUpLine, RiArrowRightLine } from 'react-icons/ri'
 import { PERSONAL } from '../../constants/data'
 
 function ImagePlaceholder({ src, alt, className = "", style = {} }) {
+  const [imgError, setImgError] = useState(false)
+  const [loaded, setLoaded] = useState(false)
   const filename = src.replace('/', '')
   return (
-    <div className={`w-full h-full relative bg-[#121214] flex items-center justify-center image-hover-zoom ${className}`} style={style}>
-      <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
-        <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-        <span className="text-[15px] font-medium text-white/70">Missing Image</span>
-        <span className="text-[13px] opacity-75 mt-2 max-w-[200px]">
-          Save as <strong className="text-white font-semibold">{filename}</strong> in <strong className="text-white font-semibold">public</strong> folder.
-        </span>
-      </div>
+    <div className={`w-full h-full relative bg-[#0f0f12] flex items-center justify-center image-hover-zoom ${className}`} style={style}>
+      {/* Premium minimal shimmer layout when loading */}
+      {!loaded && !imgError && (
+        <div className="absolute inset-0 bg-gradient-to-r from-[#121214] via-[#1c1c22] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+      )}
 
-      <img
-        src={src}
-        alt={alt}
-        className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0 group-hover:scale-105"
-        onError={(e) => { e.target.style.opacity = '0'; }}
-        onLoad={(e) => {
-          e.target.style.opacity = '1';
-          if (e.target.previousElementSibling) {
-            e.target.previousElementSibling.style.display = 'none';
-          }
-          if (e.target.parentElement) {
-            e.target.parentElement.style.backgroundColor = 'transparent';
-          }
-        }}
-      />
+      {/* Missing Image Placeholder (Visible only on error) */}
+      {imgError && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
+          <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span className="text-[15px] font-medium text-white/70">Missing Image</span>
+          <span className="text-[13px] opacity-75 mt-2 max-w-[200px]">
+            Save as <strong className="text-white font-semibold">{filename}</strong> in <strong className="text-white font-semibold">public</strong> folder.
+          </span>
+        </div>
+      )}
+
+      {!imgError && (
+        <img
+          src={src}
+          alt={alt}
+          className={`w-full h-full object-cover relative z-10 transition-opacity duration-300 group-hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          onError={() => setImgError(true)}
+          onLoad={(e) => {
+            setLoaded(true)
+            if (e.target.parentElement) {
+              e.target.parentElement.style.backgroundColor = 'transparent';
+            }
+          }}
+        />
+      )}
     </div>
   )
 }
@@ -193,7 +202,7 @@ export default function AboutPage() {
                 Hello
               </span>
               <p className="text-[14px] leading-[1.65] text-[#d4d4d8]">
-                I'm {PERSONAL.name.split(' ')[0]}, a self-taught Product Designer and Computer Engineering student passionate about solving real-world problems through thoughtful design.
+                I'm {PERSONAL.name.split(' ')[0]}, a self-taught UI/UX Designer and Computer Engineering student passionate about solving real-world problems through thoughtful design.
               </p>
               <p className="text-[14px] leading-[1.65] text-[#d4d4d8]">
                 Over the past few years, I've focused on building complete product experiences — from understanding users and defining product strategy to designing polished interfaces and reusable design systems. Every project has helped me strengthen my ability to balance user needs with business goals.

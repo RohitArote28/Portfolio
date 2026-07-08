@@ -102,7 +102,7 @@ function ProjectRow({ project, isLast }) {
       </div>
 
       {/* Mobile single-column */}
-      <div className="flex flex-col gap-8 py-16 md:hidden relative z-10">
+      <div className="flex flex-col gap-6 pt-0 pb-12 md:hidden relative z-10">
         <ProjectPreview project={project} />
         <ProjectText project={project} fromLeft={false} />
       </div>
@@ -125,18 +125,12 @@ export default function ProjectsSection() {
   })
 
   return (
-    <section id="projects" ref={containerRef} aria-labelledby="projects-heading" className="py-24 relative overflow-hidden">
+    <section id="projects" ref={containerRef} aria-labelledby="projects-heading" className="pt-6 pb-24 md:py-24 relative overflow-hidden">
 
-      {/* Scattered Tech Grid Background */}
+      {/* Scattered Tech Grid Background with Travel/Ripple Light Effect */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
         style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(139, 92, 246, 0.15) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(139, 92, 246, 0.15) 1px, transparent 1px)
-          `,
-          backgroundSize: '100px 100px',
-          backgroundPosition: 'center top',
           maskImage: `
             radial-gradient(ellipse at 20% 15%, black 0%, transparent 20%),
             radial-gradient(ellipse at 85% 45%, black 0%, transparent 25%),
@@ -150,7 +144,78 @@ export default function ProjectsSection() {
             radial-gradient(ellipse at 75% 90%, black 0%, transparent 20%)
           `
         }}
-      />
+      >
+        {/* Inner Masked Grid — Masks everything inside by the 1px grid lines */}
+        <div
+          className="absolute inset-0"
+          style={{
+            maskImage: `
+              linear-gradient(to right, rgba(255, 255, 255, 1) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(255, 255, 255, 1) 1px, transparent 1px)
+            `,
+            WebkitMaskImage: `
+              linear-gradient(to right, rgba(255, 255, 255, 1) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(255, 255, 255, 1) 1px, transparent 1px)
+            `,
+            maskSize: '100px 100px',
+            WebkitMaskSize: '100px 100px',
+            maskPosition: 'center top',
+            WebkitMaskPosition: 'center top',
+          }}
+        >
+          {/* Permanent Purple Grid Lines */}
+          <div
+            className="absolute inset-0 bg-[#8b5cf6]"
+            style={{
+              opacity: 0.10
+            }}
+          />
+
+          {/* Glowing Ripple Travel Waves (confined only to the grid lines) */}
+          <div className="absolute inset-0 overflow-hidden">
+            {/* Ripple Wave 1 — Golden */}
+            <div
+              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#fbbf24] to-transparent blur-[3px]"
+              style={{
+                width: '800px',
+                height: '800px',
+                animation: 'rippleGold 10s infinite cubic-bezier(0.16, 1, 0.3, 1)',
+                animationDelay: '0s',
+              }}
+            />
+            {/* Ripple Wave 2 — Golden */}
+            <div
+              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#fbbf24] to-transparent blur-[3px]"
+              style={{
+                width: '800px',
+                height: '800px',
+                animation: 'rippleGold 10s infinite cubic-bezier(0.16, 1, 0.3, 1)',
+                animationDelay: '2.5s',
+              }}
+            />
+            {/* Ripple Wave 3 — Golden */}
+            <div
+              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#fbbf24] to-transparent blur-[3px]"
+              style={{
+                width: '800px',
+                height: '800px',
+                animation: 'rippleGold 10s infinite cubic-bezier(0.16, 1, 0.3, 1)',
+                animationDelay: '5s',
+              }}
+            />
+            {/* Ripple Wave 4 — Golden */}
+            <div
+              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#fbbf24] to-transparent blur-[3px]"
+              style={{
+                width: '800px',
+                height: '800px',
+                animation: 'rippleGold 10s infinite cubic-bezier(0.16, 1, 0.3, 1)',
+                animationDelay: '7.5s',
+              }}
+            />
+          </div>
+        </div>
+      </div>
 
       {/* Background Lines Wrapper */}
       <div className="absolute top-0 bottom-0 left-0 right-0 pointer-events-none overflow-hidden">

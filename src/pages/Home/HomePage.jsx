@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
-import HeroSection     from '../../components/sections/Hero/HeroSection'
+import HeroSection from '../../components/sections/Hero/HeroSection'
 import ProjectsSection from '../../components/sections/Projects/ProjectsSection'
-import { PERSONAL }    from '../../constants/data'
+import { PERSONAL } from '../../constants/data'
 
 /**
  * HomePage
@@ -13,17 +13,21 @@ export default function HomePage() {
   return (
     <>
       <Helmet>
-        <title>{PERSONAL.name} — Product Designer & UX Strategist</title>
+        <title>Rohit Arote | UI/UX & Product Designer Portfolio</title>
         <meta
           name="description"
-          content="Portfolio of Rohit Arote — a product designer who brings digital ideas to life with design and strategy."
+          content="Explore the portfolio of Rohit Arote, a UI/UX and Product Designer creating intuitive digital experiences, interaction design, case studies, and modern web interfaces."
         />
-        <meta property="og:title"       content={`${PERSONAL.name} — Portfolio`} />
-        <meta property="og:description" content="Bringing digital ideas to life with design and strategy." />
-        <meta property="og:type"        content="website" />
-        <meta name="twitter:card"       content="summary_large_image" />
-        <meta name="twitter:title"      content={`${PERSONAL.name} — Portfolio`} />
-        <link rel="canonical"           href="https://rohitarote.com" />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Rohit Arote | UI/UX & Product Designer Portfolio" />
+        <meta property="og:description" content="Explore the portfolio of Rohit Arote, a UI/UX and Product Designer creating intuitive digital experiences, interaction design, case studies, and modern web interfaces." />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://rohitarote.in/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Rohit Arote | UI/UX Designer" />
+        <meta name="twitter:description" content="Premium UI/UX Portfolio" />
+        <meta name="twitter:image" content="https://rohitarote.in/og-image.jpg" />
+        <link rel="canonical" href="https://rohitarote.in/" />
       </Helmet>
 
       <HeroSection />

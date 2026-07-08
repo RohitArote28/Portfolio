@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { RiArrowRightLine } from 'react-icons/ri'
@@ -10,6 +10,11 @@ import FlowpaySuccessSection from '../../components/case-studies/flowpay/Flowpay
 import FlowpayNextStepsSection from '../../components/case-studies/flowpay/FlowpayNextStepsSection'
 
 export default function FlowpayDashboardPage() {
+  const [videoError, setVideoError] = useState(false)
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
 
   const cards = [
     { num: '01', title: "Unified account balance", text: "Aggregate multiple banking API accounts into a single real-time clean balance sheet view." },
@@ -80,29 +85,33 @@ export default function FlowpayDashboardPage() {
       <section className="py-12">
         <div className="container max-w-[1000px]">
           <div className="w-full bg-[#121212] rounded-2xl border border-white/10 overflow-hidden relative shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
-            {/* Missing Video Placeholder */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
-              <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              <span className="text-[15px] font-medium text-white/70">Missing Video</span>
-              <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-                Save your video as <strong className="text-white font-semibold">flowpay.mp4</strong> in the <strong className="text-white font-semibold">public</strong> folder to display it here.
-              </span>
-            </div>
+            {videoError && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
+                <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span className="text-[15px] font-medium text-white/70">Missing Video</span>
+                <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
+                  Save your video as <strong className="text-white font-semibold">flowpay.mp4</strong> in the <strong className="text-white font-semibold">public</strong> folder to display it here.
+                </span>
+              </div>
+            )}
 
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
-              onError={(e) => { e.target.style.opacity = '0'; }}
-              onCanPlay={(e) => { e.target.style.opacity = '1'; e.target.parentElement.style.minHeight = 'auto'; }}
-            >
-              <source src="/flowpay.mp4" type="video/mp4" />
-            </video>
+            {!videoError && (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                poster="/flowpay-final-ui.png"
+                className="w-full h-auto object-cover relative z-10"
+                onError={() => setVideoError(true)}
+                onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}
+              >
+                <source src="/flowpay.mp4" type="video/mp4" />
+              </video>
+            )}
           </div>
         </div>
       </section>

@@ -114,7 +114,7 @@ export default function HeroSection() {
     <section
       ref={containerRef}
       aria-label="Hero introduction"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden pt-24 pb-16"
+      className="relative flex min-h-[85vh] md:min-h-screen flex-col justify-center overflow-hidden pt-24 pb-4 md:pb-16"
     >
       {/* ── Rotating Purple Globe ── */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ top: '-4%' }}>
