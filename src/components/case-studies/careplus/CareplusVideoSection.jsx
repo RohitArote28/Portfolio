@@ -36,7 +36,6 @@ export default function CareplusVideoSection() {
               muted
               playsInline
               preload="auto"
-              poster="/careplus-final-ui.png"
               className="w-full h-auto object-cover relative z-10"
               onError={() => setVideoError(true)}
               onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}

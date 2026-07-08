@@ -169,7 +169,6 @@ export default function YoutubeReimaginedPage() {
                 muted
                 playsInline
                 preload="auto"
-                poster="/youtube-final-ui-mock.png"
                 className="w-full h-auto object-cover relative z-10"
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}

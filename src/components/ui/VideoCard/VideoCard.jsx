@@ -38,7 +38,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '' }) {
       }}
     >
       {/* Aspect ratio container — 16:10 */}
-      <div ref={containerRef} className="relative aspect-[16/10] w-full">
+      <div ref={containerRef} className="relative aspect-[16/10] w-full bg-[#121214]">
 
         {/* Missing Video Placeholder / Skeleton (Only displayed on error) */}
         {error && (
@@ -62,7 +62,6 @@ export default function VideoCard({ videoSrc, poster, alt, className = '' }) {
               loop
               playsInline
               preload="auto"
-              poster={poster}
               onLoadedMetadata={handleLoaded}
               onCanPlay={handleLoaded}
               onError={handleError}

@@ -104,7 +104,6 @@ export default function FlowpayDashboardPage() {
                 muted
                 playsInline
                 preload="auto"
-                poster="/flowpay-final-ui.png"
                 className="w-full h-auto object-cover relative z-10"
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}

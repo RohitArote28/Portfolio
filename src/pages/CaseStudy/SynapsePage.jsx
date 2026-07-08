@@ -103,7 +103,6 @@ export default function SynapsePage() {
                 muted
                 playsInline
                 preload="auto"
-                poster="/synapse-splash.png"
                 className="w-full h-auto object-cover relative z-10"
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}
