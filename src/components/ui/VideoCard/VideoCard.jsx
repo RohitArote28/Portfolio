@@ -46,6 +46,11 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
       {/* Aspect ratio container — 16:10 */}
       <div ref={containerRef} className="relative aspect-[16/10] w-full bg-[#121214]">
 
+        {/* Shimmer Loading Skeleton */}
+        {!loaded && !error && (
+          <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+        )}
+
         {videoSrc && shouldLoadVideo && !error ? (
           <>
             <video

@@ -11,6 +11,7 @@ import FlowpayNextStepsSection from '../../components/case-studies/flowpay/Flowp
 
 export default function FlowpayDashboardPage() {
   const [videoError, setVideoError] = useState(false)
+  const [videoLoaded, setVideoLoaded] = useState(false)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -85,6 +86,12 @@ export default function FlowpayDashboardPage() {
       <section className="py-12">
         <div className="container max-w-[1000px]">
           <div className="w-full bg-[#121212] rounded-2xl border border-white/10 overflow-hidden relative shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
+
+            {/* Shimmer Loading Skeleton */}
+            {!videoLoaded && !videoError && (
+              <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+            )}
+
             {!videoError && (
               <video
                 autoPlay
@@ -92,9 +99,12 @@ export default function FlowpayDashboardPage() {
                 muted
                 playsInline
                 preload="auto"
-                className="w-full h-auto object-cover relative z-10"
+                className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
-                onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}
+                onLoadedData={(e) => { 
+                  setVideoLoaded(true);
+                  e.currentTarget.parentElement.style.minHeight = 'auto'; 
+                }}
               >
                 <source src="/videos/flowpay.mp4" type="video/mp4" />
               </video>

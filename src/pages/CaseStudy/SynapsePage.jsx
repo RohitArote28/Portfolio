@@ -16,6 +16,7 @@ import NextStepsSection from '../../components/case-studies/synapse/NextStepsSec
 
 export default function SynapsePage() {
   const [videoError, setVideoError] = useState(false)
+  const [videoLoaded, setVideoLoaded] = useState(false)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -84,6 +85,12 @@ export default function SynapsePage() {
         <div className="container max-w-5xl relative">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-accent-purple/10 via-pink-500/10 to-blue-500/10 blur-[120px] pointer-events-none" />
           <div className="w-full bg-[#121212] rounded-2xl border border-white/10 overflow-hidden relative z-10 shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
+
+            {/* Shimmer Loading Skeleton */}
+            {!videoLoaded && !videoError && (
+              <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+            )}
+
             {!videoError && (
               <video
                 autoPlay
@@ -91,9 +98,12 @@ export default function SynapsePage() {
                 muted
                 playsInline
                 preload="auto"
-                className="w-full h-auto object-cover relative z-10"
+                className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
-                onLoadedData={(e) => { e.currentTarget.parentElement.style.minHeight = 'auto'; }}
+                onLoadedData={(e) => { 
+                  setVideoLoaded(true);
+                  e.currentTarget.parentElement.style.minHeight = 'auto'; 
+                }}
               >
                 <source src="/videos/synapse.mp4" type="video/mp4" />
               </video>
