@@ -60,7 +60,6 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               loop
               playsInline
               preload="auto"
-              poster={poster}
               onLoadedMetadata={handleLoaded}
               onCanPlay={handleLoaded}
               onError={handleError}
