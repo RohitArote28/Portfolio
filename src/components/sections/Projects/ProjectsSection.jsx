@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import VideoCard from '../../ui/VideoCard/VideoCard'
 import Tag from '../../ui/Tag/Tag'
@@ -48,7 +48,7 @@ function ProjectText({ project, fromLeft }) {
 
 
 /* ── Project preview block ── */
-function ProjectPreview({ project }) {
+function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -61,13 +61,16 @@ function ProjectPreview({ project }) {
         videoSrc={project.video}
         poster={project.image}
         alt={project.title}
+        shouldLoadVideo={shouldLoadVideo}
+        onLoadComplete={onLoadComplete}
       />
     </motion.div>
   )
 }
 
+
 /* ── Single project row ── */
-function ProjectRow({ project, isLast }) {
+function ProjectRow({ project, isLast, shouldLoadVideo, onLoadComplete }) {
   const textOnRight = project.align === 'right'
 
   return (
@@ -78,7 +81,7 @@ function ProjectRow({ project, isLast }) {
         {/* Left column */}
         <div>
           {textOnRight
-            ? <ProjectPreview project={project} />
+            ? <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
             : <ProjectText project={project} fromLeft={true} />
           }
         </div>
@@ -96,14 +99,14 @@ function ProjectRow({ project, isLast }) {
         <div>
           {textOnRight
             ? <ProjectText project={project} fromLeft={false} />
-            : <ProjectPreview project={project} />
+            : <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
           }
         </div>
       </div>
 
       {/* Mobile single-column */}
       <div className="flex flex-col gap-6 pt-0 pb-12 md:hidden relative z-10">
-        <ProjectPreview project={project} />
+        <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
         <ProjectText project={project} fromLeft={false} />
       </div>
     </div>
@@ -112,6 +115,14 @@ function ProjectRow({ project, isLast }) {
 
 export default function ProjectsSection() {
   const containerRef = useRef(null)
+  const [activeLoadIndex, setActiveLoadIndex] = useState(0)
+
+  const handleVideoLoaded = (index) => {
+    if (index === activeLoadIndex) {
+      setActiveLoadIndex(prev => prev + 1)
+    }
+  }
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start center", "end center"]
@@ -127,10 +138,16 @@ export default function ProjectsSection() {
   return (
     <section id="projects" ref={containerRef} aria-labelledby="projects-heading" className="pt-6 pb-24 md:py-24 relative overflow-hidden">
 
-      {/* Scattered Tech Grid Background with Travel/Ripple Light Effect */}
+      {/* Scattered Tech Grid Background */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
         style={{
+          backgroundImage: `
+            linear-gradient(to right, rgba(139, 92, 246, 0.10) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(139, 92, 246, 0.10) 1px, transparent 1px)
+          `,
+          backgroundSize: '100px 100px',
+          backgroundPosition: 'center top',
           maskImage: `
             radial-gradient(ellipse at 20% 15%, black 0%, transparent 20%),
             radial-gradient(ellipse at 85% 45%, black 0%, transparent 25%),
@@ -144,78 +161,7 @@ export default function ProjectsSection() {
             radial-gradient(ellipse at 75% 90%, black 0%, transparent 20%)
           `
         }}
-      >
-        {/* Inner Masked Grid — Masks everything inside by the 1px grid lines */}
-        <div
-          className="absolute inset-0"
-          style={{
-            maskImage: `
-              linear-gradient(to right, rgba(255, 255, 255, 1) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255, 255, 255, 1) 1px, transparent 1px)
-            `,
-            WebkitMaskImage: `
-              linear-gradient(to right, rgba(255, 255, 255, 1) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255, 255, 255, 1) 1px, transparent 1px)
-            `,
-            maskSize: '100px 100px',
-            WebkitMaskSize: '100px 100px',
-            maskPosition: 'center top',
-            WebkitMaskPosition: 'center top',
-          }}
-        >
-          {/* Permanent Purple Grid Lines */}
-          <div
-            className="absolute inset-0 bg-[#8b5cf6]"
-            style={{
-              opacity: 0.10
-            }}
-          />
-
-          {/* Glowing Ripple Travel Waves (confined only to the grid lines) */}
-          <div className="absolute inset-0 overflow-hidden">
-            {/* Ripple Wave 1 — Golden */}
-            <div
-              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#fbbf24] to-transparent blur-[3px]"
-              style={{
-                width: '800px',
-                height: '800px',
-                animation: 'rippleGold 10s infinite cubic-bezier(0.16, 1, 0.3, 1)',
-                animationDelay: '0s',
-              }}
-            />
-            {/* Ripple Wave 2 — Golden */}
-            <div
-              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#fbbf24] to-transparent blur-[3px]"
-              style={{
-                width: '800px',
-                height: '800px',
-                animation: 'rippleGold 10s infinite cubic-bezier(0.16, 1, 0.3, 1)',
-                animationDelay: '2.5s',
-              }}
-            />
-            {/* Ripple Wave 3 — Golden */}
-            <div
-              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#fbbf24] to-transparent blur-[3px]"
-              style={{
-                width: '800px',
-                height: '800px',
-                animation: 'rippleGold 10s infinite cubic-bezier(0.16, 1, 0.3, 1)',
-                animationDelay: '5s',
-              }}
-            />
-            {/* Ripple Wave 4 — Golden */}
-            <div
-              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#fbbf24] to-transparent blur-[3px]"
-              style={{
-                width: '800px',
-                height: '800px',
-                animation: 'rippleGold 10s infinite cubic-bezier(0.16, 1, 0.3, 1)',
-                animationDelay: '7.5s',
-              }}
-            />
-          </div>
-        </div>
-      </div>
+      />
 
       {/* Background Lines Wrapper */}
       <div className="absolute top-0 bottom-0 left-0 right-0 pointer-events-none overflow-hidden">
@@ -239,7 +185,13 @@ export default function ProjectsSection() {
         </h2>
         <div className="flex flex-col gap-0">
           {PROJECTS.map((project, index) => (
-            <ProjectRow key={project.id} project={project} isLast={index === PROJECTS.length - 1} />
+            <ProjectRow
+              key={project.id}
+              project={project}
+              isLast={index === PROJECTS.length - 1}
+              shouldLoadVideo={index <= activeLoadIndex}
+              onLoadComplete={() => handleVideoLoaded(index)}
+            />
           ))}
         </div>
       </div>

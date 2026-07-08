@@ -1,7 +1,7 @@
 import { useRef, useState, useCallback, useEffect } from 'react'
 import { motion } from 'framer-motion'
 
-export default function VideoCard({ videoSrc, poster, alt, className = '' }) {
+export default function VideoCard({ videoSrc, poster, alt, className = '', shouldLoadVideo = true, onLoadComplete }) {
   const videoRef = useRef(null)
   const containerRef = useRef(null)
   const [loaded, setLoaded] = useState(false)
@@ -9,19 +9,25 @@ export default function VideoCard({ videoSrc, poster, alt, className = '' }) {
 
   // Ensure video starts playing immediately on mount
   useEffect(() => {
-    if (videoSrc && videoRef.current) {
+    if (videoSrc && videoRef.current && shouldLoadVideo) {
       videoRef.current.play().catch(() => { })
     }
-  }, [videoSrc])
+  }, [videoSrc, shouldLoadVideo])
 
   const handleLoaded = useCallback(() => {
     setLoaded(true)
     setError(false)
-  }, [])
+    if (onLoadComplete) {
+      onLoadComplete()
+    }
+  }, [onLoadComplete])
 
   const handleError = useCallback(() => {
     setError(true)
-  }, [])
+    if (onLoadComplete) {
+      onLoadComplete()
+    }
+  }, [onLoadComplete])
 
   return (
     <motion.div
@@ -53,7 +59,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '' }) {
           </div>
         )}
 
-        {videoSrc ? (
+        {videoSrc && shouldLoadVideo ? (
           <>
             <video
               ref={videoRef}
@@ -81,7 +87,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '' }) {
               "
             />
           </>
-        ) : poster ? (
+        ) : !videoSrc && poster ? (
           /* Render the mockup image */
           <img
             src={poster}
@@ -90,8 +96,8 @@ export default function VideoCard({ videoSrc, poster, alt, className = '' }) {
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
-          /* Premium fallback placeholder */
-          <PlaceholderPreview label={alt} />
+          /* Simple gray background placeholder */
+          <div className="absolute inset-0 bg-[#121214]" />
         )}
 
         {/* Corner glow on hover */}
