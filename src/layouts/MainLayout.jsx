@@ -26,10 +26,49 @@ export default function MainLayout({ children }) {
 
   // Smooth out the progress bar movement using a spring
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 120,
+    stiffness: 100,
     damping: 30,
     restDelta: 0.001
   })
+
+  // Global optimizer to enforce async image decoding and lazy loading on all images.
+  // Optimizes paint routines and prevents frame drop stutters globally, especially on mobile.
+  useEffect(() => {
+    const optimizeImageNode = (node) => {
+      if (node.nodeName === 'IMG') {
+        if (!node.hasAttribute('decoding')) {
+          node.setAttribute('decoding', 'async');
+        }
+        if (!node.hasAttribute('loading') && !node.classList.contains('no-lazy')) {
+          node.setAttribute('loading', 'lazy');
+        }
+      }
+    };
+
+    const optimizeSubtree = (root) => {
+      if (root.nodeName === 'IMG') {
+        optimizeImageNode(root);
+      } else if (root.getElementsByTagName) {
+        const imgs = root.getElementsByTagName('img');
+        for (let i = 0; i < imgs.length; i++) {
+          optimizeImageNode(imgs[i]);
+        }
+      }
+    };
+
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => optimizeSubtree(node));
+      });
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    // Initial check for server-rendered or static images
+    optimizeSubtree(document.body);
+
+    return () => observer.disconnect();
+  }, []);
 
   // Global click observer to capture email triggers and copy to clipboard
   useEffect(() => {
@@ -53,13 +92,11 @@ export default function MainLayout({ children }) {
 
   return (
     <>
-      {/* Thin scroll progress indicator bar (disabled on home screen) */}
-      {!isHome && (
-        <motion.div
-          className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#8b5cf6] origin-left z-[9999] shadow-[0_0_8px_rgba(139,92,246,0.5)] pointer-events-none"
-          style={{ scaleX }}
-        />
-      )}
+      {/* Thin scroll progress indicator bar */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#8b5cf6] origin-left z-[9999] shadow-[0_0_8px_rgba(139,92,246,0.5)] pointer-events-none"
+        style={{ scaleX }}
+      />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="outline-none">
         {children}

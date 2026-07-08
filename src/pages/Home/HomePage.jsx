@@ -23,6 +23,10 @@ export default function HomePage() {
         <meta property="og:description" content="Explore the portfolio of Rohit Arote, a UI/UX and Product Designer creating intuitive digital experiences, interaction design, case studies, and modern web interfaces." />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://rohitarote.in/og-image.jpg" />
+        <meta property="og:image:secure_url" content="https://rohitarote.in/og-image.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Rohit Arote | UI/UX Designer" />
         <meta name="twitter:description" content="Premium UI/UX Portfolio" />

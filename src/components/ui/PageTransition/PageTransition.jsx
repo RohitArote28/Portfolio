@@ -13,6 +13,7 @@ export default function PageTransition({ children }) {
             initial="initial"
             animate="animate"
             exit="exit"
+            style={{ willChange: 'transform, opacity' }}
         >
             {children}
         </motion.div>

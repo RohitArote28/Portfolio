@@ -32,6 +32,7 @@ function ImagePlaceholder({ src, alt, className = "", style = {} }) {
         <img
           src={src}
           alt={alt}
+          decoding="async"
           className={`w-full h-full object-cover relative z-10 transition-opacity duration-300 group-hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
           onError={() => setImgError(true)}
           onLoad={(e) => {

@@ -11,6 +11,11 @@ export function useLenis() {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
+    // Only initialize smooth scroll container on desktop devices (width >= 768px) for native mobile scroll physics
+    if (window.innerWidth < 768) {
+      return
+    }
+
     const lenis = new Lenis({
       lerp: 0.085, // Premium inertia, highly responsive and buttery-smooth
       smoothWheel: true,
@@ -36,31 +41,40 @@ export function useLenis() {
 
   // Handle route change & hash change
   useEffect(() => {
-    if (!lenisRef.current) return
+    if (lenisRef.current) {
+      if (hash) {
+        const targetId = hash.substring(1)
+        let attempts = 0
 
-    if (hash) {
-      const targetId = hash.substring(1)
-      let attempts = 0
+        const checkAndScroll = () => {
+          const el = document.getElementById(targetId)
+          if (el) {
+            setTimeout(() => {
+              if (lenisRef.current) {
+                lenisRef.current.scrollTo(el, { offset: 0, immediate: false })
+              }
+            }, 50)
+          } else if (attempts < 30) {
+            attempts++
+            setTimeout(checkAndScroll, 50)
+          }
+        }
 
-      const checkAndScroll = () => {
+        checkAndScroll()
+      } else {
+        lenisRef.current.scrollTo(0, { immediate: true })
+      }
+    } else {
+      // Fallback for native mobile scroll response
+      if (hash) {
+        const targetId = hash.substring(1)
         const el = document.getElementById(targetId)
         if (el) {
-          // Small extra delay to ensure the page translation animations are in place
-          setTimeout(() => {
-            if (lenisRef.current) {
-              lenisRef.current.scrollTo(el, { offset: 0, immediate: false })
-            }
-          }, 50)
-        } else if (attempts < 30) { // Retry for up to 1.5 seconds (30 * 50ms)
-          attempts++
-          setTimeout(checkAndScroll, 50)
+          el.scrollIntoView({ behavior: 'smooth' })
         }
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       }
-
-      checkAndScroll()
-    } else {
-      // Instantly scroll to top whenever the route changes (and no hash)
-      lenisRef.current.scrollTo(0, { immediate: true })
     }
   }, [pathname, hash])
 

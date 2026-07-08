@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { AnimatePresence } from 'framer-motion'
@@ -49,41 +48,6 @@ function AppRoutes() {
  * App — Router & Provider shell.
  */
 export default function App() {
-  useEffect(() => {
-    // Prefetch all case study videos during idle time to make load speeds ultra-fast
-    const prefetchVideos = () => {
-      const videos = ['/videos/synapse.mp4', '/videos/youtube.mp4', '/videos/flowpay.mp4', '/videos/careplus.mp4']
-      const fragment = document.createDocumentFragment()
-
-      videos.forEach(src => {
-        // Double check if already prefetched
-        if (document.querySelector(`link[href="${src}"]`)) return
-        const link = document.createElement('link')
-        link.rel = 'prefetch'
-        link.href = src
-        link.as = 'video'
-        link.type = 'video/mp4'
-        fragment.appendChild(link)
-      })
-
-      document.head.appendChild(fragment)
-    }
-
-    // Run when browser is idle to prevent blocking the critical path
-    if (window.requestIdleCallback) {
-      window.requestIdleCallback(() => prefetchVideos())
-    } else {
-      const handleIdle = () => {
-        setTimeout(prefetchVideos, 1500)
-      }
-      if (document.readyState === 'complete') {
-        handleIdle()
-      } else {
-        window.addEventListener('load', handleIdle, { once: true })
-      }
-    }
-  }, [])
-
   return (
     <HelmetProvider>
       <BrowserRouter>
