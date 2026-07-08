@@ -84,18 +84,6 @@ export default function SynapsePage() {
         <div className="container max-w-5xl relative">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-accent-purple/10 via-pink-500/10 to-blue-500/10 blur-[120px] pointer-events-none" />
           <div className="w-full bg-[#121212] rounded-2xl border border-white/10 overflow-hidden relative z-10 shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
-            {videoError && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
-                <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span className="text-[15px] font-medium text-white/70">Missing Video</span>
-                <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-                  Save your video as <strong className="text-white font-semibold">synapse.mp4</strong> in the <strong className="text-white font-semibold">public</strong> folder to display it here.
-                </span>
-              </div>
-            )}
-
             {!videoError && (
               <video
                 autoPlay

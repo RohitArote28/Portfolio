@@ -22,19 +22,6 @@ function ImagePlaceholder({ src, alt, className = "", style = {}, noBorder = fal
         <div className="absolute inset-0 bg-gradient-to-r from-[#121214] via-[#1c1c22] to-[#121214] bg-[length:200%_100%] animate-pulse" />
       )}
 
-      {/* Missing Image Placeholder (Visible only on error) */}
-      {imgError && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0" style={{ borderRadius: customRadius !== null ? customRadius : (noRadius ? '0px' : '16px') }}>
-          <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span className="text-[15px] font-medium text-white/70">Missing Image</span>
-          <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-            Save your image as <strong className="text-white font-semibold">{filename}</strong> in the <strong className="text-white font-semibold">public</strong> folder.
-          </span>
-        </div>
-      )}
-
       {!imgError && (
         <img
           src={src}
@@ -150,18 +137,6 @@ export default function YoutubeReimaginedPage() {
       <section className="py-12">
         <div className="container max-w-[1000px]">
           <div className="w-full bg-[#121212] rounded-2xl border border-white/10 overflow-hidden relative shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
-            {videoError && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
-                <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span className="text-[15px] font-medium text-white/70">Missing Video</span>
-                <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-                  Save your video as <strong className="text-white font-semibold">youtube.mp4</strong> in the <strong className="text-white font-semibold">public</strong> folder to display it here.
-                </span>
-              </div>
-            )}
-
             {!videoError && (
               <video
                 autoPlay
@@ -664,16 +639,6 @@ export default function YoutubeReimaginedPage() {
           {/* Final UI Image Placeholder without Carousel Arrows */}
           <div className="w-full flex items-center justify-center mt-12 mx-auto">
             <div className="w-full min-h-[400px] md:min-h-[600px] rounded-2xl overflow-hidden border border-white/5 relative bg-[#121214]">
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-6 z-0">
-                <svg className="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                <span className="text-[15px] font-medium text-white/70">Missing Image</span>
-                <span className="text-[13px] opacity-75 mt-2 max-w-[300px]">
-                  Save your image as <strong className="text-white font-semibold">youtube-final-ui-mock.png</strong> in the <strong className="text-white font-semibold">public</strong> folder.
-                </span>
-              </div>
-
               <img
                 src="/youtube-final-ui-mock.png"
                 alt="Youtube Final UI"
