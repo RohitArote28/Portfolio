@@ -46,20 +46,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
       {/* Aspect ratio container — 16:10 */}
       <div ref={containerRef} className="relative aspect-[16/10] w-full bg-[#121214]">
 
-        {/* Missing Video Placeholder / Skeleton (Only displayed on error) */}
-        {error && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#18181b] text-white/40 text-center p-4 z-20">
-            <svg className="w-10 h-10 mb-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            <span className="text-[13px] font-medium text-white/70">Missing Video</span>
-            <span className="text-[11px] opacity-75 mt-1 max-w-[200px]">
-              Save <strong className="text-white font-semibold">{videoSrc ? videoSrc.replace('/', '') : poster?.replace('/', '')}</strong> in the public folder.
-            </span>
-          </div>
-        )}
-
-        {videoSrc && shouldLoadVideo ? (
+        {videoSrc && shouldLoadVideo && !error ? (
           <>
             <video
               ref={videoRef}
@@ -68,10 +55,10 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               loop
               playsInline
               preload="auto"
+              poster={poster}
               onLoadedMetadata={handleLoaded}
               onCanPlay={handleLoaded}
               onError={handleError}
-              style={{ display: error ? 'none' : 'block' }}
               className="absolute inset-0 h-full w-full object-cover"
               aria-label={alt}
             >
@@ -87,7 +74,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               "
             />
           </>
-        ) : !videoSrc && poster ? (
+        ) : poster ? (
           /* Render the mockup image */
           <img
             src={poster}
