@@ -14,6 +14,18 @@ import SynapseFinalSection from '../../components/case-studies/synapse/SynapseFi
 import MeasuringSuccessSection from '../../components/case-studies/synapse/MeasuringSuccessSection'
 import NextStepsSection from '../../components/case-studies/synapse/NextStepsSection'
 
+import CaseStudyDots from '../../components/ui/CaseStudyDots/CaseStudyDots'
+
+const synapseSections = [
+  { id: 'research', label: 'Research' },
+  { id: 'define', label: 'Define' },
+  { id: 'design', label: 'Design' },
+  { id: 'testing', label: 'Testing' },
+  { id: 'final-ui', label: 'Final UI' },
+  { id: 'success', label: 'Measuring Success' },
+  { id: 'next-steps', label: 'Next Steps' }
+]
+
 export default function SynapsePage() {
   const [videoError, setVideoError] = useState(false)
   const [videoLoaded, setVideoLoaded] = useState(false)
@@ -24,6 +36,7 @@ export default function SynapsePage() {
 
   return (
     <div className="bg-[#050508] min-h-screen">
+      <CaseStudyDots sections={synapseSections} accentColor="#9A82D6" />
       <Helmet>
         <title>Synapse Music — Case Study | Rohit Arote</title>
         <meta name="description" content="An AI-powered music streaming conceptual app focusing on collaborative listening and smart discovery." />
@@ -101,9 +114,9 @@ export default function SynapsePage() {
                 preload="auto"
                 className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
-                onLoadedData={(e) => { 
+                onLoadedData={(e) => {
                   setVideoLoaded(true);
-                  e.currentTarget.parentElement.style.minHeight = 'auto'; 
+                  e.currentTarget.parentElement.style.minHeight = 'auto';
                 }}
               >
                 <source src="/videos/synapse.mp4" type="video/mp4" />
@@ -114,25 +127,39 @@ export default function SynapsePage() {
       </section>
 
       {/* 3.5 Research Section */}
-      <ResearchSection />
+      <div id="research">
+        <ResearchSection />
+      </div>
 
       {/* 3.6 Define Section */}
-      <DefineSection />
+      <div id="define">
+        <DefineSection />
+      </div>
 
       {/* 3.7 Design Section */}
-      <DesignSection />
+      <div id="design">
+        <DesignSection />
+      </div>
 
       {/* 4. Testing Section */}
-      <TestingSection />
+      <div id="testing">
+        <TestingSection />
+      </div>
 
       {/* 5. Final UI Section */}
-      <SynapseFinalSection />
+      <div id="final-ui">
+        <SynapseFinalSection />
+      </div>
 
       {/* 6. Measuring Success Section */}
-      <MeasuringSuccessSection />
+      <div id="success">
+        <MeasuringSuccessSection />
+      </div>
 
       {/* 7. Next Steps Section */}
-      <NextStepsSection />
+      <div id="next-steps">
+        <NextStepsSection />
+      </div>
 
       {/* 8. Conclusion & Up Next */}
       <section className="py-24 border-t border-white/5 bg-[#030305]">

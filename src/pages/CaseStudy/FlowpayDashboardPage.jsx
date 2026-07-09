@@ -9,6 +9,17 @@ import FlowpayFinalSection from '../../components/case-studies/flowpay/FlowpayFi
 import FlowpaySuccessSection from '../../components/case-studies/flowpay/FlowpaySuccessSection'
 import FlowpayNextStepsSection from '../../components/case-studies/flowpay/FlowpayNextStepsSection'
 
+import CaseStudyDots from '../../components/ui/CaseStudyDots/CaseStudyDots'
+
+const flowpaySections = [
+  { id: 'research', label: 'Design Goals' },
+  { id: 'define', label: 'Define' },
+  { id: 'design', label: 'Design' },
+  { id: 'final-ui', label: 'Final UI' },
+  { id: 'success', label: 'Measuring Success' },
+  { id: 'next-steps', label: 'Next Steps' }
+]
+
 export default function FlowpayDashboardPage() {
   const [videoError, setVideoError] = useState(false)
   const [videoLoaded, setVideoLoaded] = useState(false)
@@ -34,6 +45,7 @@ export default function FlowpayDashboardPage() {
 
   return (
     <div className="bg-[#050508] min-h-screen text-white pt-10 pb-0 relative overflow-hidden">
+      <CaseStudyDots sections={flowpaySections} accentColor="#7B61FF" />
       <Helmet>
         <title>FlowPay Dashboard — Case Study | Rohit Arote</title>
         <meta name="description" content="A comprehensive financial dashboard designed to simplify multi-currency management and automate global transfers." />
@@ -102,9 +114,9 @@ export default function FlowpayDashboardPage() {
                 preload="auto"
                 className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
-                onLoadedData={(e) => { 
+                onLoadedData={(e) => {
                   setVideoLoaded(true);
-                  e.currentTarget.parentElement.style.minHeight = 'auto'; 
+                  e.currentTarget.parentElement.style.minHeight = 'auto';
                 }}
               >
                 <source src="/videos/flowpay.mp4" type="video/mp4" />
@@ -114,23 +126,35 @@ export default function FlowpayDashboardPage() {
         </div>
       </section>
 
-      {/* ── 4. Design Goals ── */}
-      <FlowpayGoalsSection />
+      {/* ── 4. Design Goals (as Research) ── */}
+      <div id="research">
+        <FlowpayGoalsSection />
+      </div>
 
       {/* ── 5. Define ── */}
-      <FlowpayDefineSection />
+      <div id="define">
+        <FlowpayDefineSection />
+      </div>
 
       {/* ── 6. Design ── */}
-      <FlowpayDesignSection />
+      <div id="design">
+        <FlowpayDesignSection />
+      </div>
 
       {/* ── 7. Final UI ── */}
-      <FlowpayFinalSection />
+      <div id="final-ui">
+        <FlowpayFinalSection />
+      </div>
 
       {/* ── 8. Measuring Success ── */}
-      <FlowpaySuccessSection />
+      <div id="success">
+        <FlowpaySuccessSection />
+      </div>
 
       {/* ── 9. Next Steps ── */}
-      <FlowpayNextStepsSection />
+      <div id="next-steps">
+        <FlowpayNextStepsSection />
+      </div>
 
       {/* ── 10. Up Next Navigation Footer ── */}
       <section className="py-24 border-t border-white/5 bg-[#050505]">

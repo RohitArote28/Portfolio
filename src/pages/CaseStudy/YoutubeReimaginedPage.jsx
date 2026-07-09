@@ -3,6 +3,17 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { RiArrowRightLine } from 'react-icons/ri'
 import { motion } from 'framer-motion'
+import CaseStudyDots from '../../components/ui/CaseStudyDots/CaseStudyDots'
+
+const youtubeSections = [
+  { id: 'research', label: 'Research' },
+  { id: 'define', label: 'Define' },
+  { id: 'design', label: 'Design' },
+  { id: 'testing', label: 'Testing' },
+  { id: 'final-ui', label: 'Final UI' },
+  { id: 'success', label: 'Measuring Success' },
+  { id: 'next-steps', label: 'Next Steps' }
+]
 
 function ImagePlaceholder({ src, alt, className = "", style = {}, noBorder = false, noRadius = false, customRadius = null }) {
   const [imgError, setImgError] = useState(false)
@@ -80,6 +91,7 @@ export default function YoutubeReimaginedPage() {
 
   return (
     <div className="bg-[#080808] min-h-screen text-white pt-32 pb-0 relative overflow-hidden">
+      <CaseStudyDots sections={youtubeSections} accentColor="#f87171" />
       <Helmet>
         <title>Youtube Reimagined — Case Study | Rohit Arote</title>
         <meta name="description" content="A bold, modern redesign of YouTube focusing on minimalism, ambient modes, and unified media consumption." />
@@ -154,9 +166,9 @@ export default function YoutubeReimaginedPage() {
                 preload="auto"
                 className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
-                onLoadedData={(e) => { 
+                onLoadedData={(e) => {
                   setVideoLoaded(true);
-                  e.currentTarget.parentElement.style.minHeight = 'auto'; 
+                  e.currentTarget.parentElement.style.minHeight = 'auto';
                 }}
               >
                 <source src="/videos/youtube.mp4" type="video/mp4" />
@@ -167,7 +179,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ Research Section Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section className="py-16 md:py-24 border-t border-white/5">
+      <section id="research" className="py-16 md:py-24 border-t border-white/5">
         <div className="container max-w-[1150px]">
 
           {/* Header */}
@@ -346,7 +358,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ Define Section Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section className="py-16 md:py-24 border-t border-white/5 bg-[#080808]">
+      <section id="define" className="py-16 md:py-24 border-t border-white/5 bg-[#080808]">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
@@ -512,7 +524,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ 03 Design Intro Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section className="py-16 md:py-24 border-t border-white/5">
+      <section id="design" className="py-16 md:py-24 border-t border-white/5">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
@@ -589,7 +601,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ 04 Testing Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section className="py-16 md:py-24 border-t border-white/5 bg-[#0a0a0c]/30">
+      <section id="testing" className="py-16 md:py-24 border-t border-white/5 bg-[#0a0a0c]/30">
         <div className="container max-w-[1200px]">
 
           {/* Header */}
@@ -635,7 +647,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ 05 Final UI Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section className="py-16 md:py-24 border-t border-white/5 bg-[#0a0a0a]">
+      <section id="final-ui" className="py-16 md:py-24 border-t border-white/5 bg-[#0a0a0a]">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
@@ -650,7 +662,7 @@ export default function YoutubeReimaginedPage() {
           {/* Final UI Image Placeholder without Carousel Arrows */}
           <div className="w-full flex items-center justify-center mt-12 mx-auto">
             <div className="w-full min-h-[400px] md:min-h-[600px] rounded-2xl overflow-hidden border border-white/5 relative bg-[#121214]">
-              
+
               {/* Shimmer Loading Skeleton */}
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
 
@@ -680,7 +692,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ 06 Measuring success Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section className="py-16 md:py-24 border-t border-white/5 bg-[#0a0a0c]/50">
+      <section id="success" className="py-16 md:py-24 border-t border-white/5 bg-[#0a0a0c]/50">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
@@ -719,7 +731,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ 07 Next steps Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section className="py-16 md:py-24 border-t border-white/5 bg-[#080808]">
+      <section id="next-steps" className="py-16 md:py-24 border-t border-white/5 bg-[#080808]">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
