@@ -207,7 +207,7 @@ export default function AboutPage() {
               >
                 {/* Card 1 (Beach Image) */}
                 <div
-                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl ${activeCard === 0
+                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${activeCard === 0
                     ? isSwapping
                       ? "-translate-x-[110%] -rotate-[8deg] z-30 opacity-70 scale-95"
                       : "translate-x-0 translate-y-0 rotate-0 z-20 group-hover:translate-x-[6px] group-hover:translate-y-[6px] group-hover:rotate-[2deg]"
@@ -224,7 +224,7 @@ export default function AboutPage() {
 
                 {/* Card 2 (OG Image / Portfolio Mockup) */}
                 <div
-                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl ${activeCard === 1
+                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${activeCard === 1
                     ? isSwapping
                       ? "-translate-x-[110%] -rotate-[8deg] z-30 opacity-70 scale-95"
                       : "translate-x-0 translate-y-0 rotate-0 z-20 group-hover:translate-x-[6px] group-hover:translate-y-[6px] group-hover:rotate-[2deg]"

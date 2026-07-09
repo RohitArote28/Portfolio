@@ -62,8 +62,8 @@ export const PERSONAL = {
   // ── YOUR PERSONAL DETAILS ──
   name: 'Rohit Arote',
   title: 'Product Designer',
-  headline: 'Designing thoughtful digital products that people enjoy using.',
-  subline: "I'm Rohit Arote, I design products that improve user experience through research, interaction design, and thoughtful visual systems.",
+  headline: 'Designing thoughtful UI/UX experiences that people love using.',
+  subline: "I'm Rohit Arote, I design UI/UX experiences that improve usability through research, interaction design, and thoughtful visual systems.",
   tagline: 'Design driven by clarity, function, and precision.',
 
   // ── YOUR LINKS (PASTE YOUR URLs HERE) ──

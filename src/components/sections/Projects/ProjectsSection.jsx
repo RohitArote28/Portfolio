@@ -143,8 +143,8 @@ export default function ProjectsSection() {
         className="absolute inset-0 pointer-events-none z-0"
         style={{
           backgroundImage: `
-            linear-gradient(to right, rgba(139, 92, 246, 0.10) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(139, 92, 246, 0.10) 1px, transparent 1px)
+            linear-gradient(to right, rgba(139, 92, 246, 0.30) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(139, 92, 246, 0.30) 1px, transparent 1px)
           `,
           backgroundSize: '100px 100px',
           backgroundPosition: 'center top',
@@ -166,7 +166,7 @@ export default function ProjectsSection() {
       {/* Background Lines Wrapper */}
       <div className="absolute top-0 bottom-0 left-0 right-0 pointer-events-none overflow-hidden">
         {/* Global vertical timeline line */}
-        <div className="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-accent-purple/30 z-0" />
+        <div className="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-accent-purple/50 z-0" />
 
         {/* Animated drawing vertical line */}
         <motion.div

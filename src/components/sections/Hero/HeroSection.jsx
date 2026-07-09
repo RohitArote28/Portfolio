@@ -10,23 +10,29 @@ const wordVariants = {
 function AnimatedHeadline({ text }) {
   const words = text.split(' ')
   return (
-    <h1 className="font-bold leading-[1.08] tracking-tight text-content-primary text-balance flex flex-wrap justify-center gap-[0.25em]">
-      {words.map((word, i) => (
-        <motion.span
-          key={i}
-          variants={wordVariants}
-          initial="hidden"
-          animate="visible"
-          transition={{
-            delay: 0.3 + i * 0.07,
-            duration: 0.65,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="inline-block"
-        >
-          {word}
-        </motion.span>
-      ))}
+    <h1 className="font-extrabold leading-[1.06] tracking-[-0.035em] text-white text-balance flex flex-wrap justify-center gap-x-[0.22em] gap-y-[0.02em]">
+      {words.map((word, i) => {
+        const isGradient = i === 1 || i === 2 || i === 3 || i === 6 || i === 7;
+        return (
+          <span key={i} className="inline-block overflow-hidden py-[0.55em] -my-[0.55em] px-[0.18em] -mx-[0.18em]">
+            <motion.span
+              initial={{ y: "160%" }}
+              animate={{ y: "0%" }}
+              transition={{
+                delay: 0.15 + i * 0.05,
+                duration: 0.85,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className={`inline-block leading-[1.12] will-change-transform ${isGradient
+                ? "font-serif italic font-normal tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#c084fc] via-[#e9d5ff] to-[#a78bfa] drop-shadow-[0_0_15px_rgba(167,139,250,0.18)]"
+                : "text-white/95"
+                }`}
+            >
+              {word}
+            </motion.span>
+          </span>
+        );
+      })}
     </h1>
   )
 }
@@ -122,8 +128,19 @@ export default function HeroSection() {
       </div>
 
       <div className="container relative z-10 flex flex-col items-center text-center mt-12">
+        {/* Eyebrow Tagline */}
+        <motion.span
+          initial={{ opacity: 0, letterSpacing: '0.12em', y: -6 }}
+          animate={{ opacity: 0.95, letterSpacing: '0.25em', y: 0 }}
+          transition={{ delay: 0.05, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          style={{ willChange: 'transform, opacity' }}
+          className="text-[11px] md:text-[12px] uppercase font-bold text-[#8b5cf6] mb-[0px] block"
+        >
+          {PERSONAL.tagline}
+        </motion.span>
+
         {/* Main Headline */}
-        <div className="mb-6 max-w-[800px] text-[clamp(2.4rem,5vw,4.5rem)]">
+        <div className="mb-[12px] max-w-[850px] text-[clamp(2.3rem,5.5vw,4.6rem)]">
           <AnimatedHeadline text={PERSONAL.headline} />
         </div>
 
@@ -131,16 +148,13 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.0, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-[600px] space-y-4"
+          transition={{ delay: 0.9, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-[720px]"
         >
-          <p className="text-[16px] text-content-primary leading-relaxed">
+          <p className="text-[16px] md:text-[18px] text-[#a1a1aa] leading-[1.65] font-light tracking-tight text-balance text-center">
             {"I'm "}
-            <span className="text-[#8b5cf6] font-medium">{PERSONAL.name}</span>
+            <span className="text-white font-medium">{PERSONAL.name}</span>
             {" — I design products that improve user experience and drive business growth."}
-          </p>
-          <p className="text-[13px] text-content-primary leading-relaxed">
-            {PERSONAL.tagline}
           </p>
         </motion.div>
 
@@ -148,18 +162,18 @@ export default function HeroSection() {
         <motion.button
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ delay: 1.2, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => {
             document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
           }}
           aria-label="Scroll to projects"
-          className="mt-6 group flex flex-col items-center gap-2 text-content-muted hover:text-content-primary transition-colors cursor-none"
+          className="mt-[28px] group flex flex-col items-center gap-2.5 text-[#52525b] hover:text-white transition-colors duration-300 cursor-none"
         >
-          <span className="text-[11px] uppercase tracking-[0.15em] font-semibold">See my work</span>
+          <span className="text-[11px] uppercase tracking-[0.25em] font-bold">See my work</span>
           <motion.span
             animate={{ y: [0, 5, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="text-accent-purple"
+            className="text-accent-purple group-hover:text-white transition-colors duration-300"
           >
             ↓
           </motion.span>
