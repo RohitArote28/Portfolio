@@ -40,7 +40,9 @@ function ImagePlaceholder({ src, alt, className = "", style = {} }) {
           ref={imgRef}
           src={src}
           alt={alt}
-          decoding="async"
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
           className={`w-full h-full object-cover relative z-10 transition-opacity duration-300 group-hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
           onError={() => setImgError(true)}
           onLoad={(e) => {
@@ -111,12 +113,12 @@ export default function AboutPage() {
           className="absolute inset-0"
           style={{
             maskImage: `
-              linear-gradient(to right, rgba(255, 255, 255, 1) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255, 255, 255, 1) 1px, transparent 1px)
+              linear-gradient(to right, rgba(255, 255, 255, 1) 1.5px, transparent 1.5px),
+              linear-gradient(to bottom, rgba(255, 255, 255, 1) 1.5px, transparent 1.5px)
             `,
             WebkitMaskImage: `
-              linear-gradient(to right, rgba(255, 255, 255, 1) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255, 255, 255, 1) 1px, transparent 1px)
+              linear-gradient(to right, rgba(255, 255, 255, 1) 1.5px, transparent 1.5px),
+              linear-gradient(to bottom, rgba(255, 255, 255, 1) 1.5px, transparent 1.5px)
             `,
             maskSize: '100px 100px',
             WebkitMaskSize: '100px 100px',
@@ -161,29 +163,44 @@ export default function AboutPage() {
       <section className="relative py-16 md:py-24 border-b border-white/5">
         {/* Background Grid Lines */}
         <div className="absolute inset-0 pointer-events-none select-none opacity-30">
-          <div className="absolute top-1/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#8b5cf6]/20 to-transparent" />
-          <div className="absolute top-2/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#8b5cf6]/20 to-transparent" />
-          <div className="absolute left-[30%] top-0 h-full w-[1px] bg-gradient-to-b from-transparent via-[#8b5cf6]/20 to-transparent" />
-          <div className="absolute left-[65%] top-0 h-full w-[1px] bg-gradient-to-b from-transparent via-[#8b5cf6]/20 to-transparent" />
+          <div className="absolute top-1/3 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#8b5cf6]/20 to-transparent" />
+          <div className="absolute top-2/3 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#8b5cf6]/20 to-transparent" />
+          <div className="absolute left-[30%] top-0 h-full w-[1.5px] bg-gradient-to-b from-transparent via-[#8b5cf6]/20 to-transparent" />
+          <div className="absolute left-[65%] top-0 h-full w-[1.5px] bg-gradient-to-b from-transparent via-[#8b5cf6]/20 to-transparent" />
         </div>
 
         <div className="container max-w-[1000px] relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col gap-6"
-          >
-            <span className="text-[11px] font-bold tracking-[0.25em] text-[#8b5cf6] uppercase">
-              About
-            </span>
-            <h1 className="text-[clamp(2.2rem,5.5vw,4.2rem)] font-bold leading-[1.1] tracking-tight text-white max-w-[850px] text-balance">
-              Designing intuitive digital experiences that solve real problems
-            </h1>
-            <p className="text-[15px] md:text-[17px] text-[#a1a1aa] leading-[1.65] max-w-[700px] mt-2">
-              {PERSONAL.subline}
-            </p>
-          </motion.div>
+          <div className="flex flex-col gap-6">
+            <motion.span
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              style={{ willChange: 'transform, opacity' }}
+              className="text-[10px] md:text-[11px] font-bold tracking-[0.3em] text-[#8b5cf6] uppercase block"
+            >
+              Rohit Arote — About
+            </motion.span>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12, duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+              style={{ willChange: 'transform, opacity' }}
+              className="text-[clamp(2.3rem,6vw,4.4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white max-w-[900px] text-balance"
+            >
+              Designing <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#c084fc] via-[#e9d5ff] to-[#a78bfa] tracking-wide inline-block pb-1">intuitive</span> digital experiences that solve <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#c084fc] via-[#e9d5ff] to-[#a78bfa] tracking-wide inline-block pb-1">real</span> problems
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+              style={{ willChange: 'transform, opacity' }}
+              className="text-[clamp(1.15rem,2vw,1.38rem)] font-light leading-[1.6] text-white/70 max-w-[850px] mt-2 tracking-tight"
+            >
+              I'm <span className="text-white font-medium">Rohit Arote</span>, I design <span className="text-white font-medium">UI/UX experiences</span> that improve usability through <span className="text-white/90 font-medium">research</span>, <span className="text-white/90 font-medium">interaction design</span>, and <span className="text-white/90 font-medium">thoughtful visual systems</span>.
+            </motion.p>
+          </div>
         </div>
       </section>
 

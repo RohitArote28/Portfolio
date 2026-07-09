@@ -8,31 +8,41 @@ const wordVariants = {
 }
 
 function AnimatedHeadline({ text }) {
-  const words = text.split(' ')
+  const lines = [
+    { words: ["Designing", "thoughtful"], startIdx: 0 },
+    { words: ["UI/UX", "experiences", "that"], startIdx: 2 },
+    { words: ["people", "love", "using."], startIdx: 5 },
+  ]
+
   return (
-    <h1 className="font-extrabold leading-[1.06] tracking-[-0.035em] text-white text-balance flex flex-wrap justify-center gap-x-[0.22em] gap-y-[0.02em]">
-      {words.map((word, i) => {
-        const isGradient = i === 1 || i === 2 || i === 3 || i === 6 || i === 7;
-        return (
-          <span key={i} className="inline-block overflow-hidden py-[0.55em] -my-[0.55em] px-[0.18em] -mx-[0.18em]">
-            <motion.span
-              initial={{ y: "160%" }}
-              animate={{ y: "0%" }}
-              transition={{
-                delay: 0.15 + i * 0.05,
-                duration: 0.85,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className={`inline-block leading-[1.12] will-change-transform ${isGradient
-                ? "font-serif italic font-normal tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#c084fc] via-[#e9d5ff] to-[#a78bfa] drop-shadow-[0_0_15px_rgba(167,139,250,0.18)]"
-                : "text-white/95"
-                }`}
-            >
-              {word}
-            </motion.span>
-          </span>
-        );
-      })}
+    <h1 className="font-extrabold leading-[1.06] tracking-[-0.035em] text-white text-balance flex flex-col items-center justify-center gap-y-[0.02em]">
+      {lines.map((line, lineIdx) => (
+        <div key={lineIdx} className="flex flex-wrap justify-center gap-x-[0.22em] gap-y-[0.02em]">
+          {line.words.map((word, wordIdx) => {
+            const globalIdx = line.startIdx + wordIdx;
+            const isGradient = globalIdx === 1 || globalIdx === 2 || globalIdx === 3 || globalIdx === 6 || globalIdx === 7;
+            return (
+              <span key={wordIdx} className="inline-block overflow-hidden py-[0.55em] -my-[0.55em] px-[0.18em] -mx-[0.18em]">
+                <motion.span
+                  initial={{ y: "160%" }}
+                  animate={{ y: "0%" }}
+                  transition={{
+                    delay: 0.15 + globalIdx * 0.05,
+                    duration: 0.85,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className={`inline-block leading-[1.12] will-change-transform ${isGradient
+                    ? "font-serif italic font-normal tracking-[0.06em] md:tracking-[0.03em] text-transparent bg-clip-text bg-gradient-to-r from-[#c084fc] via-[#e9d5ff] to-[#a78bfa] drop-shadow-[0_0_15px_rgba(167,139,250,0.18)]"
+                    : "text-white/95"
+                    }`}
+                >
+                  {word}
+                </motion.span>
+              </span>
+            )
+          })}
+        </div>
+      ))}
     </h1>
   )
 }
