@@ -35,7 +35,7 @@ export default function DesignSection() {
               Before committing to high-fidelity visual layouts, I sketched out early low-fidelity concepts. This phase allowed me to define content grids, map the placement of the conversational voice interface, and orchestrate the transition paths of the interactive collaborative listening features.
             </p>
 
-            <div className="relative bg-[#121214] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[16/9] md:aspect-[21/9] image-hover-zoom">
+            <div className="relative bg-[#121214] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[1280/832] image-hover-zoom">
               {/* Missing Image Placeholder */}
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
               <img
