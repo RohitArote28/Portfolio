@@ -42,6 +42,8 @@ export default function FlowpayDesignSection() {
               <img
                 src="/flowpay-low-fidelity-wireframe.webp"
                 alt="FlowPay Low-Fidelity Wireframes"
+                width={1222}
+                height={458}
                 className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
                 onError={(e) => { e.target.style.opacity = '0'; }}
                 onLoad={(e) => {
@@ -85,6 +87,8 @@ export default function FlowpayDesignSection() {
             <img
               src="/flowpay-dashboard-ui.webp"
               alt="FlowPay Financial Dashboard"
+              width={949}
+              height={915}
               className="w-full h-auto min-h-[400px] object-cover relative z-10 transition-opacity duration-300 opacity-0"
               onError={(e) => { e.target.style.opacity = '0'; }}
               onLoad={(e) => {
@@ -140,6 +144,8 @@ export default function FlowpayDesignSection() {
             <img
               src="/flowpay-budget-management.webp"
               alt="FlowPay Budget Management"
+              width={1094}
+              height={730}
               className="w-full h-auto min-h-[400px] object-cover relative z-10"
               onError={(e) => { e.target.style.opacity = '0'; }}
               onLoad={(e) => { e.target.style.opacity = '1'; e.target.style.minHeight = 'auto'; }}
@@ -180,7 +186,7 @@ export default function FlowpayDesignSection() {
             className="w-full rounded-3xl overflow-hidden border border-white/5 relative bg-[#121214] image-hover-zoom"
           >
             <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
-            <img src="/flowpay-transaction-management.webp" alt="FlowPay Transaction Management" className="w-full h-auto min-h-[400px] object-cover relative z-10" onError={(e) => { e.target.style.opacity = '0'; }} onLoad={(e) => { e.target.style.opacity = '1'; e.target.style.minHeight = 'auto'; }} />
+            <img src="/flowpay-transaction-management.webp" alt="FlowPay Transaction Management" width={1030} height={732} className="w-full h-auto min-h-[400px] object-cover relative z-10" onError={(e) => { e.target.style.opacity = '0'; }} onLoad={(e) => { e.target.style.opacity = '1'; e.target.style.minHeight = 'auto'; }} />
           </motion.div>
 
           {/* Transaction Description */}
@@ -220,6 +226,8 @@ export default function FlowpayDesignSection() {
             <img
               src="/flowpay-themes.webp"
               alt="FlowPay Themes"
+              width={1200}
+              height={617}
               className="w-full h-auto min-h-[400px] object-cover relative z-10 rounded-[24px] transition-opacity duration-300 opacity-0"
               onError={(e) => { e.target.style.opacity = '0'; }}
               onLoad={(e) => {

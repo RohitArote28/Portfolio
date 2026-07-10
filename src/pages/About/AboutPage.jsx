@@ -3,12 +3,14 @@ import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { RiArrowRightUpLine, RiArrowRightLine } from 'react-icons/ri'
 import { PERSONAL } from '../../constants/data'
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 function ImagePlaceholder({ src, alt, className = "", style = {} }) {
   const [imgError, setImgError] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const imgRef = useRef(null)
   const filename = src.replace('/', '')
+  const dims = getImageDimensions(src)
 
   useEffect(() => {
     // Reset loaded state when source changes
@@ -40,6 +42,8 @@ function ImagePlaceholder({ src, alt, className = "", style = {} }) {
           ref={imgRef}
           src={src}
           alt={alt}
+          width={dims.width}
+          height={dims.height}
           loading="eager"
           fetchPriority="high"
           decoding="sync"

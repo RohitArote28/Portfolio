@@ -97,6 +97,8 @@ export default function Footer() {
               <img
                 src="/s.jpg"
                 alt={`${PERSONAL.name} Logo`}
+                width={36}
+                height={36}
                 className="w-9 h-9 object-contain rounded-lg"
               />
             </Link>

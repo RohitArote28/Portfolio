@@ -56,6 +56,8 @@ export default function CareplusDesignSection() {
               <img
                 src="/careplus-low-fidelity-wireframe.webp"
                 alt="CarePlus Low-Fidelity Wireframes"
+                width={1154}
+                height={458}
                 className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
                 onError={(e) => { e.target.style.opacity = '0'; }}
                 onLoad={(e) => {
@@ -88,6 +90,8 @@ export default function CareplusDesignSection() {
                 <img
                   src={`/${block.imageName}`}
                   alt={block.title}
+                  width={787}
+                  height={490}
                   className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
                   onError={(e) => { e.target.style.opacity = '0'; }}
                   onLoad={(e) => {

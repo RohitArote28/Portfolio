@@ -42,6 +42,8 @@ export default function FlowpayFinalSection() {
             <img
               src="/flowpay-final-ui.webp"
               alt="FlowPay Final UI"
+              width={695}
+              height={501}
               className="max-w-full max-h-[70vh] md:max-h-[800px] w-auto h-auto object-contain relative z-10 transition-opacity duration-300 opacity-0"
               onError={(e) => { e.target.style.display = 'none'; }}
               onLoad={(e) => { e.target.style.opacity = '1'; if (e.target.parentElement) { e.target.parentElement.style.width = 'fit-content'; e.target.parentElement.style.margin = '0 auto'; e.target.parentElement.style.minHeight = 'auto'; } }}

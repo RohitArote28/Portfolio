@@ -25,6 +25,8 @@ export default function CareplusResponsiveSection() {
           <img
             src="/careplus-responsive.webp"
             alt="Responsive Design Mockup"
+            width={1210}
+            height={837}
             className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
             onError={(e) => { e.target.style.opacity = '0'; }}
             onLoad={(e) => {

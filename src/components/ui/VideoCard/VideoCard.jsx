@@ -83,6 +83,8 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
           <img
             src={poster}
             alt={alt}
+            width={800}
+            height={450}
             onLoad={handleLoaded}
             className="absolute inset-0 h-full w-full object-cover"
           />

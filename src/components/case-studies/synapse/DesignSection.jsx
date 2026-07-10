@@ -41,6 +41,8 @@ export default function DesignSection() {
               <img
                 src="/synapse-low-fidelity-wireframe.webp"
                 alt="Synapse Low-Fidelity Wireframes"
+                width={1280}
+                height={832}
                 className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0"
                 onError={(e) => { e.target.style.display = 'none'; }}
                 onLoad={(e) => {
@@ -80,6 +82,8 @@ export default function DesignSection() {
               <img
                 src="/synapse-splash.webp"
                 alt="Synapse Splash Screen"
+                width={349}
+                height={756}
                 className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0"
                 onError={(e) => { e.target.style.display = 'none'; }}
                 onLoad={(e) => {
@@ -106,6 +110,8 @@ export default function DesignSection() {
                 <img
                   src="/synapse-onboarding-screens.webp"
                   alt="Synapse Onboarding Flow"
+                  width={794}
+                  height={405}
                   className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0"
                   onError={(e) => { e.target.style.display = 'none'; }}
                   onLoad={(e) => {
@@ -206,6 +212,8 @@ export default function DesignSection() {
                   <img
                     src={`/${screen.image}`}
                     alt={screen.label}
+                    width={201}
+                    height={436}
                     className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0"
                     onError={(e) => { e.target.style.display = 'none'; }}
                     onLoad={(e) => {
@@ -253,6 +261,8 @@ export default function DesignSection() {
                   <img
                     src={`/${feature.image}`}
                     alt={feature.title}
+                    width={216}
+                    height={467}
                     className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0"
                     onError={(e) => { e.target.style.display = 'none'; }}
                     onLoad={(e) => {
@@ -350,6 +360,8 @@ export default function DesignSection() {
                     <img
                       src={`/${feature.image}`}
                       alt={feature.title}
+                      width={282}
+                      height={611}
                       className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0"
                       onError={(e) => { e.target.style.display = 'none'; }}
                       onLoad={(e) => {

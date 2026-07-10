@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import { RiArrowRightLine } from 'react-icons/ri'
 import { motion } from 'framer-motion'
 import CaseStudyDots from '../../components/ui/CaseStudyDots/CaseStudyDots'
+import { getImageDimensions } from '../../utils/imageDimensions'
 
 const youtubeSections = [
   { id: 'research', label: 'Research' },
@@ -19,6 +20,7 @@ function ImagePlaceholder({ src, alt, className = "", style = {}, noBorder = fal
   const [imgError, setImgError] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const filename = src.replace('/', '')
+  const dims = getImageDimensions(src)
   return (
     <div
       className={`w-full min-h-[300px] md:min-h-[500px] overflow-hidden relative bg-[#0f0f12] flex items-center justify-center image-hover-zoom ${className}`}
@@ -37,6 +39,8 @@ function ImagePlaceholder({ src, alt, className = "", style = {}, noBorder = fal
         <img
           src={src}
           alt={alt}
+          width={dims.width}
+          height={dims.height}
           className={`max-w-full max-h-[70vh] md:max-h-[800px] w-auto h-auto object-contain relative z-10 transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
           onError={() => setImgError(true)}
           onLoad={(e) => {
@@ -685,6 +689,8 @@ export default function YoutubeReimaginedPage() {
               <img
                 src="/youtube-final-ui-mock.webp"
                 alt="Youtube Final UI"
+                width={588}
+                height={331}
                 className="max-w-full max-h-[70vh] md:max-h-[800px] w-auto h-auto object-contain relative z-10 transition-opacity duration-300 opacity-0"
                 onError={(e) => { e.target.style.display = 'none'; }}
                 onLoad={(e) => { e.target.style.opacity = '1'; if (e.target.parentElement) { e.target.parentElement.style.width = 'fit-content'; e.target.parentElement.style.margin = '0 auto'; e.target.parentElement.style.minHeight = 'auto'; } }}

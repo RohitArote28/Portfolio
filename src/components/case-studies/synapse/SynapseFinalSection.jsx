@@ -40,6 +40,8 @@ export default function SynapseFinalSection() {
             <img
               src="/synapse-final-ui.webp"
               alt="Synapse Final UI"
+              width={1203}
+              height={794}
               className="max-w-full max-h-[70vh] md:max-h-[800px] w-auto h-auto object-contain relative z-10 transition-opacity duration-300 opacity-0"
               onError={(e) => { e.target.style.display = 'none'; }}
               onLoad={(e) => {

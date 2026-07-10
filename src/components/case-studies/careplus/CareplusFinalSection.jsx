@@ -27,6 +27,8 @@ export default function CareplusFinalSection() {
             <img
               src="/careplus-final-ui.webp"
               alt="CarePlus Final UI"
+              width={998}
+              height={594}
               className="w-full h-auto min-h-[400px] object-cover relative z-10 transition-opacity duration-300 opacity-0"
               onError={(e) => { e.target.style.opacity = '0'; }}
               onLoad={(e) => {
