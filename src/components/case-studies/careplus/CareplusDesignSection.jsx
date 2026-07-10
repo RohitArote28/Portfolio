@@ -38,6 +38,41 @@ export default function CareplusDesignSection() {
         </div>
 
         <div className="flex flex-col gap-32 max-w-5xl mx-auto">
+          {/* Low-Fidelity Wireframes */}
+          <div className="flex flex-col gap-6 border-b border-white/5 pb-16">
+            <h3 className="text-white font-bold text-[22px]">Low-Fidelity Wireframes</h3>
+            <p className="text-[#a1a1aa] text-[15.5px] leading-relaxed max-w-3xl mb-4">
+              Before developing high-fidelity user interfaces, I designed low-fidelity concepts. This mapping process allowed me to structure the patient appointment booking system, specialized doctor profiles, and specialized search directories for smooth navigation paths.
+            </p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="w-full rounded-2xl overflow-hidden border border-white/5 relative bg-[#121214] aspect-[1154/458] shadow-lg flex items-center justify-center image-hover-zoom"
+            >
+              <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+              <img
+                src="/careplus-low-fidelity-wireframe.png"
+                alt="CarePlus Low-Fidelity Wireframes"
+                className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
+                onError={(e) => { e.target.style.opacity = '0'; }}
+                onLoad={(e) => {
+                  e.target.style.opacity = '1';
+                  if (e.target.previousElementSibling) {
+                    e.target.previousElementSibling.style.display = 'none';
+                  }
+                  if (e.target.parentElement) {
+                    e.target.parentElement.style.backgroundColor = 'transparent';
+                    e.target.parentElement.style.borderColor = 'transparent';
+                    e.target.parentElement.style.border = 'none';
+                  }
+                }}
+              />
+            </motion.div>
+          </div>
+
           {blocks.map((block, i) => (
             <div key={i} className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
 

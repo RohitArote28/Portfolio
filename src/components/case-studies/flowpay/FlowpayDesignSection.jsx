@@ -24,6 +24,42 @@ export default function FlowpayDesignSection() {
             Every section of the dashboard was designed to prioritize clarity, reduce cognitive load, and create a consistent experience across the product. Visual hierarchy, reusable components, and thoughtful spacing help users find information quickly while maintaining a clean and modern interface.
           </motion.p>
 
+          {/* Low-Fidelity Wireframes */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mb-16"
+          >
+            <h3 className="text-white font-bold text-[20px] mb-2">Low-Fidelity Wireframes</h3>
+            <p className="text-[#a1a1aa] text-[15px] leading-relaxed mb-6">
+              Before progressing to high-fidelity dashboards, I crafted low-fidelity layouts to map out overall product flows. This enabled me to test components for budgeting modules, transaction logs, and key dashboard metrics to secure a clean user experience.
+            </p>
+
+            <div className="relative bg-[#121214] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[1222/458] image-hover-zoom">
+              <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+              <img
+                src="/flowpay-low-fidelity-wireframe.png"
+                alt="FlowPay Low-Fidelity Wireframes"
+                className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
+                onError={(e) => { e.target.style.opacity = '0'; }}
+                onLoad={(e) => {
+                  e.target.style.opacity = '1';
+                  if (e.target.previousElementSibling) {
+                    e.target.previousElementSibling.style.display = 'none';
+                  }
+                  if (e.target.parentElement) {
+                    e.target.parentElement.style.backgroundColor = 'transparent';
+                    e.target.parentElement.style.borderColor = 'transparent';
+                    e.target.parentElement.style.border = 'none';
+                  }
+                }}
+              />
+            </div>
+            <div className="h-[1px] w-full bg-white/10 mt-12 mb-4" />
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
