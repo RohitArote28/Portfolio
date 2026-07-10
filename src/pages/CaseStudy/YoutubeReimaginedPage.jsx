@@ -537,37 +537,27 @@ export default function YoutubeReimaginedPage() {
           </div>
 
           {/* Text Block */}
-          <div className="flex flex-col gap-10 max-w-[850px] mb-12">
+          <div className="flex flex-col gap-10 max-w-[850px]">
             <p className="text-[13px] md:text-[14px] text-[#c4c4c8] leading-relaxed">
               Using insights gathered during research, I redesigned key touchpoints across discovery, communication, and community engagement.
             </p>
-          </div>
 
-          {/* Low-Fidelity Wireframes */}
-          <div className="mb-16 max-w-[850px]">
-            <h3 className="text-white font-bold text-[18px] mb-2">Low-Fidelity Wireframes</h3>
-            <p className="text-[13px] md:text-[14px] text-[#c4c4c8] leading-relaxed mb-6">
-              Before committing to high-fidelity visual layouts, I charted early structural wireframes. This step enabled me to test initial content block arrangements, prioritize elements in the search interface, and structure new creators' community entry points.
-            </p>
-            <div className="relative bg-[#121214] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[1222/832] image-hover-zoom">
-              {/* Missing Image Placeholder */}
-              <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
-              <img
+            {/* Low-Fidelity Wireframes */}
+            <div className="flex flex-col gap-2">
+              <h4 className="text-[14px] font-bold text-white">Low-Fidelity Wireframes</h4>
+              <p className="text-[13px] md:text-[14px] text-[#c4c4c8] leading-relaxed">
+                Before detailing high-fidelity components, I constructed low-fidelity wireframes to visualize structural changes. This allowed me to map user options, refine the comments display flow, and optimize search filter placement.
+              </p>
+            </div>
+
+            <div className="w-full flex justify-center mt-2 max-w-[1100px] mx-auto">
+              <ImagePlaceholder
                 src="/youtube-low-fidelity-wireframe.png"
-                alt="YouTube Low-Fidelity Wireframes"
-                className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0"
-                onError={(e) => { e.target.style.display = 'none'; }}
-                onLoad={(e) => {
-                  e.target.style.opacity = '1';
-                  if (e.target.previousElementSibling) {
-                    e.target.previousElementSibling.style.display = 'none';
-                  }
-                }}
+                alt="YouTube low fidelity wireframes"
+                className="shadow-lg"
               />
             </div>
-          </div>
 
-          <div className="flex flex-col gap-10 max-w-[850px]">
             <div className="flex flex-col gap-2">
               <h4 className="text-[14px] font-bold text-white">Search Experience Redesign</h4>
               <p className="text-[13px] md:text-[14px] text-[#c4c4c8] leading-relaxed">
