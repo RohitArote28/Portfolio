@@ -386,7 +386,7 @@ export default function YoutubeReimaginedPage() {
                 <span className="text-[13px] font-bold text-white tracking-wide">Existing home screen</span>
               </div>
               <ImagePlaceholder
-                src="/yt_existing_home.png"
+                src="/yt_existing_home.webp"
                 alt="Existing YouTube Home Screen"
                 className="!min-h-0 md:!min-h-0"
                 style={{ aspectRatio: '591/333' }}
@@ -401,7 +401,7 @@ export default function YoutubeReimaginedPage() {
                 <span className="text-[13px] font-bold text-white tracking-wide">Existing comment section</span>
               </div>
               <ImagePlaceholder
-                src="/yt_existing_comments.png"
+                src="/yt_existing_comments.webp"
                 alt="Existing YouTube Comment Section"
                 className="!min-h-0 md:!min-h-0"
                 style={{ aspectRatio: '591/333' }}
@@ -552,7 +552,7 @@ export default function YoutubeReimaginedPage() {
 
             <div className="w-full flex justify-center mt-2 max-w-[1100px] mx-auto">
               <ImagePlaceholder
-                src="/youtube-low-fidelity-wireframe.png"
+                src="/youtube-low-fidelity-wireframe.webp"
                 alt="YouTube low fidelity wireframes"
                 className="shadow-lg"
               />
@@ -571,7 +571,7 @@ export default function YoutubeReimaginedPage() {
           {/* Search Experience Mockup */}
           <div className="w-full flex justify-center mt-12 md:mt-16 max-w-[1100px] mx-auto">
             <ImagePlaceholder
-              src="/yt_design_search.png"
+              src="/yt_design_search.webp"
               alt="Search experience redesign annotated mockup"
               className="shadow-lg"
             />
@@ -585,7 +585,7 @@ export default function YoutubeReimaginedPage() {
             </p>
             <div className="w-full flex justify-center">
               <ImagePlaceholder
-                src="/yt_design_comments_redesign.png"
+                src="/yt_design_comments_redesign.webp"
                 alt="Comment section mockup"
               />
             </div>
@@ -600,13 +600,13 @@ export default function YoutubeReimaginedPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="flex flex-col gap-4">
                 <ImagePlaceholder
-                  src="/yt_dm_mockup_1.png"
+                  src="/yt_dm_mockup_1.webp"
                   alt="Direct Messages List"
                 />
               </div>
               <div className="flex flex-col gap-4">
                 <ImagePlaceholder
-                  src="/yt_dm_mockup_2.png"
+                  src="/yt_dm_mockup_2.webp"
                   alt="Direct Messages Chat"
                 />
               </div>
@@ -641,8 +641,8 @@ export default function YoutubeReimaginedPage() {
               We tested two variations of comment sorting interfaces to determine which layout best highlighted insightful conversations rather than just the most-liked top comments. Evaluated usability, clarity, and the amount of meaningful engagement each variation fostered.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <ImagePlaceholder src="/yt_test1_a.png" alt="Test 1 Option A" noBorder={true} noRadius={true} />
-              <ImagePlaceholder src="/yt_test1_b.png" alt="Test 1 Option B" noBorder={true} noRadius={true} />
+              <ImagePlaceholder src="/yt_test1_a.webp" alt="Test 1 Option A" noBorder={true} noRadius={true} />
+              <ImagePlaceholder src="/yt_test1_b.webp" alt="Test 1 Option B" noBorder={true} noRadius={true} />
             </div>
           </div>
 
@@ -654,8 +654,8 @@ export default function YoutubeReimaginedPage() {
               We compared two collapsing sidebar navigation models to optimize screen real estate while retaining quick access to subscriptions and playlists. The final design significantly reduced visual clutter without negatively impacting navigation speed.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <ImagePlaceholder src="/yt_test2_a.png" alt="Test 2 Option A" customRadius="8px" />
-              <ImagePlaceholder src="/yt_test2_b.png" alt="Test 2 Option B" customRadius="8px" />
+              <ImagePlaceholder src="/yt_test2_a.webp" alt="Test 2 Option A" customRadius="8px" />
+              <ImagePlaceholder src="/yt_test2_b.webp" alt="Test 2 Option B" customRadius="8px" />
             </div>
           </div>
 
@@ -683,7 +683,7 @@ export default function YoutubeReimaginedPage() {
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
 
               <img
-                src="/youtube-final-ui-mock.png"
+                src="/youtube-final-ui-mock.webp"
                 alt="Youtube Final UI"
                 className="max-w-full max-h-[70vh] md:max-h-[800px] w-auto h-auto object-contain relative z-10 transition-opacity duration-300 opacity-0"
                 onError={(e) => { e.target.style.display = 'none'; }}

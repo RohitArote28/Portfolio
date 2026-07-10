@@ -7,21 +7,21 @@ export default function CareplusDesignSection() {
       title: "Homepage Experience",
       text: "A welcoming interface that provides immediate access to emergency services and primary discovery paths.",
       tags: ["HERO SECTION", "SERVICES GRID", "TRUST SIGNALS"],
-      imageName: "careplus-homepage.png"
+      imageName: "careplus-homepage.webp"
     },
     {
       id: "02",
       title: "Doctor Directory",
       text: "Advanced filtering and comprehensive specialist profiles to ensure patients find the best match for their needs.",
       tags: ["SEARCH", "DEPARTMENTS", "PROFILES", "AVAILABILITY"],
-      imageName: "careplus-directory.png"
+      imageName: "careplus-directory.webp"
     },
     {
       id: "03",
       title: "Appointment Booking",
       text: "A streamlined reservation system with real-time calendar synchronization and instant confirmation.",
       tags: ["BOOKING FLOW", "CALENDAR VIEW", "CONFIRMATION"],
-      imageName: "careplus-booking.png"
+      imageName: "careplus-booking.webp"
     }
   ]
 
@@ -54,7 +54,7 @@ export default function CareplusDesignSection() {
             >
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
               <img
-                src="/careplus-low-fidelity-wireframe.png"
+                src="/careplus-low-fidelity-wireframe.webp"
                 alt="CarePlus Low-Fidelity Wireframes"
                 className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
                 onError={(e) => { e.target.style.opacity = '0'; }}

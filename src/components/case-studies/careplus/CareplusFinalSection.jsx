@@ -25,7 +25,7 @@ export default function CareplusFinalSection() {
             <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
 
             <img
-              src="/careplus-final-ui.png"
+              src="/careplus-final-ui.webp"
               alt="CarePlus Final UI"
               className="w-full h-auto min-h-[400px] object-cover relative z-10 transition-opacity duration-300 opacity-0"
               onError={(e) => { e.target.style.opacity = '0'; }}

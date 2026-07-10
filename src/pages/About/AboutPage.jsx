@@ -232,7 +232,7 @@ export default function AboutPage() {
                     }`}
                 >
                   <ImagePlaceholder
-                    src="/about_beach.jpg"
+                    src="/about_beach.webp"
                     alt={`${PERSONAL.name} near the water`}
                   />
                   {/* Subtle Gloss Highlights */}
@@ -249,7 +249,7 @@ export default function AboutPage() {
                     }`}
                 >
                   <ImagePlaceholder
-                    src="/about_secondary.jpg"
+                    src="/about_secondary.webp"
                     alt="Rohit Arote secondary profile display"
                   />
                   {/* Subtle Gloss Highlights */}

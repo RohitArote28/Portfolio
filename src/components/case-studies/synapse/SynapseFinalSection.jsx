@@ -38,7 +38,7 @@ export default function SynapseFinalSection() {
             <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
 
             <img
-              src="/synapse-final-ui.png"
+              src="/synapse-final-ui.webp"
               alt="Synapse Final UI"
               className="max-w-full max-h-[70vh] md:max-h-[800px] w-auto h-auto object-contain relative z-10 transition-opacity duration-300 opacity-0"
               onError={(e) => { e.target.style.display = 'none'; }}

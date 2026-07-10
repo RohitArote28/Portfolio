@@ -39,7 +39,7 @@ export default function DesignSection() {
               {/* Missing Image Placeholder */}
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
               <img
-                src="/synapse-low-fidelity-wireframe.png"
+                src="/synapse-low-fidelity-wireframe.webp"
                 alt="Synapse Low-Fidelity Wireframes"
                 className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0"
                 onError={(e) => { e.target.style.display = 'none'; }}
@@ -78,7 +78,7 @@ export default function DesignSection() {
               {/* Missing Image Placeholder */}
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
               <img
-                src="/synapse-splash.png"
+                src="/synapse-splash.webp"
                 alt="Synapse Splash Screen"
                 className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0"
                 onError={(e) => { e.target.style.display = 'none'; }}
@@ -104,7 +104,7 @@ export default function DesignSection() {
                 {/* Missing Image Placeholder */}
                 <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
                 <img
-                  src="/synapse-onboarding-screens.png"
+                  src="/synapse-onboarding-screens.webp"
                   alt="Synapse Onboarding Flow"
                   className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0"
                   onError={(e) => { e.target.style.display = 'none'; }}
@@ -189,9 +189,9 @@ export default function DesignSection() {
             {/* Right Column - 3 Separate Mobile Mockups */}
             <div className="grid grid-cols-3 gap-3 md:gap-5 w-full">
               {[
-                { label: "Screen 1", image: "synapse-home-screens-1.png" },
-                { label: "Screen 2", image: "synapse-home-screens-2.png" },
-                { label: "Screen 3", image: "synapse-home-screens-3.png" }
+                { label: "Screen 1", image: "synapse-home-screens-1.webp" },
+                { label: "Screen 2", image: "synapse-home-screens-2.webp" },
+                { label: "Screen 3", image: "synapse-home-screens-3.webp" }
               ].map((screen, idx) => (
                 <motion.div
                   key={idx}
@@ -242,10 +242,10 @@ export default function DesignSection() {
             {/* Images row */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mt-4">
               {[
-                { title: "Create Jam", image: "synapse-collaborative-1.png" },
-                { title: "Invite Friends", image: "synapse-collaborative-2.png" },
-                { title: "Shared Queue", image: "synapse-collaborative-3.png" },
-                { title: "Real-Time Sync", image: "synapse-collaborative-4.png" }
+                { title: "Create Jam", image: "synapse-collaborative-1.webp" },
+                { title: "Invite Friends", image: "synapse-collaborative-2.webp" },
+                { title: "Shared Queue", image: "synapse-collaborative-3.webp" },
+                { title: "Real-Time Sync", image: "synapse-collaborative-4.webp" }
               ].map((feature, idx) => (
                 <div key={idx} className="relative bg-[#121214] rounded-2xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[282/611] image-hover-zoom">
                   {/* Missing Image Placeholder */}
@@ -313,25 +313,25 @@ export default function DesignSection() {
                 {
                   title: "Music Discovery",
                   desc: "Find artists based on emotion or activity",
-                  image: "synapse-ai-music-discovery.png",
+                  image: "synapse-ai-music-discovery.webp",
                   textPosition: "bottom"
                 },
                 {
                   title: "Playlist Generation",
                   desc: "Generate playlists from moods or prompts.",
-                  image: "synapse-ai-playlist-generation.png",
+                  image: "synapse-ai-playlist-generation.webp",
                   textPosition: "top"
                 },
                 {
                   title: "Smart Recommendations",
                   desc: "Continuously improve suggestions using listening behavior.",
-                  image: "synapse-ai-smart-recommendations.png",
+                  image: "synapse-ai-smart-recommendations.webp",
                   textPosition: "bottom"
                 },
                 {
                   title: "Conversational Search",
                   desc: "Interact naturally instead of relying on keywords.",
-                  image: "synapse-ai-conversational-search.png",
+                  image: "synapse-ai-conversational-search.webp",
                   textPosition: "top"
                 }
               ].map((feature, idx) => (
