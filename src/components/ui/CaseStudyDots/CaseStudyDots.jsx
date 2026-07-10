@@ -51,7 +51,15 @@ export default function CaseStudyDots({ sections, accentColor = "#8b5cf6" }) {
         // Run initial check
         handleScroll()
 
-        return () => window.removeEventListener('scroll', handleScroll)
+        // Robust re-calculation checks to handle page mounting and animations
+        const timer1 = setTimeout(handleScroll, 100)
+        const timer2 = setTimeout(handleScroll, 600)
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll)
+            clearTimeout(timer1)
+            clearTimeout(timer2)
+        }
     }, [sections])
 
     const scrollToSection = (id) => {
@@ -78,7 +86,7 @@ export default function CaseStudyDots({ sections, accentColor = "#8b5cf6" }) {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 20 }}
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                    className="fixed right-6 md:right-8 top-1/2 -translate-y-1/2 -mt-10 z-[9999] hidden xl:flex flex-col items-center gap-[10px] justify-center"
+                    className="fixed right-6 md:right-8 top-1/2 -translate-y-1/2 -mt-10 z-[9999] hidden lg:flex flex-col items-center gap-[10px] justify-center"
                 >
                     {sections.map((section, index) => {
                         const isActive = activeSectionId === section.id
