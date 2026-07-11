@@ -13,6 +13,7 @@ import FlowpayDashboardPage from './pages/CaseStudy/FlowpayDashboardPage'
 import CareplusPage from './pages/CaseStudy/CareplusPage'
 import AboutPage from './pages/About/AboutPage'
 import ContactPage from './pages/Contact/ContactPage'
+import ProjectsPage from './pages/Projects/ProjectsPage'
 import MissingResumePage from './pages/MissingResumePage'
 
 /**
@@ -27,6 +28,7 @@ function AppRoutes() {
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
+          <Route path="/projects" element={<PageTransition><ProjectsPage /></PageTransition>} />
           <Route path="/projects/synapse" element={<PageTransition><SynapsePage /></PageTransition>} />
           <Route path="/projects/youtube-reimagined" element={<PageTransition><YoutubeReimaginedPage /></PageTransition>} />
           <Route path="/projects/finance-dashboard" element={<PageTransition><FlowpayDashboardPage /></PageTransition>} />
