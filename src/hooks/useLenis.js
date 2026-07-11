@@ -50,11 +50,21 @@ export function useLenis() {
         const checkAndScroll = () => {
           const el = document.getElementById(targetId)
           if (el) {
-            setTimeout(() => {
-              if (lenisRef.current) {
-                lenisRef.current.scrollTo(el, { offset: 0, immediate: false })
-              }
-            }, 50)
+            const isSamePage = prevPathnameRef.current === pathname
+            if (isSamePage) {
+              setTimeout(() => {
+                if (lenisRef.current) {
+                  lenisRef.current.scrollTo(el, { offset: 0, immediate: false })
+                }
+              }, 50)
+            } else {
+              // Delay instant scroll until transition fades out old page (250ms)
+              setTimeout(() => {
+                if (lenisRef.current) {
+                  lenisRef.current.scrollTo(el, { offset: 0, immediate: true })
+                }
+              }, 250)
+            }
           } else if (attempts < 30) {
             attempts++
             setTimeout(checkAndScroll, 50)
@@ -81,7 +91,15 @@ export function useLenis() {
         const targetId = hash.substring(1)
         const el = document.getElementById(targetId)
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth' })
+          const isSamePage = prevPathnameRef.current === pathname
+          if (isSamePage) {
+            el.scrollIntoView({ behavior: 'smooth' })
+          } else {
+            // Delay instant scroll until transition fades out old page (250ms)
+            setTimeout(() => {
+              el.scrollIntoView({ behavior: 'auto' })
+            }, 250)
+          }
         }
       } else {
         const isSamePage = prevPathnameRef.current === pathname
