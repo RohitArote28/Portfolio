@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { RiMenu3Line, RiCloseLine } from 'react-icons/ri'
@@ -15,6 +15,17 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
 
+  // Track initial active section before initial render to prevent jump
+  const getInitialActiveSection = () => {
+    if (location.pathname !== '/') return ''
+    if (location.hash === '#projects') return 'projects'
+    return 'home'
+  }
+
+  const [activeSection, setActiveSection] = useState(getInitialActiveSection)
+  const isClickScrollingRef = useRef(false)
+  const clickScrollTimeoutRef = useRef(null)
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -28,9 +39,75 @@ export default function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
+  useEffect(() => {
+    if (location.pathname !== '/') {
+      setActiveSection('')
+      return
+    }
+
+    // Set scroll lock to ignore scroll updates during active transition
+    isClickScrollingRef.current = true
+    if (clickScrollTimeoutRef.current) clearTimeout(clickScrollTimeoutRef.current)
+    clickScrollTimeoutRef.current = setTimeout(() => {
+      isClickScrollingRef.current = false
+    }, 1000)
+
+    if (location.hash === '#projects') {
+      setActiveSection('projects')
+    } else {
+      setActiveSection('home')
+    }
+
+    const determineActiveSection = () => {
+      // Ignore scroll updates while animating
+      if (isClickScrollingRef.current) return
+
+      // Use fast, reflow-free window.scrollY check
+      const threshold = window.innerHeight * 0.5
+      if (window.scrollY >= threshold) {
+        setActiveSection('projects')
+      } else {
+        setActiveSection('home')
+      }
+    }
+
+    determineActiveSection()
+    window.addEventListener('scroll', determineActiveSection, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', determineActiveSection)
+      if (clickScrollTimeoutRef.current) {
+        clearTimeout(clickScrollTimeoutRef.current)
+      }
+    }
+  }, [location.pathname, location.hash])
+
+  const handleNavLinkClick = (linkHref) => {
+    if (location.pathname !== '/') return
+
+    if (linkHref === '/#projects') {
+      setActiveSection('projects')
+      isClickScrollingRef.current = true
+      if (clickScrollTimeoutRef.current) clearTimeout(clickScrollTimeoutRef.current)
+      clickScrollTimeoutRef.current = setTimeout(() => {
+        isClickScrollingRef.current = false
+      }, 1000)
+    } else if (linkHref === '/') {
+      setActiveSection('home')
+      isClickScrollingRef.current = true
+      if (clickScrollTimeoutRef.current) clearTimeout(clickScrollTimeoutRef.current)
+      clickScrollTimeoutRef.current = setTimeout(() => {
+        isClickScrollingRef.current = false
+      }, 1000)
+    }
+  }
+
   const isActive = (href) => {
-    // Strip the hash fragment before comparing so '/#projects' doesn't match '/about' etc.
     const path = href.split('#')[0] || '/'
+    if (location.pathname === '/') {
+      if (href === '/') return activeSection === 'home'
+      if (href === '/#projects') return activeSection === 'projects'
+      if (path === '/') return false
+    }
     if (path === '/') return location.pathname === '/'
     return location.pathname.startsWith(path)
   }
@@ -65,20 +142,32 @@ export default function Navbar() {
           {/* Desktop nav (Centered Pill) */}
           <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
             <ul className="flex items-center gap-1 list-none bg-[#0a0b10] border border-white/10 rounded-full px-2 py-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className={`px-4 py-1.5 rounded-full text-[12px] font-medium transition-all ${isActive(link.href)
-                      ? 'text-white bg-white/8'
-                      : 'text-white/75 hover:text-white'
-                      }`}
-                    aria-current={isActive(link.href) ? 'page' : undefined}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const active = isActive(link.href)
+                return (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      onClick={() => handleNavLinkClick(link.href)}
+                      className={`relative px-4 py-1.5 rounded-full text-[12px] font-medium transition-all ${active
+                        ? 'text-white bg-white/8'
+                        : 'text-white/75 hover:text-white'
+                        }`}
+                      aria-current={active ? 'page' : undefined}
+                    >
+                      <span className="relative z-10">{link.label}</span>
+                      {active && (
+                        <motion.span
+                          layoutId="activeUnderline"
+                          className="absolute bottom-1 left-4 right-4 bg-accent-purple z-0"
+                          style={{ height: '1px' }}
+                          transition={{ type: 'tween', ease: [0.16, 1, 0.3, 1], duration: 0.38 }}
+                        />
+                      )}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </div>
 
@@ -115,35 +204,53 @@ export default function Navbar() {
             aria-modal="true"
             className="fixed inset-0 z-40 bg-background-default/80 backdrop-blur-lg flex flex-col pt-24 px-6 pb-12"
           >
-            <ul className="flex flex-col gap-2 list-none flex-1">
-              {NAV_LINKS.map((link, i) => (
-                <motion.li
-                  key={link.href}
-                  initial={{ opacity: 0, x: 30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.08, duration: 0.4 }}
-                >
-                  <Link
-                    to={link.href}
-                    className="block p-4 text-2xl font-semibold text-content-secondary hover:text-content-primary"
+            <ul className="flex flex-col gap-1 list-none">
+              {NAV_LINKS.map((link, i) => {
+                const active = isActive(link.href)
+                return (
+                  <motion.li
+                    key={link.href}
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.08, duration: 0.4 }}
+                    className="w-full"
                   >
-                    {link.label}
-                  </Link>
-                </motion.li>
-              ))}
+                    <Link
+                      to={link.href}
+                      onClick={() => handleNavLinkClick(link.href)}
+                      className={`relative inline-block py-2.5 px-4 text-[22px] font-semibold transition-all ${active
+                        ? 'text-white'
+                        : 'text-content-secondary hover:text-content-primary'
+                        }`}
+                    >
+                      <span>{link.label}</span>
+                      {active && (
+                        <span
+                          className="absolute bottom-1 left-4 right-4 bg-accent-purple"
+                          style={{ height: '1.2px' }}
+                        />
+                      )}
+                    </Link>
+                  </motion.li>
+                )
+              })}
             </ul>
-            {/* Resume CTA at bottom of mobile menu */}
-            <motion.a
-              href={PERSONAL.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            {/* Resume CTA immediately under navigation */}
+            <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: NAV_LINKS.length * 0.08 + 0.1, duration: 0.4 }}
-              className="mt-6 inline-flex items-center justify-center w-full px-5 py-3 rounded-full bg-white text-[13px] font-bold text-black transition-all hover:bg-white/90"
+              className="mt-6 px-4"
             >
-              Resume
-            </motion.a>
+              <a
+                href={PERSONAL.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center w-full px-5 py-3 rounded-full bg-white text-[13px] font-bold text-black transition-all hover:bg-white/90"
+              >
+                Resume
+              </a>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -9,6 +9,7 @@ import Lenis from 'lenis'
 export function useLenis() {
   const lenisRef = useRef(null)
   const { pathname, hash } = useLocation()
+  const prevPathnameRef = useRef(pathname)
 
   useEffect(() => {
     // Only initialize smooth scroll container on desktop devices (width >= 768px) for native mobile scroll physics
@@ -62,7 +63,17 @@ export function useLenis() {
 
         checkAndScroll()
       } else {
-        lenisRef.current.scrollTo(0, { immediate: true })
+        const isSamePage = prevPathnameRef.current === pathname
+        if (isSamePage) {
+          lenisRef.current.scrollTo(0, { immediate: false })
+        } else {
+          // Delay top scroll to let exit transition finish smoothly without layout jumps
+          setTimeout(() => {
+            if (lenisRef.current) {
+              lenisRef.current.scrollTo(0, { immediate: true })
+            }
+          }, 250)
+        }
       }
     } else {
       // Fallback for native mobile scroll response
@@ -73,9 +84,22 @@ export function useLenis() {
           el.scrollIntoView({ behavior: 'smooth' })
         }
       } else {
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+        const isSamePage = prevPathnameRef.current === pathname
+        if (isSamePage) {
+          window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+        } else {
+          // Delay top scroll to let exit transition finish smoothly without layout jumps
+          setTimeout(() => {
+            window.scrollTo({
+              top: 0,
+              left: 0,
+              behavior: 'instant'
+            })
+          }, 250)
+        }
       }
     }
+    prevPathnameRef.current = pathname
   }, [pathname, hash])
 
   return lenisRef
