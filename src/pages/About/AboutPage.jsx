@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { RiArrowRightUpLine, RiArrowRightLine } from 'react-icons/ri'
@@ -61,6 +61,13 @@ function ImagePlaceholder({ src, alt, className = "", style = {} }) {
   )
 }
 
+const CAPSULE_MESSAGES = [
+  'golden hour never disappoints 🌅',
+  'the sky understood the assignment ✨',
+  'thinking expensive thoughts 💭',
+  'sunset.exe loaded perfectly ☀️',
+]
+
 export default function AboutPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -69,14 +76,48 @@ export default function AboutPage() {
   const [activeCard, setActiveCard] = useState(0) // 0 = Beach Front, 1 = OG Front
   const [isSwapping, setIsSwapping] = useState(false)
 
+  // Cursor capsule — zero re-renders on move (direct DOM writes via rAF)
+  const [capsuleMessageIndex, setCapsuleMessageIndex] = useState(0)
+  const messageIndexRef = useRef(0)
+  const imageContainerRef = useRef(null)
+  const capsuleRef = useRef(null)
+  const rafRef = useRef(null)
+
   const handleCardClick = () => {
     if (isSwapping) return
     setIsSwapping(true)
     setTimeout(() => {
       setActiveCard(prev => (prev === 0 ? 1 : 0))
       setIsSwapping(false)
-    }, 280) // swap depth half-way through the 550ms transition
+    }, 280)
   }
+
+  const handleImageMouseEnter = useCallback(() => {
+    const nextIndex = (messageIndexRef.current + 1) % CAPSULE_MESSAGES.length
+    messageIndexRef.current = nextIndex
+    setCapsuleMessageIndex(nextIndex)
+    if (capsuleRef.current) capsuleRef.current.style.opacity = '1'
+  }, [])
+
+  const handleImageMouseLeave = useCallback(() => {
+    if (capsuleRef.current) capsuleRef.current.style.opacity = '0'
+    if (rafRef.current) cancelAnimationFrame(rafRef.current)
+  }, [])
+
+  const handleImageMouseMove = useCallback((e) => {
+    if (!imageContainerRef.current || !capsuleRef.current) return
+    // Capture coords synchronously, apply in rAF for paint-sync smoothness
+    const clientX = e.clientX
+    const clientY = e.clientY
+    if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    rafRef.current = requestAnimationFrame(() => {
+      if (!imageContainerRef.current || !capsuleRef.current) return
+      const rect = imageContainerRef.current.getBoundingClientRect()
+      const x = clientX - rect.left
+      const y = clientY - rect.top
+      capsuleRef.current.style.transform = `translate(calc(${x}px - 50%), calc(${y}px - 100% - 14px))`
+    })
+  }, [])
 
   const focusAreas = [
     { num: '01', title: 'UX Research & Product Strategy' },
@@ -223,9 +264,47 @@ export default function AboutPage() {
             >
               {/* Stacked Container */}
               <div
+                ref={imageContainerRef}
                 onClick={handleCardClick}
+                onMouseEnter={handleImageMouseEnter}
+                onMouseLeave={handleImageMouseLeave}
+                onMouseMove={handleImageMouseMove}
                 className="relative w-full aspect-[4/5] group cursor-pointer z-10 select-none pb-4"
               >
+                {/* Cursor-Following Capsule — position via direct DOM write in rAF, zero re-renders */}
+                <div
+                  ref={capsuleRef}
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    transform: 'translate(-50%, calc(-100% - 14px))',
+                    opacity: 0,
+                    pointerEvents: 'none',
+                    zIndex: 50,
+                    transition: 'opacity 0.18s cubic-bezier(0.16,1,0.3,1)',
+                    whiteSpace: 'nowrap',
+                    willChange: 'transform, opacity',
+                  }}
+                >
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      background: '#9f3edfff',
+                      color: '#fff',
+                      fontFamily: '"Courier New", Courier, monospace',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      letterSpacing: '0.04em',
+                      padding: '6px 14px',
+                      borderRadius: '999px',
+                      border: '1px solid rgba(255,255,255,0.35)',
+                      boxShadow: '0 0 8px rgba(255,255,255,0.25), 0 4px 24px rgba(59,91,219,0.35), 0 1px 4px rgba(0,0,0,0.4)',
+                    }}
+                  >
+                    {CAPSULE_MESSAGES[capsuleMessageIndex]}
+                  </span>
+                </div>
                 {/* Card 1 (Beach Image) */}
                 <div
                   className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${activeCard === 0
