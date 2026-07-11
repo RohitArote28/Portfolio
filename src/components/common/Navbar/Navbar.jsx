@@ -108,11 +108,6 @@ export default function Navbar() {
       if (href === '/#projects') return activeSection === 'projects'
       if (path === '/') return false
     }
-
-    if (href === '/#projects') {
-      return location.pathname.startsWith('/projects')
-    }
-
     if (path === '/') return location.pathname === '/'
     return location.pathname.startsWith(path)
   }
@@ -148,13 +143,11 @@ export default function Navbar() {
           <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
             <ul className="flex items-center gap-1 list-none bg-[#0a0b10] border border-white/10 rounded-full px-2 py-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
               {NAV_LINKS.map((link) => {
-                const isHomePath = location.pathname === '/'
-                const targetHref = (link.href === '/#projects' && !isHomePath) ? '/projects' : link.href
                 const active = isActive(link.href)
                 return (
                   <li key={link.href}>
                     <Link
-                      to={targetHref}
+                      to={link.href}
                       onClick={() => handleNavLinkClick(link.href)}
                       className={`relative px-4 py-1.5 rounded-full text-[12px] font-medium transition-all ${active
                         ? 'text-white bg-white/8'
@@ -213,8 +206,6 @@ export default function Navbar() {
           >
             <ul className="flex flex-col gap-1 list-none">
               {NAV_LINKS.map((link, i) => {
-                const isHomePath = location.pathname === '/'
-                const targetHref = (link.href === '/#projects' && !isHomePath) ? '/projects' : link.href
                 const active = isActive(link.href)
                 return (
                   <motion.li
@@ -225,7 +216,7 @@ export default function Navbar() {
                     className="w-full"
                   >
                     <Link
-                      to={targetHref}
+                      to={link.href}
                       onClick={() => handleNavLinkClick(link.href)}
                       className={`relative inline-block py-2.5 px-4 text-[22px] font-semibold transition-all ${active
                         ? 'text-white'
