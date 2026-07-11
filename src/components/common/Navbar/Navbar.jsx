@@ -159,8 +159,8 @@ export default function Navbar() {
                       {active && (
                         <motion.span
                           layoutId="activeUnderline"
-                          className="absolute bottom-1 left-4 right-4 bg-accent-purple z-0"
-                          style={{ height: '1px' }}
+                          className="absolute bottom-1 left-4 right-4 bg-accent-purple z-0 shadow-[0_0_8px_rgba(139,92,246,0.2)]"
+                          style={{ height: '1.2px' }}
                           transition={{ type: 'tween', ease: [0.16, 1, 0.3, 1], duration: 0.38 }}
                         />
                       )}
@@ -226,7 +226,7 @@ export default function Navbar() {
                       <span>{link.label}</span>
                       {active && (
                         <span
-                          className="absolute bottom-1 left-4 right-4 bg-accent-purple"
+                          className="absolute bottom-1 left-4 right-4 bg-accent-purple shadow-[0_0_8px_rgba(139,92,246,0.2)]"
                           style={{ height: '1.2px' }}
                         />
                       )}
