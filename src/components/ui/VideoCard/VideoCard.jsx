@@ -29,6 +29,9 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
     }
   }, [onLoadComplete])
 
+  const isContained = (videoSrc && (videoSrc.includes('youtube') || videoSrc.includes('flowpay'))) ||
+    (poster && (poster.includes('youtube') || poster.includes('flowpay') || poster.includes('flowpay-final-ui')));
+
   return (
     <motion.div
       className={`
@@ -63,20 +66,25 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               onLoadedMetadata={handleLoaded}
               onCanPlay={handleLoaded}
               onError={handleError}
-              className="absolute inset-0 h-full w-full object-cover"
+              className={`absolute inset-0 h-full w-full ${isContained
+                  ? 'object-contain py-[4%] px-0 bg-[#0f0f12]'
+                  : 'object-cover'
+                }`}
               aria-label={alt}
             >
               <source src={videoSrc} type="video/mp4" />
             </video>
             {/* Subtle bottom gradient overlay */}
-            <div
-              aria-hidden="true"
-              className="
-                pointer-events-none absolute inset-x-0 bottom-0 h-1/3
-                bg-gradient-to-t from-background-surface/60 to-transparent
-                z-10
-              "
-            />
+            {!isContained && (
+              <div
+                aria-hidden="true"
+                className="
+                  pointer-events-none absolute inset-x-0 bottom-0 h-1/3
+                  bg-gradient-to-t from-background-surface/60 to-transparent
+                  z-10
+                "
+              />
+            )}
           </>
         ) : poster ? (
           /* Render the mockup image */
@@ -86,7 +94,10 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
             width={800}
             height={450}
             onLoad={handleLoaded}
-            className="absolute inset-0 h-full w-full object-cover"
+            className={`absolute inset-0 h-full w-full ${isContained
+                ? 'object-contain py-[4%] px-0 bg-[#0f0f12]'
+                : 'object-cover'
+              }`}
           />
         ) : (
           /* Simple gray background placeholder */

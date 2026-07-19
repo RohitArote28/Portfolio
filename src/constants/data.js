@@ -83,8 +83,8 @@ export const FOOTER_LINKS = {
   projects: [
     { label: 'Synapse', href: '/projects/synapse' },
     { label: 'Reimagined Youtube', href: '/projects/youtube-reimagined' },
-    { label: 'Flowpay(Dashboard)', href: '/projects/finance-dashboard' },
-    { label: 'Careplus', href: '/projects/careplus' },
+    { label: 'FlowPay (Dashboard)', href: '/projects/finance-dashboard' },
+    { label: 'CarePlus', href: '/projects/careplus' },
   ],
   connect: [
     { label: 'Email', href: `mailto:${PERSONAL.email}` },

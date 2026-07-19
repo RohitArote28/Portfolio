@@ -37,27 +37,54 @@ export default function FlowpayDesignSection() {
               Before progressing to high-fidelity dashboards, I crafted low-fidelity layouts to map out overall product flows. This enabled me to test components for budgeting modules, transaction logs, and key dashboard metrics to secure a clean user experience.
             </p>
 
-            <div className="relative bg-[#121214] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[1222/458] image-hover-zoom">
-              <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
-              <img
-                src="/flowpay-low-fidelity-wireframe.webp"
-                alt="FlowPay Low-Fidelity Wireframes"
-                width={1222}
-                height={458}
-                className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
-                onError={(e) => { e.target.style.opacity = '0'; }}
-                onLoad={(e) => {
-                  e.target.style.opacity = '1';
-                  if (e.target.previousElementSibling) {
-                    e.target.previousElementSibling.style.display = 'none';
-                  }
-                  if (e.target.parentElement) {
-                    e.target.parentElement.style.backgroundColor = 'transparent';
-                    e.target.parentElement.style.borderColor = 'transparent';
-                    e.target.parentElement.style.border = 'none';
-                  }
-                }}
-              />
+            <div className="flex flex-col gap-8 w-full">
+              {/* Wireframe 1 (Left Half) */}
+              <div className="relative bg-[#121214] rounded-3xl overflow-hidden border border-white/5 w-full aspect-[611/458] image-hover-zoom">
+                <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+                <img
+                  src="/flowpay-low-fidelity-wireframe.webp"
+                  alt="FlowPay Low-Fidelity Wireframe - Dashboard View"
+                  width={611}
+                  height={458}
+                  className="absolute top-0 left-0 w-[200%] max-w-none h-full object-cover object-left relative z-10 transition-opacity duration-300 opacity-0"
+                  onError={(e) => { e.target.style.opacity = '0'; }}
+                  onLoad={(e) => {
+                    e.target.style.opacity = '1';
+                    if (e.target.previousElementSibling) {
+                      e.target.previousElementSibling.style.display = 'none';
+                    }
+                    if (e.target.parentElement) {
+                      e.target.parentElement.style.backgroundColor = 'transparent';
+                      e.target.parentElement.style.borderColor = 'transparent';
+                      e.target.parentElement.style.border = 'none';
+                    }
+                  }}
+                />
+              </div>
+
+              {/* Wireframe 2 (Right Half) */}
+              <div className="relative bg-[#121214] rounded-3xl overflow-hidden border border-white/5 w-full aspect-[611/458] image-hover-zoom">
+                <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+                <img
+                  src="/flowpay-low-fidelity-wireframe.webp"
+                  alt="FlowPay Low-Fidelity Wireframe - Detailed Modules"
+                  width={611}
+                  height={458}
+                  className="absolute top-0 right-0 w-[200%] max-w-none h-full object-cover object-right relative z-10 transition-opacity duration-300 opacity-0"
+                  onError={(e) => { e.target.style.opacity = '0'; }}
+                  onLoad={(e) => {
+                    e.target.style.opacity = '1';
+                    if (e.target.previousElementSibling) {
+                      e.target.previousElementSibling.style.display = 'none';
+                    }
+                    if (e.target.parentElement) {
+                      e.target.parentElement.style.backgroundColor = 'transparent';
+                      e.target.parentElement.style.borderColor = 'transparent';
+                      e.target.parentElement.style.border = 'none';
+                    }
+                  }}
+                />
+              </div>
             </div>
             <div className="h-[1px] w-full bg-white/10 mt-12 mb-4" />
           </motion.div>

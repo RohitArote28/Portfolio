@@ -122,7 +122,7 @@ export default function Footer() {
             All rights reserved.
           </p>
           <p className="text-[11px] text-white/60">
-            Designed &amp; built with precision.
+            Built in Figma, coded by hand.
           </p>
         </div>
       </div>
