@@ -62,13 +62,13 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               muted
               loop
               playsInline
-              preload="auto"
+              preload="none"
               onLoadedMetadata={handleLoaded}
               onCanPlay={handleLoaded}
               onError={handleError}
               className={`absolute inset-0 h-full w-full ${isContained
-                  ? 'object-contain py-[4%] px-0 bg-[#0f0f12]'
-                  : 'object-cover'
+                ? 'object-contain py-[4%] px-0 bg-[#0f0f12]'
+                : 'object-cover'
                 }`}
               aria-label={alt}
             >
@@ -95,8 +95,8 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
             height={450}
             onLoad={handleLoaded}
             className={`absolute inset-0 h-full w-full ${isContained
-                ? 'object-contain py-[4%] px-0 bg-[#0f0f12]'
-                : 'object-cover'
+              ? 'object-contain py-[4%] px-0 bg-[#0f0f12]'
+              : 'object-cover'
               }`}
           />
         ) : (

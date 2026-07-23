@@ -28,12 +28,12 @@ export default function CareplusVideoSection() {
               loop
               muted
               playsInline
-              preload="auto"
+              preload="none"
               className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
               onError={() => setVideoError(true)}
-              onLoadedData={(e) => { 
+              onLoadedData={(e) => {
                 setVideoLoaded(true);
-                e.currentTarget.parentElement.style.minHeight = 'auto'; 
+                e.currentTarget.parentElement.style.minHeight = 'auto';
               }}
             >
               <source src="/videos/careplus.mp4" type="video/mp4" />

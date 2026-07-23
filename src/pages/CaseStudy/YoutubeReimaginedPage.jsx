@@ -99,7 +99,6 @@ export default function YoutubeReimaginedPage() {
       <Helmet>
         <title>Youtube Reimagined — Case Study | Rohit Arote</title>
         <meta name="description" content="A bold, modern redesign of YouTube focusing on minimalism, ambient modes, and unified media consumption." />
-        <link rel="preload" as="video" href="/videos/youtube.mp4" type="video/mp4" />
       </Helmet>
 
       {/* ── 1. Hero Title Section ── */}
@@ -167,7 +166,7 @@ export default function YoutubeReimaginedPage() {
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="none"
                 className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => {

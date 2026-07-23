@@ -20,9 +20,7 @@ export default function HomePage() {
           content="Explore the portfolio of Rohit Arote, a UI/UX and Product Designer creating intuitive digital experiences, interaction design, case studies, and modern web interfaces."
         />
         <meta name="robots" content="index, follow" />
-        {/* LCP Optimizations: preload critical project image */}
-        <link rel="preload" href="/synapse-splash.webp" as="image" type="image/webp" fetchpriority="high" />
-
+        {/* Removed below-the-fold preload to maximize mobile LCP */}
         <meta property="og:title" content="Rohit Arote | UI/UX & Product Designer Portfolio" />
         <meta property="og:description" content="Explore the portfolio of Rohit Arote, a UI/UX and Product Designer creating intuitive digital experiences, interaction design, case studies, and modern web interfaces." />
         <meta property="og:type" content="website" />

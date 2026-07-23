@@ -49,7 +49,6 @@ export default function FlowpayDashboardPage() {
       <Helmet>
         <title>FlowPay Dashboard — Case Study | Rohit Arote</title>
         <meta name="description" content="A comprehensive financial dashboard designed to simplify multi-currency management and automate global transfers." />
-        <link rel="preload" as="video" href="/videos/flowpay.mp4" type="video/mp4" />
       </Helmet>
 
       {/* ── 1. Hero Title Section ── */}
@@ -111,7 +110,7 @@ export default function FlowpayDashboardPage() {
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="none"
                 className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => {

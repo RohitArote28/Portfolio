@@ -40,7 +40,6 @@ export default function SynapsePage() {
       <Helmet>
         <title>Synapse Music — Case Study | Rohit Arote</title>
         <meta name="description" content="An AI-powered music streaming conceptual app focusing on collaborative listening and smart discovery." />
-        <link rel="preload" as="video" href="/videos/synapse.mp4" type="video/mp4" />
       </Helmet>
 
       {/* 1. Hero Title Section */}
@@ -111,7 +110,7 @@ export default function SynapsePage() {
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="none"
                 className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => {
