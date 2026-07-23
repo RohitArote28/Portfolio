@@ -1,7 +1,8 @@
+import React, { Suspense } from 'react'
 import { Helmet } from 'react-helmet-async'
 import HeroSection from '../../components/sections/Hero/HeroSection'
-import ProjectsSection from '../../components/sections/Projects/ProjectsSection'
-import { PERSONAL } from '../../constants/data'
+
+const ProjectsSection = React.lazy(() => import('../../components/sections/Projects/ProjectsSection'))
 
 /**
  * HomePage
@@ -19,6 +20,9 @@ export default function HomePage() {
           content="Explore the portfolio of Rohit Arote, a UI/UX and Product Designer creating intuitive digital experiences, interaction design, case studies, and modern web interfaces."
         />
         <meta name="robots" content="index, follow" />
+        {/* LCP Optimizations: preload critical project image */}
+        <link rel="preload" href="/synapse-splash.webp" as="image" type="image/webp" fetchpriority="high" />
+
         <meta property="og:title" content="Rohit Arote | UI/UX & Product Designer Portfolio" />
         <meta property="og:description" content="Explore the portfolio of Rohit Arote, a UI/UX and Product Designer creating intuitive digital experiences, interaction design, case studies, and modern web interfaces." />
         <meta property="og:type" content="website" />
@@ -35,7 +39,9 @@ export default function HomePage() {
       </Helmet>
 
       <HeroSection />
-      <ProjectsSection />
+      <Suspense fallback={null}>
+        <ProjectsSection />
+      </Suspense>
     </>
   )
 }
