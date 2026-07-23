@@ -122,16 +122,11 @@ export default function ChatWidget({ isOpen, onClose }) {
         regenerateChips(filteredPool)
 
         try {
-            const apiKey = import.meta.env.VITE_GROQ_API_KEY
-            if (!apiKey) {
-                throw new Error("Missing API Key")
-            }
-
-            const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+            // Forward the request to our secure Vercel Serverless Function Proxy
+            const res = await fetch("/api/chat", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${apiKey}`
+                    "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
                     model: "llama-3.1-8b-instant",
@@ -150,7 +145,7 @@ export default function ChatWidget({ isOpen, onClose }) {
             setMessages([...newMessages, { role: 'assistant', content: data.choices[0].message.content }])
         } catch (err) {
             console.error(err)
-            setMessages([...newMessages, { role: 'assistant', content: "I'm having trouble connecting to my brain right now! Please make sure VITE_GROQ_API_KEY is properly set in the .env.local file." }])
+            setMessages([...newMessages, { role: 'assistant', content: "I'm having trouble connecting to my brain right now! Please make sure GROQ_API_KEY is properly set in your Vercel Environment Variables." }])
         } finally {
             setIsLoading(false)
         }
