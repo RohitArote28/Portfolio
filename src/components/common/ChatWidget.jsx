@@ -122,22 +122,42 @@ export default function ChatWidget({ isOpen, onClose }) {
         regenerateChips(filteredPool)
 
         try {
-            // Forward the request to our secure Vercel Serverless Function Proxy
-            const res = await fetch("/api/chat", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    model: "llama-3.1-8b-instant",
-                    messages: [
-                        { role: "system", content: getSystemPrompt() },
-                        ...newMessages
-                    ],
-                    temperature: 0.6,
-                    max_tokens: 300
-                })
-            })
+            const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+            let res;
+
+            const reqBody = {
+                model: "llama-3.1-8b-instant",
+                messages: [
+                    { role: "system", content: getSystemPrompt() },
+                    ...newMessages
+                ],
+                temperature: 0.6,
+                max_tokens: 300
+            };
+
+            if (isLocalhost) {
+                // Local dev: fetch Groq directly since Vite doesn't run Vercel /api/chat natively
+                const apiKey = import.meta.env.VITE_GROQ_API_KEY;
+                if (!apiKey) throw new Error("Missing VITE_GROQ_API_KEY in local environment.");
+
+                res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify(reqBody)
+                });
+            } else {
+                // Production: Forward the request to our secure Vercel Serverless Function Proxy
+                res = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(reqBody)
+                });
+            }
 
             if (!res.ok) throw new Error("API call failed")
 
@@ -145,7 +165,7 @@ export default function ChatWidget({ isOpen, onClose }) {
             setMessages([...newMessages, { role: 'assistant', content: data.choices[0].message.content }])
         } catch (err) {
             console.error(err)
-            setMessages([...newMessages, { role: 'assistant', content: "I'm having trouble connecting to my brain right now! Please make sure GROQ_API_KEY is properly set in your Vercel Environment Variables." }])
+            setMessages([...newMessages, { role: 'assistant', content: "Server Error: I'm currently experiencing high traffic or connectivity issues. Please reach out to Rohit directly via the Contact page if you need immediate assistance!" }])
         } finally {
             setIsLoading(false)
         }
