@@ -408,7 +408,7 @@ export default function YoutubeReimaginedPage() {
                 src="/yt_existing_comments.webp"
                 alt="Existing YouTube Comment Section"
                 className="!min-h-0 md:!min-h-0"
-                style={{ aspectRatio: '591/333' }}
+                style={{ aspectRatio: '588/331' }}
                 customRadius="8px"
               />
             </div>

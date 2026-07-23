@@ -43,8 +43,8 @@ export default function FlowpayDesignSection() {
                 <img
                   src="/flowpay-low-fidelity-wireframe.webp"
                   alt="FlowPay Low-Fidelity Wireframes"
-                  width={1280}
-                  height={832}
+                  width={1222}
+                  height={458}
                   className="w-full h-auto max-h-[80vh] object-contain relative z-10 transition-opacity duration-300 opacity-0"
                   onError={(e) => { e.target.style.opacity = '0'; }}
                   onLoad={(e) => {
