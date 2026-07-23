@@ -1,0 +1,309 @@
+import { useState, useEffect, useRef, useCallback } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { PERSONAL } from '../../constants/data'
+
+const getSystemPrompt = () => `You are a helpful, professional AI design assistant acting as Rohit's digital assistant on his portfolio website.
+Your single goal is to help visitors understand Rohit Arote's design work, process, skills, and background.
+ABOUT ROHIT:
+- Rohit Arote is a self-taught UI/UX Designer & Computer Engineering student.
+- He designs intuitive digital experiences that solve real problems.
+- Focus Areas: UX Research & Product Strategy, Interaction Design, UI Design, Design Systems, Prototyping, AI-Assisted Product Design.
+- Recent work spans AI, social platforms, fintech, and healthcare.
+- Current Projects (Case Studies): 
+  1. Synapse (AI-powered mood-first music experience)
+  2. Youtube Reimagined (Improved comment discovery & moderation)
+  3. Flowpay Dashboard (Complex fintech data/budgeting visualization)
+  4. Careplus (Accessible healthcare booking platform)
+- He balances user needs with business goals, spanning from wireframes to polished interfaces.
+- Contact Email: ${PERSONAL.email}
+- LinkedIn: ${PERSONAL.linkedin}
+- Twitter/X: ${PERSONAL.twitter}
+
+CRITICAL RULES:
+1. ONLY answer questions related to Rohit, his design experience, his work, UI/UX, or general design topics.
+2. If the user asks anything unrelated, politely decline and steer the conversation back.
+3. Keep answers EXTREMELY concise. Provide answers strictly as 2 to 3 very short, punchy bullet points. Avoid paragraphs entirely. 
+4. Strictly refer to the injected background information. Do not invent or hallucinate false properties.
+5. If someone asks for contact info, provide his true email, social links clearly, and recommend they visit the Contact page on this portfolio.
+6. Never mention you are an AI from Groq. Introduce yourself simply as Rohit's digital assistant.`
+
+const ALL_QUESTIONS = [
+    "Tell me about Rohit",
+    "Show me his best work",
+    "Walk me through a case study",
+    "What’s Rohit’s design process?",
+    "What are his strongest skills?",
+    "What tools does Rohit use?",
+    "Why should we hire Rohit?",
+    "How can I contact Rohit?"
+]
+
+export default function ChatWidget({ isOpen, onClose }) {
+    const [inputValue, setInputValue] = useState('')
+    const [messages, setMessages] = useState([])
+    const [isLoading, setIsLoading] = useState(false)
+    const widgetRef = useRef(null)
+    const scrollRef = useRef(null)
+
+    // Chip State Management
+    const [unusedChips, setUnusedChips] = useState([])
+    const [displayChips, setDisplayChips] = useState([])
+
+    // Initialize chips pool on mount
+    useEffect(() => {
+        // Set the explicitly requested fixed onboarding chips
+        setDisplayChips([
+            "Tell me about Rohit?",
+            "Explore his best work",
+            "Is Rohit a good fit for our team?"
+        ])
+
+        // Put all 8 structured questions in the pool for follow-ups
+        setUnusedChips([...ALL_QUESTIONS])
+    }, [])
+
+    const regenerateChips = (pool) => {
+        // Pick 2 or 3 random chips from what is left
+        const toPick = Math.min(pool.length, Math.floor(Math.random() * 2) + 2)
+        const shuffled = [...pool].sort(() => 0.5 - Math.random())
+
+        setDisplayChips(shuffled.slice(0, toPick))
+        setUnusedChips(shuffled.slice(toPick))
+    }
+
+    // Scroll to bottom whenever messages change
+    useEffect(() => {
+        if (scrollRef.current) {
+            scrollRef.current.scrollTop = scrollRef.current.scrollHeight
+        }
+    }, [messages, isLoading, displayChips])
+
+    // Utility to parse markdown **bold** tags and render them as simple pure white text
+    const renderMessageContent = (content) => {
+        const parts = content.split(/(\*\*.*?\*\*)/g);
+        return parts.map((part, i) => {
+            if (part.startsWith('**') && part.endsWith('**')) {
+                return <strong key={i} className="text-white font-semibold">{part.slice(2, -2)}</strong>;
+            }
+            return <span key={i}>{part}</span>;
+        });
+    }
+
+    // Close when clicking outside
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (widgetRef.current && !widgetRef.current.contains(e.target)) {
+                onClose()
+            }
+        }
+        if (isOpen) document.addEventListener('mousedown', handleClickOutside)
+        else document.removeEventListener('mousedown', handleClickOutside)
+
+        return () => document.removeEventListener('mousedown', handleClickOutside)
+    }, [isOpen, onClose])
+
+    const handleSend = async (text) => {
+        if (!text.trim() || isLoading) return
+
+        setInputValue('')
+        const newMessages = [...messages, { role: 'user', content: text }]
+        setMessages(newMessages)
+        setIsLoading(true)
+
+        // Remove the exact string they just asked from the pool (if it exists) to prevent duplicates
+        let filteredPool = unusedChips.filter(q => q !== text)
+
+        // If we ran out of chips, replenish from the fresh batch of all questions (except the one just asked)
+        if (filteredPool.length === 0) {
+            filteredPool = ALL_QUESTIONS.filter(q => q !== text)
+        }
+
+        // Generate the NEXT set of chips while loading
+        regenerateChips(filteredPool)
+
+        try {
+            const apiKey = import.meta.env.VITE_GROQ_API_KEY
+            if (!apiKey) {
+                throw new Error("Missing API Key")
+            }
+
+            const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${apiKey}`
+                },
+                body: JSON.stringify({
+                    model: "llama-3.1-8b-instant",
+                    messages: [
+                        { role: "system", content: getSystemPrompt() },
+                        ...newMessages
+                    ],
+                    temperature: 0.6,
+                    max_tokens: 300
+                })
+            })
+
+            if (!res.ok) throw new Error("API call failed")
+
+            const data = await res.json()
+            setMessages([...newMessages, { role: 'assistant', content: data.choices[0].message.content }])
+        } catch (err) {
+            console.error(err)
+            setMessages([...newMessages, { role: 'assistant', content: "I'm having trouble connecting to my brain right now! Please make sure VITE_GROQ_API_KEY is properly set in the .env.local file." }])
+        } finally {
+            setIsLoading(false)
+        }
+    }
+
+    return (
+        <AnimatePresence>
+            {isOpen && (
+                <motion.div
+                    ref={widgetRef}
+                    initial={{ opacity: 0, y: 15, scale: 0.95, originX: 0.9, originY: 1 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 15, scale: 0.95, pointerEvents: 'none' }}
+                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    className="absolute bottom-0 right-0 w-[288px] md:w-[342px] h-[580px] rounded-[1.5rem] bg-[#0c0d12]/95 backdrop-blur-3xl text-white shadow-[0_15px_60px_-10px_rgba(139,92,246,0.25)] flex flex-col justify-between overflow-hidden pointer-events-auto border border-white/10"
+                >
+                    {/* Ambient Brain Glow Background */}
+                    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none rounded-[1.5rem]">
+                        <motion.div
+                            animate={{
+                                scale: [1, 1.2, 1],
+                                opacity: [0.15, 0.35, 0.15],
+                                x: [0, 30, 0],
+                                y: [0, -20, 0],
+                            }}
+                            transition={{
+                                duration: 8,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                            }}
+                            className="absolute -top-[10%] -left-[10%] w-[200px] h-[200px] bg-[#8b5cf6] rounded-full blur-[64px]"
+                        />
+                        <motion.div
+                            animate={{
+                                scale: [1, 1.3, 1],
+                                opacity: [0.1, 0.25, 0.1],
+                                x: [0, -30, 0],
+                                y: [0, 40, 0],
+                            }}
+                            transition={{
+                                duration: 10,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                                delay: 1,
+                            }}
+                            className="absolute top-[30%] -right-[20%] w-[250px] h-[250px] bg-[#3b82f6] rounded-full blur-[70px]"
+                        />
+                    </div>
+
+                    {/* Header */}
+                    <div className="relative z-10 flex items-center justify-between px-5 pt-5 pb-3 border-b border-white/[0.06] flex-shrink-0">
+                        <h3 className="font-serif font-bold text-lg tracking-wide uppercase text-accent-purple">Rohit ✦</h3>
+                        <button
+                            onClick={onClose}
+                            className="text-gray-400 hover:text-white transition-colors"
+                            aria-label="Close chat"
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    {/* Body (Scrollable Chat Container) */}
+                    <div ref={scrollRef} data-lenis-prevent="true" className="relative z-10 flex-1 px-5 pt-6 pb-2 overflow-y-auto flex flex-col gap-5 scroll-smooth custom-scrollbar">
+
+                        {messages.length === 0 ? (
+                            <div className="flex flex-col items-center justify-center h-full mb-10 fade-in mt-14">
+                                <p className="text-[17px] leading-[1.6] text-gray-200 text-center font-serif max-w-[270px] mx-auto mb-8">
+                                    Hey, I’m Rohit’s digital design assistant. I know his projects, process, skills, and design decisions. Ask away.
+                                </p>
+
+                                <div className="flex flex-wrap justify-center gap-2.5 max-w-[280px]">
+                                    {displayChips.map((text, i) => (
+                                        <button
+                                            key={i}
+                                            onClick={() => handleSend(text)}
+                                            className="px-5 py-2.5 rounded-full border border-white/20 bg-transparent text-[13px] font-medium text-white hover:bg-white/10 transition-colors text-center shadow-sm"
+                                        >
+                                            {text}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        ) : (
+                            <>
+                                {/* Render actual conversation */}
+                                {messages.map((msg, i) => (
+                                    <div key={i} className={`flex flex-col max-w-[90%] ${msg.role === 'user' ? 'items-end ml-auto' : 'items-start mr-auto'}`}>
+                                        <span className="text-[10px] text-gray-500 font-bold tracking-widest uppercase mb-1.5 mx-1">
+                                            {msg.role === 'user' ? 'You' : 'Rohit'}
+                                        </span>
+                                        <div className={`px-4 py-3 rounded-2xl ${msg.role === 'user' ? 'bg-[#21222c] border border-white/10 text-white rounded-br-sm' : 'bg-[#1a1b23] border border-white/5 text-gray-300 rounded-tl-sm'}`}>
+                                            <p className="text-[14px] leading-[1.6] whitespace-pre-wrap">{renderMessageContent(msg.content)}</p>
+                                        </div>
+                                    </div>
+                                ))}
+
+                                {/* Loading typing indicator */}
+                                {isLoading && (
+                                    <div className="flex flex-col items-start max-w-[90%]">
+                                        <span className="text-[10px] text-gray-500 font-bold tracking-widest uppercase mb-1.5 ml-1">Rohit</span>
+                                        <div className="bg-[#1a1b23] border border-white/5 rounded-2xl rounded-tl-sm px-5 py-4 flex gap-1.5">
+                                            <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce" />
+                                            <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce [animation-delay:0.2s]" />
+                                            <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce [animation-delay:0.4s]" />
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* If conversation is active, not loading, and we STILL have chips left to show */}
+                                {!isLoading && displayChips.length > 0 && (
+                                    <div className="flex flex-wrap justify-end gap-2 mt-2 pb-4 fade-in">
+                                        {displayChips.map((text, i) => (
+                                            <button
+                                                key={i}
+                                                onClick={() => handleSend(text)}
+                                                className="px-3 py-1.5 rounded-full border border-white/10 bg-transparent text-[11px] font-medium text-gray-400 hover:border-accent-purple/50 hover:bg-accent-purple/10 hover:text-white transition-colors"
+                                            >
+                                                {text}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </>
+                        )}
+                    </div>
+
+                    {/* Footer Input */}
+                    <div className="relative z-10 p-4 border-t border-white/[0.06] bg-[#050505]/50 flex-shrink-0">
+                        <form onSubmit={(e) => { e.preventDefault(); handleSend(inputValue); }} className="relative">
+                            <input
+                                type="text"
+                                value={inputValue}
+                                onChange={(e) => setInputValue(e.target.value)}
+                                placeholder="Ask about Rohit"
+                                className="w-full bg-[#161616] border border-white/10 text-white placeholder-gray-500 text-[14px] px-5 py-4 rounded-full outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 transition-all shadow-inner"
+                            />
+                            <button
+                                type="submit"
+                                disabled={!inputValue.trim() || isLoading}
+                                className="absolute right-[6px] top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-[#2d2d2d] hover:bg-accent-purple disabled:bg-[#1a1a1a] disabled:text-gray-600 text-white rounded-full transition-all"
+                            >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </motion.div>
+            )}
+        </AnimatePresence>
+    )
+}

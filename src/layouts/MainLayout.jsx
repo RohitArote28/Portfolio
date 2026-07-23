@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
 import Navbar from '../components/common/Navbar/Navbar'
 import Footer from '../components/common/Footer/Footer'
+import ChatWidget from '../components/common/ChatWidget'
 import { useLenis } from '../hooks/useLenis'
 
 /**
@@ -23,6 +24,56 @@ export default function MainLayout({ children }) {
   const isHome = location.pathname === '/'
   const { scrollYProgress } = useScroll()
   const [toast, setToast] = useState({ visible: false, message: '' })
+  const [showGreeting, setShowGreeting] = useState(true)
+  const [isChatOpen, setIsChatOpen] = useState(false)
+
+  // Icon fading system
+  const [iconOpacity, setIconOpacity] = useState(1)
+  const [iconVisible, setIconVisible] = useState(true)
+
+  useEffect(() => {
+    if (!isHome) {
+      setIconOpacity(1)
+      setIconVisible(true)
+      return
+    }
+
+    const handleScroll = () => {
+      const projectsEl = document.getElementById('projects');
+      const footerEl = document.querySelector('footer');
+
+      let newOpacity = 1;
+      let newVisible = true;
+
+      // Drop to 30% opacity when projects section arrives exactly into standard view
+      if (projectsEl) {
+        const top = projectsEl.getBoundingClientRect().top;
+        if (top <= window.innerHeight * 0.75) {
+          newOpacity = 0.3;
+        }
+      }
+
+      // Hide completely when footer enters view
+      if (footerEl) {
+        const top = footerEl.getBoundingClientRect().top;
+        if (top <= window.innerHeight - 50) {
+          newVisible = false;
+        }
+      }
+
+      setIconOpacity(newOpacity);
+      setIconVisible(newVisible);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // initialize state
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isHome]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowGreeting(false), 6000)
+    return () => clearTimeout(timer)
+  }, [])
 
   // Smooth out the progress bar movement using a spring
   const scaleX = useSpring(scrollYProgress, {
@@ -102,6 +153,90 @@ export default function MainLayout({ children }) {
         {children}
       </main>
       <Footer />
+
+      {/* Floating Rotating AI Icon (Only on Home Page) */}
+      {isHome && (
+        <div className="fixed bottom-6 right-6 z-[50] flex flex-col items-end pointer-events-none">
+
+          {/* Timed Greeting Bubble */}
+          <AnimatePresence>
+            {showGreeting && (
+              <motion.div
+                initial={{ opacity: 0, y: 15, scale: 0.9, originX: 0.8, originY: 1 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
+                className="relative mb-3 mr-2 bg-[#13141a]/85 backdrop-blur-xl border border-white/10 text-white px-5 py-2.5 rounded-2xl shadow-[0_0_25px_rgba(139,92,246,0.15)] text-[13px] font-medium tracking-tight whitespace-nowrap pointer-events-auto cursor-pointer"
+                onClick={() => setShowGreeting(false)}
+              >
+                Ask me about Rohit's design work!
+                {/* Tooltip Tail pointing at the avatar */}
+                <div className="absolute -bottom-[7px] right-[24px] w-[14px] h-[14px] bg-[#13141a] border-b border-r border-white/10 rotate-45 z-[-1]" />
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* The Chat Box Popup Container */}
+          <ChatWidget isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} />
+
+          <AnimatePresence>
+            {!isChatOpen && iconVisible && (
+              <motion.div
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: iconOpacity }}
+                exit={{ scale: 0, opacity: 0, pointerEvents: 'none' }}
+                transition={{ duration: 0.15, ease: "easeOut" }}
+                onClick={(e) => {
+                  e.stopPropagation(); // prevent immediate close
+                  setIsChatOpen(true);
+                  setShowGreeting(false);
+                }}
+                whileHover={{ scale: 1.05, opacity: 1 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative w-[52px] h-[52px] md:w-[68px] md:h-[68px] rounded-full flex items-center justify-center shadow-lg bg-[#0c0d12] border border-white/5 cursor-pointer backdrop-blur-md pointer-events-auto"
+              >
+                {/* Liquid / Jelly Edge Animation */}
+                <motion.svg
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
+                  className="absolute inset-0 w-full h-full text-accent-purple pointer-events-none drop-shadow-[0_0_8px_rgba(139,92,246,0.5)]"
+                  viewBox="0 0 100 100"
+                >
+                  <motion.path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    initial={{ d: "M 50, 2 C 76.5, 2 98, 23.5 98, 50 C 98, 76.5 76.5, 98 50, 98 C 23.5, 98 2, 76.5 2, 50 C 2, 23.5 23.5, 2 50, 2 Z" }}
+                    animate={{
+                      d: [
+                        "M 50, 2 C 76.5, 2 98, 23.5 98, 50 C 98, 76.5 76.5, 98 50, 98 C 23.5, 98 2, 76.5 2, 50 C 2, 23.5 23.5, 2 50, 2 Z",
+                        "M 50, 5 C 78, 2 95, 26 95, 50 C 95, 78 72, 98 50, 95 C 22, 92 5, 74 5, 50 C 5, 26 22, 8 50, 5 Z",
+                        "M 50, 2 C 74, 5 98, 22 98, 50 C 98, 74 78, 97 50, 98 C 26, 99 2, 78 2, 50 C 2, 22 26, -1 50, 2 Z",
+                        "M 50, 4 C 76, 2 94, 25 96, 50 C 98, 76 74, 96 50, 96 C 24, 96 4, 76 4, 50 C 4, 25 24, 6 50, 4 Z",
+                        "M 50, 2 C 76.5, 2 98, 23.5 98, 50 C 98, 76.5 76.5, 98 50, 98 C 23.5, 98 2, 76.5 2, 50 C 2, 23.5 23.5, 2 50, 2 Z"
+                      ]
+                    }}
+                    transition={{
+                      duration: 6,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                </motion.svg>
+
+                {/* Image */}
+                <img
+                  src="/ai-icon.webp?v=2"
+                  alt="AI Assistant"
+                  className="w-[88%] h-[88%] object-cover rounded-full pointer-events-none"
+                  loading="lazy"
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
 
       {/* Floating Success Notification Toast */}
       <AnimatePresence>
