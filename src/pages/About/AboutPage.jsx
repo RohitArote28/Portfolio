@@ -1,7 +1,8 @@
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
-import { RiArrowRightUpLine, RiArrowRightLine } from 'react-icons/ri'
+import { RiArrowRightUpLine, RiArrowRightLine, RiRobot2Fill, RiFlashlightFill, RiPenNibFill } from 'react-icons/ri'
+import { SiFigma, SiMiro, SiFramer, SiCanva, SiHtml5, SiCss, SiOpenai } from 'react-icons/si'
 import { PERSONAL } from '../../constants/data'
 import { getImageDimensions } from '../../utils/imageDimensions'
 
@@ -260,7 +261,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col gap-4 relative"
+              className="flex flex-col gap-4 relative w-[85%] max-w-[260px] mx-auto md:w-full md:max-w-none md:mx-0"
             >
               {/* Stacked Container */}
               <div
@@ -410,7 +411,71 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Ã¢â€â‚¬Ã¢â€â‚¬ 4. Contact Section Ã¢â€â‚¬Ã¢â€â‚¬ */}
+      {/* —— 4. Tools Section —— */}
+      <section className="py-20 md:py-24 border-t border-white/5 bg-[#0a0a0a]/60">
+        <div className="container max-w-[1000px]">
+          <div className="flex flex-col gap-10">
+
+            <div className="flex flex-col gap-2">
+              <span className="text-[10px] font-bold tracking-[0.25em] text-[#8b5cf6] uppercase">
+                Arsenal
+              </span>
+              <h2 className="text-3xl font-bold tracking-tight text-white">
+                Tools
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-3 md:gap-4 mt-2">
+              {[
+                { icons: [{ Icon: SiFigma, color: '#F24E1E' }], label: "Figma (Primary)" },
+                { icons: [{ Icon: RiPenNibFill, color: '#FF61F6' }], label: "Adobe XD" },
+                { icons: [{ Icon: SiFramer, color: '#0055FF' }], label: "Framer" },
+                { icons: [{ Icon: RiFlashlightFill, color: '#FFD700' }], label: "Jitter" },
+                { icons: [{ Icon: SiOpenai, color: '#10A37F' }, { Icon: RiRobot2Fill, color: '#a78bfa' }], label: "AI Tools" },
+                { icons: [{ Icon: SiMiro, color: '#050038' }], label: "Miro" },
+                { icons: [{ Icon: SiCanva, color: '#00C4CC' }], label: "Canva" },
+                { icons: [{ Icon: SiHtml5, color: '#E34F26' }, { Icon: SiCss, color: '#1572B6' }], label: "HTML5 & CSS3" },
+              ].map((pill, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative overflow-hidden inline-flex items-center gap-3 bg-[#111114] border border-white/10 px-5 py-2.5 rounded-full hover:bg-white/[0.03] hover:border-white/15 transition-colors shadow-sm group"
+                >
+                  {/* Glass Reflection Shimmer Animation (4s loop) */}
+                  <motion.div
+                    animate={{
+                      x: ['-250%', '350%'],
+                    }}
+                    transition={{
+                      duration: 1.2,
+                      ease: 'easeInOut',
+                      repeat: Infinity,
+                      repeatDelay: 4,
+                      delay: idx * 0.15 // Stagger the shine slightly across chips
+                    }}
+                    className="absolute top-0 bottom-0 left-0 w-[40%] bg-gradient-to-r from-transparent via-white/[0.07] to-transparent skew-x-[-25deg] pointer-events-none z-0"
+                  />
+
+                  <div className="relative z-10 flex items-center gap-1.5 opacity-90 group-hover:opacity-100">
+                    {pill.icons.map((item, i) => (
+                      <item.Icon key={i} size={15} style={{ color: item.color }} />
+                    ))}
+                  </div>
+                  <span className="relative z-10 text-[14px] font-medium text-[#e4e4e7] tracking-wide">
+                    {pill.label}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* —— 5. Contact Section —— */}
       <section id="contact" className="py-20 md:py-28 border-t border-white/5">
         <div className="container max-w-[1000px]">
           <div className="flex flex-col gap-6 md:gap-8">

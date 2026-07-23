@@ -8,7 +8,7 @@ export const PROJECTS = [
     description:
       'A mood-first music experience that makes discovering, sharing, and enjoying music feel more personal through AI-powered recommendations and collaborative listening.',
     tags: ['50+ Screens', 'AI Personalization', 'UX Research'],
-    video: '/videos/homepage/synapse.mp4',
+    video: '/videos/synapse.mp4',
     image: '/synapse-splash.webp',
     align: 'right', // text block is on the right, preview on the left
     caseStudy: '/projects/synapse',
@@ -20,7 +20,7 @@ export const PROJECTS = [
     description:
       'Redesigned the YouTube experience by improving comment discovery, moderation, and community engagement through AI-assisted features.',
     tags: ['90% Task Success', '29% Faster'],
-    video: '/videos/homepage/youtube.mp4',
+    video: '/videos/youtube.mp4',
     image: '/youtube-final-ui-mock.webp',
     align: 'left', // text block is on the left, preview on the right
     caseStudy: '/projects/youtube-reimagined',
@@ -32,7 +32,7 @@ export const PROJECTS = [
     description:
       'Designed a finance dashboard that transforms complex financial data into clear insights for budgeting, spending, and decision-making.',
     tags: ['Fintech UX', 'Data Visualization', 'Design System'],
-    video: '/videos/homepage/flowpay.mp4',
+    video: '/videos/flowpay.mp4',
     image: '/flowpay-final-ui.webp',
     align: 'right',
     caseStudy: '/projects/finance-dashboard',
@@ -44,7 +44,7 @@ export const PROJECTS = [
     description:
       'Designed a healthcare platform that helps patients quickly find doctors, book appointments, and access essential medical information.',
     tags: ['Accessibility', 'Responsive Design'],
-    video: '/videos/homepage/careplus.mp4',
+    video: '/videos/careplus.mp4',
     image: '/careplus-final-ui.webp',
     align: 'left',
     caseStudy: '/projects/careplus',

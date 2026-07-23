@@ -75,7 +75,7 @@ export default function DesignSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="relative bg-[#121214] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[349/756] image-hover-zoom"
+              className="relative bg-[#121214] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-[65%] max-w-[220px] mx-auto lg:mx-0 lg:max-w-none lg:w-full aspect-[349/756] image-hover-zoom"
             >
               {/* Missing Image Placeholder */}
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
@@ -324,7 +324,7 @@ export default function DesignSection() {
                   title: "Music Discovery",
                   desc: "Find artists based on emotion or activity",
                   image: "synapse-ai-music-discovery.webp",
-                  textPosition: "bottom"
+                  textPosition: "top"
                 },
                 {
                   title: "Playlist Generation",
@@ -336,7 +336,7 @@ export default function DesignSection() {
                   title: "Smart Recommendations",
                   desc: "Continuously improve suggestions using listening behavior.",
                   image: "synapse-ai-smart-recommendations.webp",
-                  textPosition: "bottom"
+                  textPosition: "top"
                 },
                 {
                   title: "Conversational Search",
@@ -345,10 +345,10 @@ export default function DesignSection() {
                   textPosition: "top"
                 }
               ].map((feature, idx) => (
-                <div key={idx} className="flex flex-col gap-6">
+                <div key={idx} className="flex flex-col gap-6 w-[65%] max-w-[220px] mx-auto sm:max-w-none sm:w-full">
 
                   {feature.textPosition === 'top' && (
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col gap-2 md:min-h-[90px] lg:min-h-[105px]">
                       <h4 className="text-white font-bold text-[16px]">{feature.title}</h4>
                       <p className="text-[#a1a1aa] text-[14.5px] leading-relaxed">{feature.desc}</p>
                     </div>

@@ -16,14 +16,14 @@ const youtubeSections = [
   { id: 'next-steps', label: 'Next Steps' }
 ]
 
-function ImagePlaceholder({ src, alt, className = "", style = {}, noBorder = false, noRadius = false, customRadius = null }) {
+function ImagePlaceholder({ src, alt, className = "", style = {}, noBorder = false, noRadius = false, customRadius = null, disableZoom = false }) {
   const [imgError, setImgError] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const filename = src.replace('/', '')
   const dims = getImageDimensions(src)
   return (
     <div
-      className={`w-full min-h-[300px] md:min-h-[500px] overflow-hidden relative bg-[#0f0f12] flex items-center justify-center image-hover-zoom ${className}`}
+      className={`w-full min-h-[300px] md:min-h-[500px] overflow-hidden relative bg-[#0f0f12] flex items-center justify-center ${disableZoom ? '' : 'image-hover-zoom'} ${className}`}
       style={{
         borderRadius: customRadius !== null ? customRadius : (noRadius ? '0px' : '16px'),
         border: noBorder ? 'none' : '1px solid rgba(255, 255, 255, 0.05)',
@@ -578,6 +578,7 @@ export default function YoutubeReimaginedPage() {
               src="/yt_design_search.webp"
               alt="Search experience redesign annotated mockup"
               className="shadow-lg"
+              disableZoom={true}
             />
           </div>
 
@@ -591,6 +592,7 @@ export default function YoutubeReimaginedPage() {
               <ImagePlaceholder
                 src="/yt_design_comments_redesign.webp"
                 alt="Comment section mockup"
+                disableZoom={true}
               />
             </div>
           </div>
@@ -671,8 +673,8 @@ export default function YoutubeReimaginedPage() {
               We tested two variations of comment sorting interfaces to determine which layout best highlighted insightful conversations rather than just the most-liked top comments. Evaluated usability, clarity, and the amount of meaningful engagement each variation fostered.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <ImagePlaceholder src="/yt_test1_a.webp" alt="Test 1 Option A" noBorder={true} noRadius={true} />
-              <ImagePlaceholder src="/yt_test1_b.webp" alt="Test 1 Option B" noBorder={true} noRadius={true} />
+              <ImagePlaceholder src="/yt_test1_a.webp" alt="Test 1 Option A" noBorder={true} noRadius={true} disableZoom={true} />
+              <ImagePlaceholder src="/yt_test1_b.webp" alt="Test 1 Option B" noBorder={true} noRadius={true} disableZoom={true} />
             </div>
           </div>
 

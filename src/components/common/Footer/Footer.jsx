@@ -56,7 +56,7 @@ function FooterLink({ link, withIcon = false }) {
 function FooterColumn({ title, links, withIcons = false }) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/70">
+      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white">
         {title}
       </p>
       <ul className="flex flex-col gap-3 list-none">

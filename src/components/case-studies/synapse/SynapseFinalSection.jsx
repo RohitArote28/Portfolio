@@ -32,9 +32,9 @@ export default function SynapseFinalSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="w-full flex items-center justify-center max-w-4xl mx-auto"
+          className="w-full flex items-center justify-center max-w-4xl mx-auto mb-16"
         >
-          <div className="w-full min-h-[400px] md:min-h-[600px] rounded-[32px] overflow-hidden border border-white/5 relative bg-[#121214]">
+          <div className="w-full aspect-[1203/794] md:min-h-[500px] rounded-[32px] overflow-hidden border border-white/5 relative bg-[#121214]">
             <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
 
             <img
@@ -42,19 +42,12 @@ export default function SynapseFinalSection() {
               alt="Synapse Final UI"
               width={1203}
               height={794}
-              className="max-w-full max-h-[70vh] md:max-h-[800px] w-auto h-auto object-contain relative z-10 transition-opacity duration-300 opacity-0"
+              className="w-full h-full object-cover relative z-10 transition-opacity duration-300 opacity-0 image-hover-zoom"
               onError={(e) => { e.target.style.display = 'none'; }}
               onLoad={(e) => {
                 e.target.style.opacity = '1';
                 if (e.target.previousElementSibling) {
                   e.target.previousElementSibling.style.display = 'none';
-                }
-                if (e.target.parentElement) {
-                  e.target.parentElement.style.width = 'fit-content';
-                  e.target.parentElement.style.margin = '0 auto';
-                  e.target.parentElement.style.minHeight = 'auto';
-                  e.target.parentElement.style.backgroundColor = 'transparent';
-                  e.target.parentElement.style.borderColor = 'transparent';
                 }
               }}
             />

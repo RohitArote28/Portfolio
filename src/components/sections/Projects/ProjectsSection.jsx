@@ -39,7 +39,7 @@ function ProjectText({ project, fromLeft }) {
           <CaseStudyButton href={project.caseStudy} label="Case study" />
         </div>
         <div className="flex flex-wrap gap-2">
-          {project.tags.map(tag => <Tag key={tag}>{tag}</Tag>)}
+          {project.tags.map((tag, i) => <Tag key={tag} index={i}>{tag}</Tag>)}
         </div>
       </div>
     </motion.div>
