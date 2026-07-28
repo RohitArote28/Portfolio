@@ -177,13 +177,23 @@ export default function HeroSection() {
             document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
           }}
           aria-label="Scroll to projects"
-          className="mt-[28px] group flex flex-col items-center gap-2.5 text-[#52525b] hover:text-white transition-colors duration-300 cursor-none"
+          className="mt-[28px] group flex flex-col items-center gap-2.5 transition-colors duration-300 cursor-none"
         >
-          <span className="text-[11px] uppercase tracking-[0.25em] font-bold">See my work</span>
+          <motion.span
+            className="text-[11px] uppercase tracking-[0.25em] font-bold text-transparent bg-clip-text"
+            style={{
+              backgroundImage: 'linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #c084fc 50%, #ffffff 60%, #ffffff 100%)',
+              backgroundSize: '200% 100%',
+            }}
+            animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
+            transition={{ repeat: Infinity, duration: 3, ease: 'linear' }}
+          >
+            Scroll
+          </motion.span>
           <motion.span
             animate={{ y: [0, 5, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="text-accent-purple group-hover:text-white transition-colors duration-300"
+            className="text-white transition-colors duration-300"
           >
             ↓
           </motion.span>
