@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { RiArrowRightLine } from 'react-icons/ri'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import CaseStudyDots from '../../components/ui/CaseStudyDots/CaseStudyDots'
 import { getImageDimensions } from '../../utils/imageDimensions'
 
@@ -73,6 +73,23 @@ function ImagePlaceholder({ src, alt, className = "", style = {}, noBorder = fal
 export default function YoutubeReimaginedPage() {
   const [videoError, setVideoError] = useState(false)
   const [videoLoaded, setVideoLoaded] = useState(false)
+
+  const finalDesignRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: finalDesignRef,
+    offset: ["start 95%", "center center"] // Triggers continuously from when the top enters viewport until it hits the center
+  })
+
+  // Smooth cinematic transforms
+  const rotateX = useTransform(scrollYProgress, [0, 1], [35, 0])
+  const scale = useTransform(scrollYProgress, [0, 1], [0.8, 1])
+  const y = useTransform(scrollYProgress, [0, 1], [120, 0])
+  const opacity = useTransform(scrollYProgress, [0, 0.7, 1], [0.1, 1, 1])
+  const boxShadow = useTransform(
+    scrollYProgress,
+    [0, 1],
+    ["0px 4px 20px rgba(0,0,0,0.8)", "0px 25px 60px rgba(248,113,113,0.15)"] // Glows red when flat
+  )
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -753,35 +770,59 @@ export default function YoutubeReimaginedPage() {
             <div className="h-[1px] w-full bg-white/10" />
           </div>
 
-          {/* Final UI Image Placeholder without Carousel Arrows */}
-          <div className="w-full flex items-center justify-center mt-12 mx-auto">
-            <div className="w-full min-h-[400px] md:min-h-[600px] rounded-2xl overflow-hidden border border-white/5 relative bg-[#121214]">
-
+          {/* Final UI Cinematic Scroll Presentation */}
+          <div
+            ref={finalDesignRef}
+            className="w-full flex items-center justify-center mt-12 mx-auto perspective-[2000px] md:py-16"
+            style={{ perspective: "2000px" }}
+          >
+            <motion.div
+              style={{
+                rotateX,
+                scale,
+                y,
+                opacity,
+                boxShadow,
+                transformStyle: "preserve-3d",
+                transformOrigin: "bottom center"
+              }}
+              className="w-full max-w-[1200px] rounded-[16px] md:rounded-[24px] overflow-hidden border border-white/10 relative bg-[#0a0a0c] flex items-center justify-center will-change-transform"
+            >
               {/* Shimmer Loading Skeleton */}
-              <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+              <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#0a0a0c] via-[#1a1a1f] to-[#0a0a0c] bg-[length:200%_100%] animate-pulse" />
 
               <img
                 src="/youtube-final-ui-mock.webp"
                 alt="Youtube Final UI"
-                width={588}
-                height={331}
-                className="max-w-full max-h-[70vh] md:max-h-[800px] w-auto h-auto object-contain relative z-10 transition-opacity duration-300 opacity-0"
+                width={1200}
+                height={675}
+                className="w-full h-auto object-cover relative z-10 transition-opacity duration-500 opacity-0"
                 onError={(e) => { e.target.style.display = 'none'; }}
-                onLoad={(e) => { e.target.style.opacity = '1'; if (e.target.parentElement) { e.target.parentElement.style.width = 'fit-content'; e.target.parentElement.style.margin = '0 auto'; e.target.parentElement.style.minHeight = 'auto'; } }}
+                onLoad={(e) => { e.target.style.opacity = '1'; }}
               />
-            </div>
+
+              {/* High-fidelity Mac-like subtle gloss reflection on the screen */}
+              <div className="absolute inset-0 top-0 left-0 w-full h-[40%] bg-gradient-to-b from-white/10 to-transparent pointer-events-none z-20 mix-blend-overlay" />
+            </motion.div>
           </div>
 
           {/* Separate Prototype Button */}
-          <div className="w-full flex justify-center mt-8 md:mt-12">
-            <a
+          <div className="w-full flex justify-center mt-8 md:mt-12 relative z-50">
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 25 }}
               href="https://www.figma.com/proto/nIbNXrch7OPMOGdjTsreAh/Youtube-Redesign?node-id=252-5560&viewport=-381%2C-155%2C0.35&t=O5d1ZlNddoMyUPtH-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=252%3A5560&page-id=1%3A2"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#f4f4f5] text-[#09090b] text-[15px] font-bold px-8 py-3.5 rounded-full hover:bg-white hover:scale-105 transition-all duration-300 shadow-lg shadow-white/5"
+              className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[15px] font-medium px-8 py-3.5 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors"
             >
-              View Prototype
-            </a>
+              <span>View Prototype</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-80">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </motion.a>
           </div>
 
         </div>

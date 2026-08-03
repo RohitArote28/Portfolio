@@ -74,7 +74,7 @@ export default function AboutPage() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
-  const [activeCard, setActiveCard] = useState(0) // 0 = Beach Front, 1 = OG Front
+  const [activeCard, setActiveCard] = useState(0) // 0 = Beach Front, 1 = OG Front, 2 = Professional
   const [isSwapping, setIsSwapping] = useState(false)
 
   // Cursor capsule — zero re-renders on move (direct DOM writes via rAF)
@@ -88,9 +88,29 @@ export default function AboutPage() {
     if (isSwapping) return
     setIsSwapping(true)
     setTimeout(() => {
-      setActiveCard(prev => (prev === 0 ? 1 : 0))
+      setActiveCard(prev => (prev + 1) % 3)
       setIsSwapping(false)
     }, 280)
+  }
+
+  const getCardStateClasses = (cardIndex, activeIndex, isSwapping) => {
+    if (cardIndex === activeIndex) {
+      if (isSwapping) {
+        return "-translate-x-[110%] -rotate-[8deg] z-40 opacity-70 scale-95";
+      }
+      return "translate-x-0 translate-y-0 rotate-0 z-30 group-hover:translate-x-[6px] group-hover:translate-y-[6px] group-hover:rotate-[2deg]";
+    }
+
+    // Determine the position in the stack
+    const diff = (cardIndex - activeIndex + 3) % 3;
+    if (diff === 1) {
+      // Middle card
+      return "translate-x-[8px] translate-y-[8px] rotate-[4deg] z-20 group-hover:-translate-x-3 group-hover:-translate-y-6 group-hover:-rotate-[2deg]";
+    }
+    if (diff === 2) {
+      // Bottom card
+      return "translate-x-[16px] translate-y-[16px] rotate-[8deg] z-10 group-hover:-translate-x-8 group-hover:-translate-y-12 group-hover:-rotate-[5deg]";
+    }
   }
 
   const handleImageMouseEnter = useCallback(() => {
@@ -308,12 +328,7 @@ export default function AboutPage() {
                 </div>
                 {/* Card 1 (Beach Image) */}
                 <div
-                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${activeCard === 0
-                    ? isSwapping
-                      ? "-translate-x-[110%] -rotate-[8deg] z-30 opacity-70 scale-95"
-                      : "translate-x-0 translate-y-0 rotate-0 z-20 group-hover:translate-x-[6px] group-hover:translate-y-[6px] group-hover:rotate-[2deg]"
-                    : "translate-x-[8px] translate-y-[8px] rotate-[4deg] z-10 group-hover:-translate-x-6 group-hover:-translate-y-12 group-hover:-rotate-[5deg]"
-                    }`}
+                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${getCardStateClasses(0, activeCard, isSwapping)}`}
                 >
                   <ImagePlaceholder
                     src="/about_beach.webp"
@@ -325,12 +340,7 @@ export default function AboutPage() {
 
                 {/* Card 2 (OG Image / Portfolio Mockup) */}
                 <div
-                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${activeCard === 1
-                    ? isSwapping
-                      ? "-translate-x-[110%] -rotate-[8deg] z-30 opacity-70 scale-95"
-                      : "translate-x-0 translate-y-0 rotate-0 z-20 group-hover:translate-x-[6px] group-hover:translate-y-[6px] group-hover:rotate-[2deg]"
-                    : "translate-x-[8px] translate-y-[8px] rotate-[4deg] z-10 group-hover:-translate-x-6 group-hover:-translate-y-12 group-hover:-rotate-[5deg]"
-                    }`}
+                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${getCardStateClasses(1, activeCard, isSwapping)}`}
                 >
                   <ImagePlaceholder
                     src="/about_secondary.webp"
@@ -340,10 +350,22 @@ export default function AboutPage() {
                   <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/10 pointer-events-none z-30" />
                 </div>
 
+                {/* Card 3 (Professional Image) */}
+                <div
+                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${getCardStateClasses(2, activeCard, isSwapping)}`}
+                >
+                  <ImagePlaceholder
+                    src="/about_third.avif"
+                    alt="Some professional shots"
+                  />
+                  {/* Subtle Gloss Highlights */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/10 pointer-events-none z-30" />
+                </div>
+
               </div>
 
               <p className="text-[13px] italic text-[#52525b] tracking-wide pl-1 mt-2">
-                Click cards to cycle: {activeCard === 0 ? "outside of work, I love spending time near the water" : "designing premium & high performance digital products"}
+                Click cards to cycle: {activeCard === 0 ? "outside of work, I love spending time near the water" : activeCard === 1 ? "love traveling too" : "some professional shots"}
               </p>
             </motion.div>
 

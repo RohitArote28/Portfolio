@@ -1,6 +1,7 @@
 const IMAGE_DIMENSIONS = {
     '/about_beach.webp': { width: 1200, height: 1600 },
     '/about_secondary.webp': { width: 2890, height: 4096 },
+    '/about_third.avif': { width: 1200, height: 1600 },
     '/careplus-booking.webp': { width: 787, height: 490 },
     '/careplus-directory.webp': { width: 787, height: 490 },
     '/careplus-final-ui.webp': { width: 998, height: 594 },
