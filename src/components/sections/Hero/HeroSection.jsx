@@ -1,10 +1,110 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef, useState, useEffect } from 'react'
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
 import { PERSONAL } from '../../../constants/data'
 
 const wordVariants = {
   hidden: { opacity: 0, y: 24, filter: 'blur(6px)' },
   visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
+}
+
+/**
+ * Interactive "Peek" Portrait Component
+ * Floats a portrait tied to the mouse position via springs
+ */
+function InteractivePortrait({ name }) {
+  const [isHovered, setIsHovered] = useState(false)
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
+
+  // Fluid spring configuration for buttery cursor tracking
+  const springConfig = { damping: 25, stiffness: 250, mass: 0.5 }
+  const x = useSpring(mouseX, springConfig)
+  const y = useSpring(mouseY, springConfig)
+
+  // Tilt the card based on screen position
+  const rotate = useTransform(x, [0, typeof window !== 'undefined' ? window.innerWidth : 1200], [-12, 12])
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      // Set to current mouse coordinates
+      mouseX.set(e.clientX)
+      mouseY.set(e.clientY)
+    }
+
+    if (isHovered) {
+      window.addEventListener('mousemove', handleMouseMove)
+    }
+    return () => window.removeEventListener('mousemove', handleMouseMove)
+  }, [isHovered, mouseX, mouseY])
+
+  return (
+    <>
+      <span
+        onMouseEnter={(e) => {
+          // Instantly bind coordinates on enter so it doesn't animate from origin
+          mouseX.set(e.clientX)
+          mouseY.set(e.clientY)
+          setIsHovered(true)
+        }}
+        onMouseLeave={() => setIsHovered(false)}
+        className="relative inline-block font-medium cursor-crosshair group pb-1"
+      >
+        <span className="relative z-[60] text-white transition-all duration-300 group-hover:text-[#e9d5ff]">
+          {name}
+        </span>
+
+        {/* Sequential Glowing Dashed Underline */}
+        <div className="absolute bottom-[2px] left-0 w-full flex justify-between gap-[3px] z-[60] pointer-events-none">
+          {Array.from({ length: 9 }).map((_, i) => (
+            <motion.div
+              key={i}
+              className="flex-1 rounded-full"
+              style={{ height: "0.5px", backgroundColor: "rgba(255,255,255,0.15)" }}
+              animate={{
+                backgroundColor: [
+                  "rgba(255,255,255,0.15)",
+                  "rgba(255,255,255,1)",
+                  "rgba(167,139,250,1)",
+                  "rgba(255,255,255,0.15)"
+                ],
+                boxShadow: [
+                  "0px 0px 0px rgba(0,0,0,0)",
+                  "0px 0px 5px rgba(255,255,255,0.8)",
+                  "0px 0px 8px rgba(167,139,250,0.8)",
+                  "0px 0px 0px rgba(0,0,0,0)"
+                ]
+              }}
+              transition={{
+                repeat: Infinity,
+                duration: 1.8,
+                delay: i * 0.12,
+                ease: "easeInOut"
+              }}
+            />
+          ))}
+        </div>
+      </span>
+
+      {/* Floating Portrait Node */}
+      <motion.div
+        style={{ x, y, rotate, translateX: '-50%', translateY: '-50%' }}
+        animate={{
+          opacity: isHovered ? 1 : 0,
+          scale: isHovered ? 1 : 0.8
+        }}
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed top-0 left-0 w-[180px] md:w-[220px] aspect-[4/5] rounded-xl overflow-hidden pointer-events-none z-[9999] bg-[#0a0a0c] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
+      >
+        <img
+          src="/about_third.avif"
+          alt="Portrait of the designer"
+          className="w-full h-full object-cover"
+        />
+        {/* Subtle glassmorphism gloss */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/5 mix-blend-overlay" />
+      </motion.div>
+    </>
+  )
 }
 
 function AnimatedHeadline({ text }) {
@@ -159,11 +259,11 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-[720px]"
+          className="max-w-[720px] relative z-[50]"
         >
-          <p className="text-[16px] md:text-[18px] text-[#a1a1aa] leading-[1.65] font-light tracking-tight text-balance text-center">
+          <p className="text-[16px] md:text-[18px] text-[#a1a1aa] leading-[1.65] font-light tracking-tight text-balance text-center relative z-[50]">
             {"I'm "}
-            <span className="text-white font-medium">{PERSONAL.name}</span>
+            <InteractivePortrait name={PERSONAL.name} />
             {" — I design products that improve user experience and drive business growth."}
           </p>
         </motion.div>

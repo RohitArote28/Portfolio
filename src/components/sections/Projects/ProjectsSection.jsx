@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react'
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
+import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion'
 import VideoCard from '../../ui/VideoCard/VideoCard'
 import Tag from '../../ui/Tag/Tag'
 import CaseStudyButton from '../../ui/Button/CaseStudyButton'
@@ -47,23 +47,69 @@ function ProjectText({ project, fromLeft }) {
 }
 
 
-/* ── Project preview block ── */
+/* ── Project preview block (with 3D Parallax Hover) ── */
 function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
+  const ref = useRef(null)
+
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+
+  // Spring physics for smooth tilt recovery
+  const mouseXSpring = useSpring(x, { stiffness: 350, damping: 30 })
+  const mouseYSpring = useSpring(y, { stiffness: 350, damping: 30 })
+
+  // Transform mapped coordinates (-0.5 to 0.5) to subtle degree rotations
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], [7, -7])
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], [-7, 7])
+
+  const handleMouseMove = (e) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    // Map mouse position inside element to a -0.5 to 0.5 scale
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    x.set(mouseX / width - 0.5);
+    y.set(mouseY / height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="relative z-10"
+      className="relative z-10 w-full"
+      style={{ perspective: 1200 }}
     >
-      <VideoCard
-        videoSrc={project.video}
-        poster={project.image}
-        alt={project.title}
-        shouldLoadVideo={shouldLoadVideo}
-        onLoadComplete={onLoadComplete}
-      />
+      <motion.div
+        ref={ref}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: "preserve-3d"
+        }}
+        className="w-full relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 will-change-transform"
+      >
+        <VideoCard
+          videoSrc={project.video}
+          poster={project.image}
+          alt={project.title}
+          shouldLoadVideo={shouldLoadVideo}
+          onLoadComplete={onLoadComplete}
+        />
+
+        {/* Inner dynamic gloss layer to sell the 3D effect */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent mix-blend-overlay pointer-events-none z-20" />
+      </motion.div>
     </motion.div>
   )
 }

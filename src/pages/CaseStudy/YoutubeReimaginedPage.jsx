@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { RiArrowRightLine } from 'react-icons/ri'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform, useInView } from 'framer-motion'
 import CaseStudyDots from '../../components/ui/CaseStudyDots/CaseStudyDots'
 import { getImageDimensions } from '../../utils/imageDimensions'
 
@@ -65,6 +65,73 @@ function ImagePlaceholder({ src, alt, className = "", style = {}, noBorder = fal
             }
           }}
         />
+      )}
+    </div>
+  )
+}
+
+function SimulatedLiveMessage({ delayIndex, isMe, avatarElement, children, infiniteTyping = false }) {
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, margin: "-10%" })
+  const [phase, setPhase] = useState("hidden")
+
+  useEffect(() => {
+    if (!isInView) return
+    const startDelay = delayIndex * 1500
+    const t1 = setTimeout(() => setPhase("typing"), startDelay)
+
+    if (infiniteTyping) return () => clearTimeout(t1)
+
+    const t2 = setTimeout(() => setPhase("msg"), startDelay + 1100)
+    return () => { clearTimeout(t1); clearTimeout(t2) }
+  }, [isInView, delayIndex, infiniteTyping])
+
+  return (
+    <div ref={ref} className="w-full flex flex-col pointer-events-none">
+      {phase === "hidden" && <div className="h-0 opacity-0 overflow-hidden" />}
+
+      {phase === "typing" && (
+        <motion.div initial={{ opacity: 0, scale: 0.8, y: 10, originX: isMe ? 1 : 0, originY: 1 }} animate={{ opacity: 1, scale: 1, y: 0 }} className={`flex ${isMe ? 'justify-end' : 'justify-start'} gap-2 max-w-[85%] ${isMe ? 'self-end' : 'self-start'}`}>
+          {!isMe && avatarElement}
+          <div
+            className={isMe ? "bg-gradient-to-tr from-indigo-500 to-purple-600" : ""}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+              padding: "13px 18px",
+              backgroundColor: isMe ? undefined : "#26262A",
+              borderRadius: isMe ? "22px 22px 6px 22px" : "22px 22px 22px 6px",
+              boxShadow: "0 1px 2px rgba(0, 0, 0, 0.05)",
+              height: "40px"
+            }}
+          >
+            {[0, 1, 2].map((i) => (
+              <motion.span
+                key={i}
+                animate={{ opacity: [0.35, 1, 0.35], y: [0, -4, 0] }}
+                transition={{ duration: 1, repeat: Infinity, delay: i * 0.2, ease: "easeInOut" }}
+                style={{
+                  width: 7,
+                  height: 7,
+                  borderRadius: "50%",
+                  backgroundColor: isMe ? "rgba(255, 255, 255, 0.85)" : "#8E8E93",
+                  display: "inline-block",
+                  willChange: "transform, opacity"
+                }}
+              />
+            ))}
+          </div>
+          {isMe && avatarElement}
+        </motion.div>
+      )}
+
+      {phase === "msg" && (
+        <motion.div initial={{ opacity: 0, scale: 0.9, y: 5, originX: isMe ? 1 : 0, originY: 1 }} animate={{ opacity: 1, scale: 1, y: 0 }} className={`flex ${isMe ? 'justify-end' : 'justify-start'} gap-2 max-w-[85%] ${isMe ? 'self-end' : 'self-start'} pointer-events-auto`}>
+          {!isMe && avatarElement}
+          {children}
+          {isMe && avatarElement}
+        </motion.div>
       )}
     </div>
   )
@@ -619,18 +686,216 @@ export default function YoutubeReimaginedPage() {
             <p className="text-[#c4c4c8] text-[15px] leading-relaxed mb-10 max-w-2xl">
               Users often rely on external platforms to communicate with creators. Direct messaging creates a dedicated channel for meaningful interactions and community building.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="flex flex-col gap-4">
-                <ImagePlaceholder
-                  src="/yt_dm_mockup_1.webp"
-                  alt="Direct Messages List"
-                />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[950px] mx-auto w-full">
+
+              {/* Panel 1: Messages List */}
+              <div className="bg-[#1a1a1c] rounded-[24px] border border-white/5 overflow-hidden flex flex-col h-[620px] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                {/* Header */}
+                <div className="px-6 py-5 flex justify-between items-center border-b border-white/[0.04]">
+                  <h4 className="text-white font-semibold text-[17px]">Direct messages</h4>
+                  <span className="text-[#a1a1aa] text-[13px] hover:text-white cursor-pointer transition-colors">2 requests &gt;</span>
+                </div>
+
+                {/* Search */}
+                <div className="px-6 py-3">
+                  <div className="bg-black/30 border border-white/[0.05] rounded-full flex items-center px-4 py-2.5">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-3"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
+                    <input type="text" placeholder="search messages" className="bg-transparent text-[14px] text-white placeholder:text-[#6b7280] outline-none w-full" readOnly />
+                  </div>
+                </div>
+
+                {/* Chat List */}
+                <div className="flex-1 overflow-hidden flex flex-col px-2 py-2 gap-1 pb-4">
+
+                  {/* Item: YouTube (Active) */}
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/[0.06] transition-colors cursor-pointer relative mt-1 mb-1 shadow-inner">
+                    <div className="w-[42px] h-[42px] rounded-full bg-[#111111] flex items-center justify-center shrink-0 border border-white/10 shadow-inner">
+                      {/* generic red play icon */}
+                      <div className="w-5 h-4 bg-red-600 rounded-[4px] relative flex items-center justify-center shadow-lg"><div className="w-0 h-0 border-t-[4px] border-t-transparent border-l-[6px] border-l-white border-b-[4px] border-b-transparent ml-0.5"></div></div>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-baseline mb-0.5">
+                        <h5 className="text-white font-medium text-[14px] truncate">Youtube</h5>
+                        <span className="text-[#f87171] text-[12px] truncate ml-2">4h ago</span>
+                      </div>
+                      <div className="flex justify-between items-center mt-0.5">
+                        <p className="text-[#d4d4d8] text-[13px] truncate font-medium">Send the Figma. The team wants this.</p>
+                        <div className="w-2 h-2 rounded-full bg-[#f87171] shrink-0 ml-2 shadow-[0_0_8px_rgba(248,113,113,0.8)]"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Item: Aria Tanaka */}
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/[0.03] transition-colors cursor-pointer group">
+                    <div className="w-[42px] h-[42px] rounded-full bg-blue-900/60 flex items-center justify-center shrink-0 border border-white/10">
+                      <span className="text-blue-100 font-semibold text-[15px]">A</span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-baseline mb-0.5">
+                        <h5 className="text-white font-medium text-[14px] truncate">Aria Tanaka</h5>
+                        <span className="text-[#71717a] text-[12px] truncate ml-2">15m ago</span>
+                      </div>
+                      <p className="text-[#a1a1aa] text-[13px] truncate">This looks smoother than YouTube itself bro 😆🔥</p>
+                    </div>
+                  </div>
+
+                  {/* Item: Vikram Rao */}
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/[0.03] transition-colors cursor-pointer group">
+                    <div className="w-[42px] h-[42px] rounded-full bg-orange-900/60 flex items-center justify-center shrink-0 border border-white/10">
+                      <span className="text-orange-100 font-semibold text-[15px]">V</span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-baseline mb-0.5">
+                        <h5 className="text-white font-medium text-[14px] truncate">Vikram Rao</h5>
+                        <span className="text-[#71717a] text-[12px] truncate ml-2">1h ago</span>
+                      </div>
+                      <p className="text-[#a1a1aa] text-[13px] truncate">Your player redesign solves 3 of our biggest UX iss...</p>
+                    </div>
+                  </div>
+
+                  {/* Item: Vikram */}
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/[0.03] transition-colors cursor-pointer group">
+                    <div className="w-[42px] h-[42px] rounded-full bg-[#1e293b] flex items-center justify-center shrink-0 overflow-hidden border border-white/10">
+                      <span className="text-white font-serif font-bold text-lg">V</span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-baseline mb-0.5">
+                        <h5 className="text-white font-medium text-[14px] truncate">Vikram</h5>
+                        <span className="text-[#71717a] text-[12px] truncate ml-2">2m ago</span>
+                      </div>
+                      <p className="text-[#a1a1aa] text-[13px] truncate">The micro-animations are insanely clean</p>
+                    </div>
+                  </div>
+
+                  {/* Item: Ethan */}
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/[0.03] transition-colors cursor-pointer">
+                    <div className="w-[42px] h-[42px] rounded-full bg-emerald-900 flex items-center justify-center shrink-0 overflow-hidden border border-white/10">
+                      <span className="text-white text-[13px] font-bold">E</span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-baseline mb-0.5">
+                        <h5 className="text-white font-medium text-[14px] truncate">Ethan</h5>
+                        <span className="text-[#71717a] text-[12px] truncate ml-2">Yesterday</span>
+                      </div>
+                      <p className="text-[#a1a1aa] text-[13px] truncate">Comment sorting is a huge improvement. Well done.</p>
+                    </div>
+                  </div>
+
+                  {/* Item: Maya */}
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/[0.03] transition-colors cursor-pointer">
+                    <div className="w-[42px] h-[42px] rounded-full bg-amber-900 flex items-center justify-center shrink-0 overflow-hidden border border-white/10">
+                      <span className="text-white text-[13px] font-bold">M</span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-baseline mb-0.5">
+                        <h5 className="text-white font-medium text-[14px] truncate">Maya</h5>
+                        <span className="text-[#71717a] text-[12px] truncate ml-2">Oct 12</span>
+                      </div>
+                      <p className="text-[#a1a1aa] text-[13px] truncate">That Shorts hover motion is extremely smart.</p>
+                    </div>
+                  </div>
+
+                </div>
               </div>
-              <div className="flex flex-col gap-4">
-                <ImagePlaceholder
-                  src="/yt_dm_mockup_2.webp"
-                  alt="Direct Messages Chat"
-                />
+
+
+              {/* Panel 2: Chat View */}
+              <div className="bg-[#1a1a1c] rounded-[24px] border border-white/5 overflow-hidden flex flex-col h-[620px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative">
+
+                {/* Header */}
+                <div className="px-5 py-4 flex justify-between items-center bg-[#1a1a1c] border-b border-white/[0.04] relative z-10 shrink-0">
+                  <div className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#a1a1aa]"><path d="m15 18-6-6 6-6" /></svg>
+                    <h4 className="text-white font-semibold text-[17px]">Youtube</h4>
+                  </div>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#a1a1aa] cursor-pointer hover:text-white transition-colors"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
+                </div>
+
+                {/* Chat Area */}
+                <div className="flex-1 overflow-hidden px-5 py-6 flex flex-col gap-5">
+                  {/* Me bubble 1 */}
+                  <SimulatedLiveMessage
+                    delayIndex={0}
+                    isMe={true}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-gray-200 shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><img src="/about_third.avif" className="w-full h-full object-cover" alt="Me" /></div>}
+                  >
+                    <div className="bg-gradient-to-tr from-indigo-500 to-purple-600 text-white text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tr-[4px] shadow-sm">
+                      Hey YouTube 👋
+                    </div>
+                  </SimulatedLiveMessage>
+
+                  {/* Them bubble 1 */}
+                  <SimulatedLiveMessage
+                    delayIndex={1}
+                    isMe={false}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-[#111111] shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><div className="w-3.5 h-3 bg-red-600 rounded-[2px] relative flex items-center justify-center"><div className="w-0 h-0 border-t-[2px] border-t-transparent border-l-[3px] border-l-white border-b-[2px] border-b-transparent ml-0.5"></div></div></div>}
+                  >
+                    <div className="bg-white/[0.08] text-[#f4f4f5] text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tl-[4px] shadow-sm flex items-center gap-1.5 leading-relaxed">
+                      Saw your redesign concept. This is impressive. <span className="text-green-500 ml-1">✅</span>
+                    </div>
+                  </SimulatedLiveMessage>
+
+                  {/* Me bubble 2 */}
+                  <SimulatedLiveMessage
+                    delayIndex={2}
+                    isMe={true}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-gray-200 shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><img src="/about_third.avif" className="w-full h-full object-cover" alt="Me" /></div>}
+                  >
+                    <div className="bg-gradient-to-tr from-indigo-500 to-purple-600 text-white text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tr-[4px] shadow-sm">
+                      I reworked the watch page and comments.
+                    </div>
+                  </SimulatedLiveMessage>
+
+                  {/* Them bubble 2 */}
+                  <SimulatedLiveMessage
+                    delayIndex={3}
+                    isMe={false}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-[#111111] shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><div className="w-3.5 h-3 bg-red-600 rounded-[2px] relative flex items-center justify-center"><div className="w-0 h-0 border-t-[2px] border-t-transparent border-l-[3px] border-l-white border-b-[2px] border-b-transparent ml-0.5"></div></div></div>}
+                  >
+                    <div className="bg-white/[0.08] text-[#f4f4f5] text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tl-[4px] shadow-sm leading-relaxed">
+                      The sorting feature is actually smart.
+                    </div>
+                  </SimulatedLiveMessage>
+
+                  {/* Me bubble 3 */}
+                  <SimulatedLiveMessage
+                    delayIndex={4}
+                    isMe={true}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-gray-200 shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><img src="/about_third.avif" className="w-full h-full object-cover" alt="Me" /></div>}
+                  >
+                    <div className="bg-gradient-to-tr from-indigo-500 to-purple-600 text-white text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tr-[4px] shadow-sm">
+                      Wait till you see the player interactions 👀
+                    </div>
+                  </SimulatedLiveMessage>
+
+                  {/* Them bubble 3 */}
+                  <SimulatedLiveMessage
+                    delayIndex={5}
+                    isMe={false}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-[#111111] shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><div className="w-3.5 h-3 bg-red-600 rounded-[2px] relative flex items-center justify-center"><div className="w-0 h-0 border-t-[2px] border-t-transparent border-l-[3px] border-l-white border-b-[2px] border-b-transparent ml-0.5"></div></div></div>}
+                  >
+                    <div className="bg-white/[0.08] text-[#f4f4f5] text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tl-[4px] shadow-sm leading-relaxed">
+                      Send the Figma. The team wants this.
+                    </div>
+                  </SimulatedLiveMessage>
+
+                  {/* Final Permanent Typing Indicator */}
+                  <SimulatedLiveMessage
+                    delayIndex={6}
+                    isMe={false}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-transparent shrink-0"></div>}
+                    infiniteTyping={true}
+                  />
+                </div>
+
+                {/* Input Area */}
+                <div className="p-4 bg-[#1a1a1c] border-t border-white/[0.04] shrink-0">
+                  <div className="bg-black/30 border border-white/[0.05] rounded-full flex items-center px-4 py-2.5">
+                    <input type="text" placeholder="Send message" className="bg-transparent text-[14px] text-white placeholder:text-[#6b7280] outline-none w-full" readOnly />
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="ml-2 cursor-pointer hover:stroke-white transition-colors"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg>
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
@@ -702,8 +967,8 @@ export default function YoutubeReimaginedPage() {
               We compared two collapsing sidebar navigation models to optimize screen real estate while retaining quick access to subscriptions and playlists. The final design significantly reduced visual clutter without negatively impacting navigation speed.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <ImagePlaceholder src="/yt_test2_a.webp" alt="Test 2 Option A" customRadius="8px" />
-              <ImagePlaceholder src="/yt_test2_b.webp" alt="Test 2 Option B" customRadius="8px" />
+              <ImagePlaceholder src="/yt_test2_a.avif" alt="Test 2 Option A" customRadius="8px" />
+              <ImagePlaceholder src="/youtube-final-ui-mock.avif" alt="Test 2 Option B" customRadius="8px" />
             </div>
           </div>
           {/* Key Usability Findings */}
@@ -792,7 +1057,7 @@ export default function YoutubeReimaginedPage() {
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#0a0a0c] via-[#1a1a1f] to-[#0a0a0c] bg-[length:200%_100%] animate-pulse" />
 
               <img
-                src="/youtube-final-ui-mock.webp"
+                src="/youtube-final-ui-mock.avif"
                 alt="Youtube Final UI"
                 width={1200}
                 height={675}

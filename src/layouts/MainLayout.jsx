@@ -71,7 +71,8 @@ export default function MainLayout({ children }) {
   }, [isHome]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowGreeting(false), 6000)
+    // Increased the duration to 11 seconds (extra 5 seconds) before the tooltip automatically closes
+    const timer = setTimeout(() => setShowGreeting(false), 11000)
     return () => clearTimeout(timer)
   }, [])
 

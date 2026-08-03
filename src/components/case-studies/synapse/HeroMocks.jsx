@@ -20,7 +20,7 @@ function ScreenOne() {
           <h2 className="text-white font-bold text-lg">Synapse</h2>
           <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-accent-purple to-pink-500" />
         </div>
-        
+
         {/* Featured Card */}
         <div className="w-full h-48 rounded-2xl bg-gradient-to-br from-pink-500/20 to-accent-purple/20 border border-white/10 p-4 flex flex-col justify-end mb-6 relative overflow-hidden">
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=400&auto=format&fit=crop')] bg-cover bg-center opacity-40 mix-blend-overlay" />
@@ -36,7 +36,7 @@ function ScreenOne() {
         {/* List items */}
         <div className="flex flex-col gap-4">
           <h4 className="text-white/80 font-semibold text-sm">Recommended for you</h4>
-          {[1,2,3].map(i => (
+          {[1, 2, 3].map(i => (
             <div key={i} className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-lg bg-white/5 border border-white/5" />
               <div className="flex-1">
@@ -46,7 +46,7 @@ function ScreenOne() {
             </div>
           ))}
         </div>
-        
+
         {/* Bottom Nav */}
         <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#0a0b10] to-transparent flex items-end justify-center pb-6">
           <div className="flex items-center justify-between w-full px-8 text-white/40">
@@ -66,7 +66,7 @@ function ScreenTwo() {
     <MobileScreen className="mt-8 md:mt-16">
       <div className="absolute inset-0 bg-gradient-to-b from-accent-purple/20 via-[#0a0b10] to-[#0a0b10]" />
       <div className="flex flex-col h-full px-6 pt-16 pb-10 relative z-10">
-        
+
         {/* Top bar */}
         <div className="flex justify-between items-center mb-10 text-white/60">
           <div className="w-6 h-6 flex flex-col justify-center gap-1">
@@ -79,9 +79,9 @@ function ScreenTwo() {
 
         {/* Album Art (Circular) */}
         <div className="w-full aspect-square rounded-full bg-gradient-to-br from-indigo-500/40 to-purple-600/40 border-[4px] border-[#1a1c29] mb-10 relative overflow-hidden shadow-[0_0_40px_rgba(139,92,246,0.3)]">
-           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1493225457124-a1a2a5f52281?q=80&w=400&auto=format&fit=crop')] bg-cover bg-center opacity-70 mix-blend-luminosity" />
-           {/* Center hole */}
-           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0a0b10] border-2 border-[#1a1c29]" />
+          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1493225457124-a1a2a5f52281?q=80&w=400&auto=format&fit=crop')] bg-cover bg-center opacity-70 mix-blend-luminosity" />
+          {/* Center hole */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0a0b10] border-2 border-[#1a1c29]" />
         </div>
 
         {/* Song Info */}
@@ -117,7 +117,7 @@ function ScreenThree() {
   return (
     <MobileScreen>
       <div className="flex flex-col h-full px-5 pt-14 pb-6 relative z-10 bg-[#0a0b10]">
-        
+
         {/* Search */}
         <div className="w-full h-10 rounded-full bg-white/5 border border-white/10 flex items-center px-4 mb-8 text-white/40">
           <RiSearchLine size={18} className="mr-3" />
@@ -136,11 +136,11 @@ function ScreenThree() {
             <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-white/20 rounded-full blur-md" />
           </div>
         </div>
-        
+
         {/* Recent Searches */}
         <h4 className="text-white/80 font-semibold text-sm mb-4">Recent</h4>
         <div className="flex flex-col gap-4">
-          {[1,2,3,4].map(i => (
+          {[1, 2, 3, 4].map(i => (
             <div key={i} className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/30">

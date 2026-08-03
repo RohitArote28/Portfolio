@@ -198,3 +198,8 @@ html.lenis {
 .image-hover-zoom:hover img {
   transform: scale(1.045) translateY(-2px);
 }
+/* === Easter Egg: Design Mode === */
+body.design-mode-active * { outline: 1px dashed rgba(139, 92, 246, 0.35) !important; }
+body.design-mode-active img, body.design-mode-active video, body.design-mode-active svg { outline: 1px solid rgba(14, 165, 233, 0.6) !important; }
+body.design-mode-active::after { content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 16px 16px; z-index: 999999; }
+
