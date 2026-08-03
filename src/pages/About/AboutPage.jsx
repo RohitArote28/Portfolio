@@ -1,8 +1,8 @@
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
-import { RiArrowRightUpLine, RiArrowRightLine, RiRobot2Fill, RiFlashlightFill, RiPenNibFill } from 'react-icons/ri'
-import { SiFigma, SiMiro, SiFramer, SiCanva, SiHtml5, SiCss, SiOpenai } from 'react-icons/si'
+import { RiArrowRightUpLine, RiArrowRightLine, RiRobot2Fill, RiFlashlightFill, RiPenNibFill, RiBrushFill } from 'react-icons/ri'
+import { SiFigma, SiMiro, SiFramer, SiHtml5, SiCss } from 'react-icons/si'
 import { PERSONAL } from '../../constants/data'
 import { getImageDimensions } from '../../utils/imageDimensions'
 
@@ -453,9 +453,9 @@ export default function AboutPage() {
                 { icons: [{ Icon: RiPenNibFill, color: '#FF61F6' }], label: "Adobe XD" },
                 { icons: [{ Icon: SiFramer, color: '#0055FF' }], label: "Framer" },
                 { icons: [{ Icon: RiFlashlightFill, color: '#FFD700' }], label: "Jitter" },
-                { icons: [{ Icon: SiOpenai, color: '#10A37F' }, { Icon: RiRobot2Fill, color: '#a78bfa' }], label: "AI Tools" },
+                { icons: [{ Icon: RiRobot2Fill, color: '#10A37F' }], label: "AI Tools" },
                 { icons: [{ Icon: SiMiro, color: '#050038' }], label: "Miro" },
-                { icons: [{ Icon: SiCanva, color: '#00C4CC' }], label: "Canva" },
+                { icons: [{ Icon: RiBrushFill, color: '#00C4CC' }], label: "Canva" },
                 { icons: [{ Icon: SiHtml5, color: '#E34F26' }, { Icon: SiCss, color: '#1572B6' }], label: "HTML5 & CSS3" },
               ].map((pill, idx) => (
                 <motion.div
