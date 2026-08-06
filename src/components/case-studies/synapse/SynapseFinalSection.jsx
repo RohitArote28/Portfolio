@@ -75,6 +75,15 @@ export default function SynapseFinalSection() {
             <motion.div
               key={src}
               onClick={() => setActiveIndex(i)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveIndex(i) }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); setActiveIndex(prev => (prev - 1 + CAROUSEL_IMAGES.length) % CAROUSEL_IMAGES.length) }
+                if (e.key === 'ArrowRight') { e.preventDefault(); setActiveIndex(prev => (prev + 1) % CAROUSEL_IMAGES.length) }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-pressed={activeIndex === i}
+              aria-label={`Synapse screen ${i + 1} of ${CAROUSEL_IMAGES.length}${activeIndex === i ? ' (active)' : ' — press Enter or use arrow keys'}`}
               // Native CSS reflection for absolute flooring
               style={{
                 WebkitBoxReflect: "below 8px linear-gradient(transparent 70%, rgba(255,255,255,0.15))"
@@ -82,11 +91,11 @@ export default function SynapseFinalSection() {
               animate={getFramerState(i)}
               transition={springConfig}
               whileHover={{ scale: getFramerState(i).scale * 1.02, transition: { duration: 0.2 } }}
-              className="absolute w-[180px] md:w-[230px] aspect-[1/2.15] rounded-[24px] overflow-hidden cursor-pointer bg-[#0f0f12] border border-white/5 will-change-transform shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+              className="absolute w-[180px] md:w-[230px] aspect-[1/2.15] rounded-[24px] overflow-hidden cursor-pointer bg-[#0f0f12] border border-white/5 will-change-transform shadow-[0_20px_50px_rgba(0,0,0,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050508]"
             >
               <img
                 src={src}
-                alt={`Synapse Screen ${i + 1}`}
+                alt={`Synapse app screen ${i + 1}`}
                 className="w-full h-full object-cover relative z-10"
               />
               <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/10 pointer-events-none z-20" />
@@ -103,7 +112,8 @@ export default function SynapseFinalSection() {
             href="https://www.figma.com/proto/eIJ5bN6pvw5Hr4mavktbw8/ai-based-music-app?node-id=116-4096&p=f&viewport=3118%2C-1158%2C0.09&t=XixYiM6CCFmgWL6X-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=116%3A4012&page-id=0%3A1"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[14px] font-medium px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors"
+            aria-label="View Synapse Prototype in Figma (opens in new tab)"
+            className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[14px] font-medium px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050508]"
           >
             <span>View Prototype</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-80">

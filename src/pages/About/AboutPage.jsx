@@ -287,10 +287,14 @@ export default function AboutPage() {
               <div
                 ref={imageContainerRef}
                 onClick={handleCardClick}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCardClick() } }}
                 onMouseEnter={handleImageMouseEnter}
                 onMouseLeave={handleImageMouseLeave}
                 onMouseMove={handleImageMouseMove}
-                className="relative w-full aspect-[4/5] group cursor-pointer z-10 select-none pb-4"
+                tabIndex={0}
+                role="button"
+                aria-label={`Profile photo stack — press Enter to cycle. Currently showing: ${activeCard === 0 ? 'outdoor photo' : activeCard === 1 ? 'travel photo' : 'professional photo'}`}
+                className="relative w-full aspect-[4/5] group cursor-pointer z-10 select-none pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-purple focus-visible:ring-offset-4 focus-visible:ring-offset-[#080808] rounded-2xl"
               >
                 {/* Cursor-Following Capsule — position via direct DOM write in rAF, zero re-renders */}
                 <div

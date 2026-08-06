@@ -60,10 +60,11 @@ export default function FlowpayFinalSection() {
             href="https://www.figma.com/proto/vFUz3Jtf9SmUoOB3Ih4ovD/fintech?node-id=4-1705&viewport=598%2C1848%2C0.28&t=iY4SSkzJfQoTNkPl-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=21%3A2019"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[14px] font-medium px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors"
+            aria-label="View FlowPay Prototype in Figma (opens in new tab)"
+            className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[14px] font-medium px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
           >
             <span>View Prototype</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-80">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-80" aria-hidden="true">
               <path d="M5 12h14"></path>
               <path d="m12 5 7 7-7 7"></path>
             </svg>

@@ -144,6 +144,14 @@ export default function MainLayout({ children }) {
 
   return (
     <>
+      {/* ── Skip to content — visible ONLY on keyboard focus ── */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-1/2 focus:-translate-x-1/2 focus:z-[99999] focus:px-6 focus:py-2.5 focus:bg-white focus:text-black focus:text-[13px] focus:font-bold focus:rounded-full focus:shadow-xl focus:outline-none"
+      >
+        Skip to main content
+      </a>
+
       {/* Thin scroll progress indicator bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#8b5cf6] origin-left z-[9999] shadow-[0_0_8px_rgba(139,92,246,0.5)] pointer-events-none"

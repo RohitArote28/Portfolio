@@ -111,6 +111,7 @@ export default function FlowpayDashboardPage() {
                 muted
                 playsInline
                 preload="none"
+                aria-label="FlowPay dashboard product walkthrough demo"
                 className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => {
@@ -119,6 +120,7 @@ export default function FlowpayDashboardPage() {
                 }}
               >
                 <source src="/videos/flowpay.mp4" type="video/mp4" />
+                Your browser does not support video.
               </video>
             )}
           </div>

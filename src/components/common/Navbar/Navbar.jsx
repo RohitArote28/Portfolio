@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { RiMenu3Line, RiCloseLine } from 'react-icons/ri'
@@ -8,6 +8,99 @@ const mobileMenuVariants = {
   hidden: { opacity: 0, x: '100%' },
   visible: { opacity: 1, x: 0, transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] } },
   exit: { opacity: 0, x: '100%', transition: { duration: 0.35 } },
+}
+
+/** MobileMenu — focusable, keyboard-trapped dialog overlay */
+function MobileMenu({ menuOpen, setMenuOpen, NAV_LINKS, isActive, handleNavLinkClick, resumeUrl }) {
+  const overlayRef = useRef(null)
+
+  // Auto-focus the first link when menu opens
+  useEffect(() => {
+    if (menuOpen && overlayRef.current) {
+      const first = overlayRef.current.querySelector('a, button')
+      if (first) first.focus()
+    }
+  }, [menuOpen])
+
+  // Focus trap — keep Tab cycling inside the overlay
+  const handleKeyDown = (e) => {
+    if (e.key !== 'Tab') return
+    const focusable = overlayRef.current?.querySelectorAll('a, button, [tabindex]:not([tabindex="-1"])')
+    if (!focusable || focusable.length === 0) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (e.shiftKey) {
+      if (document.activeElement === first) { e.preventDefault(); last.focus() }
+    } else {
+      if (document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+  }
+
+  return (
+    <motion.div
+      ref={overlayRef}
+      variants={mobileMenuVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      role="dialog"
+      id="mobile-menu"
+      aria-modal="true"
+      aria-label="Navigation menu"
+      onKeyDown={handleKeyDown}
+      className="fixed inset-0 z-40 bg-background-default/80 backdrop-blur-lg flex flex-col pt-24 px-6 pb-12"
+    >
+      <ul className="flex flex-col gap-1 list-none">
+        {NAV_LINKS.map((link, i) => {
+          const active = isActive(link.href)
+          return (
+            <motion.li
+              key={link.href}
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+              className="w-full"
+            >
+              <Link
+                to={link.href}
+                onClick={() => handleNavLinkClick(link.href)}
+                aria-current={active ? 'page' : undefined}
+                className={`relative inline-block py-2.5 px-4 text-[22px] font-semibold transition-all ${active
+                  ? 'text-white'
+                  : 'text-content-secondary hover:text-content-primary'
+                  }`}
+              >
+                <span>{link.label}</span>
+                {active && (
+                  <span
+                    className="absolute bottom-1 left-4 right-4 bg-accent-purple shadow-[0_0_8px_rgba(139,92,246,0.2)]"
+                    style={{ height: '1.2px' }}
+                  />
+                )}
+              </Link>
+            </motion.li>
+          )
+        })}
+      </ul>
+      {/* Resume CTA immediately under navigation */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: NAV_LINKS.length * 0.08 + 0.1, duration: 0.4 }}
+        className="mt-6 px-4"
+      >
+        <a
+          href={resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Download Resume (opens in new tab)"
+          className="inline-flex items-center justify-center w-full px-5 py-3 rounded-full bg-white text-[13px] font-bold text-black transition-all hover:bg-white/90"
+        >
+          Resume
+        </a>
+      </motion.div>
+    </motion.div>
+  )
 }
 
 export default function Navbar() {
@@ -33,6 +126,13 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => { setMenuOpen(false) }, [location])
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleEsc = (e) => { if (e.key === 'Escape' && menuOpen) setMenuOpen(false) }
+    document.addEventListener('keydown', handleEsc)
+    return () => document.removeEventListener('keydown', handleEsc)
+  }, [menuOpen])
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
@@ -176,6 +276,7 @@ export default function Navbar() {
             href={PERSONAL.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Download Resume (opens in new tab)"
             className="hidden md:inline-flex px-5 py-2 rounded-full bg-white text-[12px] font-bold text-black transition-all hover:bg-white/90 hover:scale-105"
           >
             Resume
@@ -183,9 +284,10 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg bg-transparent text-content-secondary cursor-none hover:text-white"
+            className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg bg-transparent text-content-secondary hover:text-white"
             onClick={() => setMenuOpen(v => !v)}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           >
             {menuOpen ? <RiCloseLine size={22} /> : <RiMenu3Line size={22} />}
@@ -195,63 +297,14 @@ export default function Navbar() {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            variants={mobileMenuVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            role="dialog"
-            aria-modal="true"
-            className="fixed inset-0 z-40 bg-background-default/80 backdrop-blur-lg flex flex-col pt-24 px-6 pb-12"
-          >
-            <ul className="flex flex-col gap-1 list-none">
-              {NAV_LINKS.map((link, i) => {
-                const active = isActive(link.href)
-                return (
-                  <motion.li
-                    key={link.href}
-                    initial={{ opacity: 0, x: 30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.08, duration: 0.4 }}
-                    className="w-full"
-                  >
-                    <Link
-                      to={link.href}
-                      onClick={() => handleNavLinkClick(link.href)}
-                      className={`relative inline-block py-2.5 px-4 text-[22px] font-semibold transition-all ${active
-                        ? 'text-white'
-                        : 'text-content-secondary hover:text-content-primary'
-                        }`}
-                    >
-                      <span>{link.label}</span>
-                      {active && (
-                        <span
-                          className="absolute bottom-1 left-4 right-4 bg-accent-purple shadow-[0_0_8px_rgba(139,92,246,0.2)]"
-                          style={{ height: '1.2px' }}
-                        />
-                      )}
-                    </Link>
-                  </motion.li>
-                )
-              })}
-            </ul>
-            {/* Resume CTA immediately under navigation */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: NAV_LINKS.length * 0.08 + 0.1, duration: 0.4 }}
-              className="mt-6 px-4"
-            >
-              <a
-                href={PERSONAL.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-full px-5 py-3 rounded-full bg-white text-[13px] font-bold text-black transition-all hover:bg-white/90"
-              >
-                Resume
-              </a>
-            </motion.div>
-          </motion.div>
+          <MobileMenu
+            menuOpen={menuOpen}
+            setMenuOpen={setMenuOpen}
+            NAV_LINKS={NAV_LINKS}
+            isActive={isActive}
+            handleNavLinkClick={handleNavLinkClick}
+            resumeUrl={PERSONAL.resumeUrl}
+          />
         )}
       </AnimatePresence>
     </>
