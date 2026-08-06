@@ -52,15 +52,22 @@ export default function FlowpayFinalSection() {
         </motion.div>
 
         {/* View Prototype Button */}
-        <div className="w-full flex justify-center mt-12">
-          <a
+        <div className="w-full flex justify-center mt-12 relative z-50">
+          <motion.a
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
             href="https://www.figma.com/proto/vFUz3Jtf9SmUoOB3Ih4ovD/fintech?node-id=4-1705&viewport=598%2C1848%2C0.28&t=iY4SSkzJfQoTNkPl-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=21%3A2019"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#f4f4f5] text-[#09090b] text-[14px] font-semibold px-6 py-2.5 rounded-full hover:bg-white hover:scale-105 transition-all duration-300"
+            className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[14px] font-medium px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors"
           >
-            View Prototype
-          </a>
+            <span>View Prototype</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-80">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </motion.a>
         </div>
 
       </div>
