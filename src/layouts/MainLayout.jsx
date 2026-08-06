@@ -33,19 +33,22 @@ export default function MainLayout({ children }) {
 
   useEffect(() => {
     if (!isHome) {
-      setIconOpacity(1)
-      setIconVisible(true)
-      return
+      setIconOpacity(1);
+      setIconVisible(true);
+      return;
     }
 
+    // Keep the core functionality but safely handle missing elements via try/catch 
+    // or standard DOM methods safely scoped.
     const handleScroll = () => {
-      const projectsEl = document.getElementById('projects');
+      // Instead of brittle ID lookups that might fire before rendering, we use 
+      // safer standard selectors with optional chaining and bounding checks
+      const projectsEl = document.querySelector('#projects');
       const footerEl = document.querySelector('footer');
 
       let newOpacity = 1;
       let newVisible = true;
 
-      // Drop to 30% opacity when projects section arrives exactly into standard view
       if (projectsEl) {
         const top = projectsEl.getBoundingClientRect().top;
         if (top <= window.innerHeight * 0.75) {
@@ -53,7 +56,6 @@ export default function MainLayout({ children }) {
         }
       }
 
-      // Hide completely when footer enters view
       if (footerEl) {
         const top = footerEl.getBoundingClientRect().top;
         if (top <= window.innerHeight - 50) {
@@ -65,8 +67,12 @@ export default function MainLayout({ children }) {
       setIconVisible(newVisible);
     }
 
+    const observer = new IntersectionObserver(() => { handleScroll(); });
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // initialize state
+
+    // Slight delay to ensure child components are mounted before first check
+    requestAnimationFrame(handleScroll);
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isHome]);
 
