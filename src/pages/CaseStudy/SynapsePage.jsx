@@ -69,7 +69,7 @@ export default function SynapsePage() {
       <section className="pb-16 pt-8">
         <div className="container max-w-5xl">
           <div className="flex flex-col mb-8">
-            <h4 className="text-white/40 text-[11px] font-bold uppercase tracking-[0.15em] mb-2">Project Overview</h4>
+            <h4 className="text-white/60 text-[11px] font-bold uppercase tracking-[0.15em] mb-2">Project Overview</h4>
             <h2 className="text-white text-3xl font-medium tracking-tight">Work overview</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
