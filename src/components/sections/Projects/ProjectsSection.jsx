@@ -79,8 +79,6 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
     y.set(0);
   };
 
-  const isSynapse = project.id === 'synapse';
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -99,36 +97,18 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
           rotateY,
           transformStyle: "preserve-3d"
         }}
-        className={
-          isSynapse
-            ? "w-full relative aspect-[5/6] bg-transparent will-change-transform flex items-center justify-center overflow-visible"
-            : "w-full relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 will-change-transform"
-        }
+        className="w-full relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 will-change-transform"
       >
-        {isSynapse ? (
-          <div className="absolute inset-0 w-[142%] h-[196%] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto">
-            {shouldLoadVideo && (
-              <spline-viewer
-                loading-anim-type="spinner-small-light"
-                url="https://prod.spline.design/EttejZfJNkThjivD/scene.splinecode"
-                style={{ width: '100%', height: '100%', display: 'block', background: 'transparent' }}
-              />
-            )}
-          </div>
-        ) : (
-          <VideoCard
-            videoSrc={project.video}
-            poster={project.image}
-            alt={project.title}
-            shouldLoadVideo={shouldLoadVideo}
-            onLoadComplete={onLoadComplete}
-          />
-        )}
+        <VideoCard
+          videoSrc={project.video}
+          poster={project.image}
+          alt={project.title}
+          shouldLoadVideo={shouldLoadVideo}
+          onLoadComplete={onLoadComplete}
+        />
 
         {/* Inner dynamic gloss layer to sell the 3D effect */}
-        {!isSynapse && (
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent mix-blend-overlay pointer-events-none z-20" />
-        )}
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent mix-blend-overlay pointer-events-none z-20" />
       </motion.div>
     </motion.div>
   )
@@ -203,31 +183,6 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" ref={containerRef} aria-labelledby="projects-heading" className="pt-6 pb-24 md:py-24 relative overflow-hidden">
-
-      {/* Scattered Tech Grid Background */}
-      <div
-        className="absolute inset-0 pointer-events-none z-0"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(139, 92, 246, 0.30) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(139, 92, 246, 0.30) 1px, transparent 1px)
-          `,
-          backgroundSize: '100px 100px',
-          backgroundPosition: 'center top',
-          maskImage: `
-            radial-gradient(ellipse at 20% 15%, black 0%, transparent 20%),
-            radial-gradient(ellipse at 85% 45%, black 0%, transparent 25%),
-            radial-gradient(ellipse at 25% 75%, black 0%, transparent 25%),
-            radial-gradient(ellipse at 75% 90%, black 0%, transparent 20%)
-          `,
-          WebkitMaskImage: `
-            radial-gradient(ellipse at 20% 15%, black 0%, transparent 20%),
-            radial-gradient(ellipse at 85% 45%, black 0%, transparent 25%),
-            radial-gradient(ellipse at 25% 75%, black 0%, transparent 25%),
-            radial-gradient(ellipse at 75% 90%, black 0%, transparent 20%)
-          `
-        }}
-      />
 
       {/* Background Lines Wrapper */}
       <div className="absolute top-0 bottom-0 left-0 right-0 pointer-events-none overflow-hidden">
