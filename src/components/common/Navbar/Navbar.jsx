@@ -103,6 +103,29 @@ function MobileMenu({ menuOpen, NAV_LINKS, isActive, handleNavLinkClick, resumeU
   )
 }
 
+const logoContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.04,
+    }
+  }
+}
+
+const logoLetterVariants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      type: "spring",
+      damping: 15,
+      stiffness: 150
+    }
+  }
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -228,15 +251,30 @@ export default function Navbar() {
           className="container h-16 flex items-center justify-between"
           aria-label="Main navigation"
         >
-          {/* Logo */}
-          <Link to="/" aria-label="Go to homepage" className="group">
-            <img
-              src="/s.jpg"
-              alt="Rohit Arote Logo"
-              width={40}
-              height={40}
-              className="w-10 h-10 object-contain transition-transform group-hover:scale-105 rounded-lg"
-            />
+          {/* Animated Name Logo */}
+          <Link to="/" aria-label="Go to homepage" className="group flex items-center h-10 select-none">
+            <motion.div
+              variants={logoContainerVariants}
+              initial="hidden"
+              animate="visible"
+              className="flex"
+            >
+              {Array.from("rohit arote").map((char, index) => (
+                <motion.span
+                  key={index}
+                  variants={logoLetterVariants}
+                  whileHover={{
+                    y: -2,
+                    color: '#8b5cf6',
+                    transition: { type: 'spring', stiffness: 300, damping: 10 }
+                  }}
+                  className="font-sans text-[13px] md:text-[14px] font-bold tracking-[0.06em] text-white transition-colors duration-200"
+                  style={{ marginRight: char === ' ' ? '5px' : '0.5px' }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </motion.div>
           </Link>
 
           {/* Desktop nav (Centered Pill) */}
