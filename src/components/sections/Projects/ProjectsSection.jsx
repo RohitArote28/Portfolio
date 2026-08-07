@@ -136,7 +136,7 @@ function ProjectRow({ project, isLast, shouldLoadVideo, onLoadComplete }) {
         <div className="flex flex-col items-center justify-center h-full relative">
           {/* This blocker hides the global vertical line exactly below the last dot! */}
           {isLast && (
-            <div className="absolute top-1/2 h-[1000px] w-4 bg-[#050505] left-1/2 -translate-x-1/2 z-0" />
+            <div className="absolute top-1/2 h-[1000px] w-4 bg-background-default left-1/2 -translate-x-1/2 z-0" />
           )}
           <TimelineDot />
         </div>

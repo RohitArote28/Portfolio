@@ -9,10 +9,10 @@ export default {
       },
       colors: {
         background: {
-          default: '#080808',
-          surface: '#111111',
-          elevated: '#161616',
-          border: '#1e1e1e',
+          default: '#17150F',
+          surface: '#1f1d17',
+          elevated: '#27251f',
+          border: '#2f2d27',
         },
         accent: {
           purple: '#8b5cf6',

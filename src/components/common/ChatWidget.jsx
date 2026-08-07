@@ -303,7 +303,7 @@ export default function ChatWidget({ isOpen, onClose }) {
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
                                 placeholder="Ask about Rohit"
-                                className="w-full bg-[#161616] border border-white/10 text-white placeholder-gray-500 text-[14px] px-5 py-4 rounded-full outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 transition-all shadow-inner"
+                                className="w-full bg-background-default border border-white/10 text-white placeholder-gray-500 text-[14px] px-5 py-4 rounded-full outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 transition-all shadow-inner"
                             />
                             <button
                                 type="submit"

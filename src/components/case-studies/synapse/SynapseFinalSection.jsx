@@ -35,7 +35,7 @@ export default function SynapseFinalSection() {
   const springConfig = { type: "spring", stiffness: 300, damping: 28, mass: 1 }
 
   return (
-    <section className="py-24 bg-[#050508] overflow-hidden">
+    <section className="py-24 bg-background-default overflow-hidden">
       <div className="container max-w-[1200px] overflow-visible">
 
         {/* Header */}

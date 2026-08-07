@@ -47,11 +47,11 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
       }}
     >
       {/* Aspect ratio container — 16:10 */}
-      <div ref={containerRef} className="relative aspect-[16/10] w-full bg-[#121214]">
+      <div ref={containerRef} className="relative aspect-[16/10] w-full bg-background-default">
 
         {/* Shimmer Loading Skeleton */}
         {!loaded && !error && (
-          <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+          <div className="absolute inset-0 z-0 border border-white/5 bg-background-surface animate-pulse" />
         )}
 
         {videoSrc && shouldLoadVideo && !error ? (
@@ -67,7 +67,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               onCanPlay={handleLoaded}
               onError={handleError}
               className={`absolute inset-0 h-full w-full ${isContained
-                ? 'object-contain py-[4%] px-0 bg-[#0f0f12]'
+                ? 'object-contain py-[4%] px-0 bg-background-default'
                 : 'object-cover'
                 }`}
               aria-label={alt}
@@ -95,13 +95,13 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
             height={450}
             onLoad={handleLoaded}
             className={`absolute inset-0 h-full w-full ${isContained
-              ? 'object-contain py-[4%] px-0 bg-[#0f0f12]'
+              ? 'object-contain py-[4%] px-0 bg-background-default'
               : 'object-cover'
               }`}
           />
         ) : (
           /* Simple gray background placeholder */
-          <div className="absolute inset-0 bg-[#121214]" />
+          <div className="absolute inset-0 bg-background-default" />
         )}
 
         {/* Corner glow on hover */}
