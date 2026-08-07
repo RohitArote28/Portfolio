@@ -67,7 +67,6 @@ export default function MainLayout({ children }) {
       setIconVisible(newVisible);
     }
 
-    const observer = new IntersectionObserver(() => { handleScroll(); });
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     // Slight delay to ensure child components are mounted before first check

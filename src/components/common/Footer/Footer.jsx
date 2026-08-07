@@ -5,7 +5,6 @@ import {
   RiLinkedinBoxLine,
   RiWhatsappLine,
   RiFilePdfLine,
-  RiArrowRightUpLine,
   RiTwitterXLine,
 } from 'react-icons/ri'
 import { FOOTER_LINKS, PERSONAL } from '../../../constants/data'

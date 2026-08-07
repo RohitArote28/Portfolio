@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { RiMenu3Line, RiCloseLine } from 'react-icons/ri'
@@ -11,7 +11,7 @@ const mobileMenuVariants = {
 }
 
 /** MobileMenu — focusable, keyboard-trapped dialog overlay */
-function MobileMenu({ menuOpen, setMenuOpen, NAV_LINKS, isActive, handleNavLinkClick, resumeUrl }) {
+function MobileMenu({ menuOpen, NAV_LINKS, isActive, handleNavLinkClick, resumeUrl }) {
   const overlayRef = useRef(null)
 
   // Auto-focus the first link when menu opens

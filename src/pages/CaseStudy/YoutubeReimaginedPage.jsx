@@ -19,7 +19,6 @@ const youtubeSections = [
 function ImagePlaceholder({ src, alt, className = "", style = {}, noBorder = false, noRadius = false, customRadius = null, disableZoom = false }) {
   const [imgError, setImgError] = useState(false)
   const [loaded, setLoaded] = useState(false)
-  const filename = src.replace('/', '')
   const dims = getImageDimensions(src)
   return (
     <div
@@ -162,20 +161,7 @@ export default function YoutubeReimaginedPage() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
-  const cards = [
-    { num: '01', title: "Intelligent content ranking", text: "Bubble up insightful comments using NLP content parsing, bypassing generic top comments." },
-    { num: '02', title: "Comment moderation panel", text: "AI flagging system to group spam, questions, and compliments separately for creators." },
-    { num: '03', title: "Custom CRM dashboard", text: "Allows creators to treat active community members as relationships, tracking milestones." },
-    { num: '04', title: "Interactive live chat", text: "Re-engineered stream chat layouts to support nested threading and thread pinning." },
-    { num: '05', title: "Flexible screen scaling", text: "Optimized responsive layouts that scale seamlessly from dual monitor setups to mobile screen widths." },
-    { num: '06', title: "Seamless creator tools", text: "Integrated reply prompts and canned response suggestions that match the creator's voice." },
-  ]
 
-  const metrics = [
-    { value: '45%', title: 'Moderation Time Saved', desc: 'Creators spent significantly less time filtering noise and spam.' },
-    { value: '2.5x', title: 'Community Interaction', desc: 'Increased thread replies and deeper engagements from viewers.' },
-    { value: '88%', title: 'User Satisfaction', desc: 'Beta users preferred the clean card layout over the original stack.' },
-  ]
 
   return (
     <div className="bg-[#080808] min-h-screen text-white pt-32 pb-0 relative overflow-hidden">

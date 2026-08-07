@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion'
 import VideoCard from '../../ui/VideoCard/VideoCard'
 import Tag from '../../ui/Tag/Tag'

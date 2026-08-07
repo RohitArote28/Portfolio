@@ -5,7 +5,6 @@ import { Helmet } from 'react-helmet-async'
 import { RiArrowRightLine } from 'react-icons/ri'
 
 // Detailed Sub-components
-import HeroMocks from '../../components/case-studies/synapse/HeroMocks'
 import ResearchSection from '../../components/case-studies/synapse/ResearchSection'
 import DefineSection from '../../components/case-studies/synapse/DefineSection'
 import DesignSection from '../../components/case-studies/synapse/DesignSection'

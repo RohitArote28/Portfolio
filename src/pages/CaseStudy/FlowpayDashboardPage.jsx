@@ -28,20 +28,7 @@ export default function FlowpayDashboardPage() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
-  const cards = [
-    { num: '01', title: "Unified account balance", text: "Aggregate multiple banking API accounts into a single real-time clean balance sheet view." },
-    { num: '02', title: "AI spending insights", text: "Identify recurring subscriptions, unexpected charges, and budget overrun warnings automatically." },
-    { num: '03', title: "Custom category tracking", text: "Create drag-and-drop folders to customize transaction tagging without rigid templates." },
-    { num: '04', title: "Dynamic visual reports", text: "Interactive charts that expand and segment transactions on click, preventing scroll overload." },
-    { num: '05', title: "Cashflow forecasting", text: "Predictive engine mapping out future month balances based on average utilities and histories." },
-    { num: '06', title: "Automated bill alerts", text: "Integrated calendar showing pending drafts and reminders before overdraft fees occur." },
-  ]
 
-  const metrics = [
-    { value: '$420', title: 'Average Saved Monthly', desc: 'Beta testers optimized subscription models and caught hidden fees.' },
-    { value: '92%', title: 'Increased Engagement', desc: 'Users logged in daily to review real-time interactive charts.' },
-    { value: '30m', title: 'Faster Reconciliation', desc: 'Average user spent less time bookkeeping using autofilters.' },
-  ]
 
   return (
     <div className="bg-[#050508] min-h-screen text-white pt-10 pb-0 relative overflow-hidden">

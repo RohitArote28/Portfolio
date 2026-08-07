@@ -2,10 +2,6 @@ import { useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
 import { PERSONAL } from '../../../constants/data'
 
-const wordVariants = {
-  hidden: { opacity: 0, y: 24, filter: 'blur(6px)' },
-  visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
-}
 
 /**
  * Interactive "Peek" Portrait Component
@@ -107,7 +103,7 @@ function InteractivePortrait({ name }) {
   )
 }
 
-function AnimatedHeadline({ text }) {
+function AnimatedHeadline() {
   const lines = [
     { words: ["Designing", "thoughtful"], startIdx: 0 },
     { words: ["UI/UX", "experiences", "that"], startIdx: 2 },

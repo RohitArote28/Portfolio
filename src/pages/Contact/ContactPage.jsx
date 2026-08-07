@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
-import { RiMailLine, RiLinkedinBoxLine, RiTwitterXLine, RiArrowRightUpLine, RiMapPinLine, RiTwitterLine } from 'react-icons/ri'
+import { RiMailLine, RiLinkedinBoxLine, RiArrowRightUpLine, RiMapPinLine, RiTwitterLine } from 'react-icons/ri'
 import { PERSONAL } from '../../constants/data'
 
 export default function ContactPage() {

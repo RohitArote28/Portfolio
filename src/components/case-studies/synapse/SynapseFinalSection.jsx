@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 
 const CAROUSEL_IMAGES = [
   '/synapse-ai-smart-recommendations.webp',

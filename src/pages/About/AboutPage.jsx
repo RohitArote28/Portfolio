@@ -10,7 +10,6 @@ function ImagePlaceholder({ src, alt, className = "", style = {} }) {
   const [imgError, setImgError] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const imgRef = useRef(null)
-  const filename = src.replace('/', '')
   const dims = getImageDimensions(src)
 
   useEffect(() => {

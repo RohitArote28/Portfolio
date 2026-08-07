@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { RiArrowLeftLine, RiArrowRightLine } from 'react-icons/ri'
 
 export default function FlowpayFinalSection() {
   return (
