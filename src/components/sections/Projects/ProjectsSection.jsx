@@ -1,19 +1,9 @@
-import { useRef, useState } from 'react'
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion'
+import { useRef, useState, useEffect } from 'react'
+import { motion, useTransform, useSpring, useMotionValue, useScroll } from 'framer-motion'
 import VideoCard from '../../ui/VideoCard/VideoCard'
 import Tag from '../../ui/Tag/Tag'
 import CaseStudyButton from '../../ui/Button/CaseStudyButton'
 import { PROJECTS } from '../../../constants/data'
-
-/* ── Timeline glowing dot ── */
-function TimelineDot() {
-  return (
-    <div className="relative w-3 h-3 flex items-center justify-center z-10">
-      <div className="absolute w-3 h-3 rounded-full bg-accent-purple shadow-[0_0_12px_rgba(139,92,246,0.9)]" />
-    </div>
-  )
-}
-
 
 import ScrollReveal from '../../ui/ScrollReveal/ScrollReveal'
 
@@ -25,22 +15,30 @@ function ProjectText({ project, fromLeft }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className={`flex flex-col gap-5 justify-center ${fromLeft ? 'pr-8 xl:pr-16' : 'pl-8 xl:pl-16'}`}
+      className={`flex flex-col gap-6 justify-center ${fromLeft ? 'pr-8 xl:pr-16' : 'pl-8 xl:pl-16'}`}
     >
-      <h2 className="text-[1.75rem] font-bold text-content-primary tracking-tight">
-        <ScrollReveal text={project.title} variant="word" />
-      </h2>
-      <p className="text-[14px] leading-[1.6] text-content-secondary">
+      <div className="flex flex-col gap-3">
+        {/* Category / Tags row — small muted uppercase label */}
+        {project.tags.length > 0 && (
+          <p className="text-[10.5px] font-semibold tracking-[0.15em] uppercase text-white/40 leading-none mb-1">
+            {project.tags.join(' \u00B7 ')}
+          </p>
+        )}
+
+        {/* Project Title — large serif display */}
+        <h2 className="font-serif text-[2.8rem] md:text-[3.5rem] leading-[1.1] font-normal text-white tracking-normal">
+          {project.title}
+        </h2>
+      </div>
+
+      {/* Description */}
+      <p className="text-[16px] md:text-[18px] leading-[1.65] tracking-[0.022em] text-white/70 font-normal max-w-[480px]">
         {project.description}
       </p>
 
-      <div className="flex flex-col gap-6 mt-2">
-        <div>
-          <CaseStudyButton href={project.caseStudy} label="Case study" />
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {project.tags.map((tag, i) => <Tag key={tag} index={i}>{tag}</Tag>)}
-        </div>
+      {/* CTA */}
+      <div className="mt-2">
+        <CaseStudyButton href={project.caseStudy} label="View case study" />
       </div>
     </motion.div>
   )
@@ -79,36 +77,137 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
     y.set(0);
   };
 
+  const isImageOnly = !project.video;
+
+  const [stackOrder, setStackOrder] = useState([
+    project.image,
+    project.image2,
+    project.image3
+  ]);
+
+  const cycleStack = () => {
+    setStackOrder(prev => [prev[1], prev[2], prev[0]]);
+  };
+
+  // Safety fallback for loading progression when there's no video event
+  useEffect(() => {
+    if (isImageOnly && shouldLoadVideo && onLoadComplete) {
+      const timer = setTimeout(() => onLoadComplete(), 300);
+      return () => clearTimeout(timer);
+    }
+  }, [isImageOnly, shouldLoadVideo, onLoadComplete]);
+
+  // Auto-cycle the 3-image stack every 15 seconds
+  useEffect(() => {
+    if (!project.image3) return;
+    const timer = setInterval(() => {
+      setStackOrder(prev => [prev[1], prev[2], prev[0]]);
+    }, 15000);
+    return () => clearInterval(timer);
+  }, [project.image3, stackOrder]);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="relative z-10 w-full"
+      className="relative z-10 w-full flex items-center justify-center p-4"
       style={{ perspective: 1200 }}
     >
       <motion.div
         ref={ref}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
+        onMouseMove={isImageOnly ? undefined : handleMouseMove}
+        onMouseLeave={isImageOnly ? undefined : handleMouseLeave}
         style={{
-          rotateX,
-          rotateY,
+          rotateX: isImageOnly ? 0 : rotateX,
+          rotateY: isImageOnly ? 0 : rotateY,
           transformStyle: "preserve-3d"
         }}
-        className="w-full relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 will-change-transform"
+        className={`w-full relative will-change-transform ${isImageOnly
+          ? 'animate-float'
+          : 'rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]'
+          }`}
       >
-        <VideoCard
-          videoSrc={project.video}
-          poster={project.image}
-          alt={project.title}
-          shouldLoadVideo={shouldLoadVideo}
-          onLoadComplete={onLoadComplete}
-        />
+        {isImageOnly ? (
+          project.image3 ? (
+            /* 3-Image Stack (Microsoft Layout - Animated) */
+            <div
+              className="relative w-full aspect-[4/3] md:aspect-square lg:aspect-[4/3] block md:scale-110 origin-center -ml-[5%] cursor-pointer"
+              onClick={cycleStack}
+            >
+              {stackOrder.map((src, index) => {
+                let posClass = '';
+                let zIndex = 0;
 
-        {/* Inner dynamic gloss layer to sell the 3D effect */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent mix-blend-overlay pointer-events-none z-20" />
+                // Define the 3 predefined structural positions (0: Back Right, 1: Back Left, 2: Front Center)
+                if (index === 0) {
+                  // Back Right Wing
+                  posClass = "right-[-2%] top-[5%] w-[65%] shadow-[0_20px_40px_rgba(0,0,0,0.6)] ring-white/10 rotate-[4deg]";
+                  zIndex = 0;
+                } else if (index === 1) {
+                  // Back Left Wing
+                  posClass = "left-[0%] top-[15%] w-[65%] shadow-[0_25px_50px_rgba(0,0,0,0.8)] ring-white/10 -rotate-[4deg]";
+                  zIndex = 10;
+                } else {
+                  // Hero Front Center
+                  posClass = "left-[10%] bottom-[5%] w-[80%] shadow-[0_35px_75px_rgba(0,0,0,0.95)] ring-white/20";
+                  zIndex = 20;
+                }
+
+                return (
+                  <motion.img
+                    layout
+                    key={src}
+                    src={src}
+                    alt={`${project.title} layered view ${index}`}
+                    style={{ zIndex }}
+                    className={`absolute ${posClass} h-auto rounded-xl md:rounded-2xl ring-1 object-contain`}
+                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                    onLoad={index === 0 ? () => onLoadComplete && onLoadComplete() : undefined}
+                  />
+                );
+              })}
+            </div>
+          ) : project.image2 ? (
+            /* 2-Image Tuple Layout (Phones Reference) */
+            <div className="flex items-center justify-center w-full md:w-[120%] -ml-[10%] relative">
+              {/* Left Phone (Mock 1) - Positioned higher */}
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-[65%] h-auto object-contain drop-shadow-[0_24px_54px_rgba(0,0,0,0.8)] pointer-events-none z-10 translate-x-[10%] -translate-y-[10%]"
+                onLoad={() => onLoadComplete && onLoadComplete()}
+              />
+              {/* Right Phone (Mock 2) - Positioned lower and tucked under */}
+              <img
+                src={project.image2}
+                alt={`${project.title} alternative view`}
+                className="w-[65%] h-auto object-contain drop-shadow-[0_20px_44px_rgba(0,0,0,0.7)] pointer-events-none z-0 -ml-[35%] translate-y-[5%]"
+              />
+            </div>
+          ) : (
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full md:w-[75%] mx-auto h-auto object-contain drop-shadow-[0_24px_54px_rgba(0,0,0,0.8)] pointer-events-none"
+              onLoad={() => onLoadComplete && onLoadComplete()}
+            />
+          )
+        ) : (
+          <VideoCard
+            videoSrc={project.video}
+            poster={project.image}
+            alt={project.title}
+            shouldLoadVideo={shouldLoadVideo}
+            onLoadComplete={onLoadComplete}
+          />
+        )}
+
+        {/* Inner dynamic gloss layer to sell the 3D effect (only for containers) */}
+        {!isImageOnly && (
+          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent mix-blend-overlay pointer-events-none z-20" />
+        )}
       </motion.div>
     </motion.div>
   )
@@ -116,42 +215,24 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
 
 
 /* ── Single project row ── */
-function ProjectRow({ project, isLast, shouldLoadVideo, onLoadComplete }) {
-  const textOnRight = project.align === 'right'
-
+function ProjectRow({ project, shouldLoadVideo, onLoadComplete }) {
   return (
-    <div className="relative group">
-      {/* Desktop 3-col grid */}
-      <div className="hidden md:grid grid-cols-[1fr_48px_1fr] items-center py-24 relative z-10">
-
-        {/* Left column */}
-        <div>
-          {textOnRight
-            ? <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
-            : <ProjectText project={project} fromLeft={true} />
-          }
+    <div className="relative group md:min-h-[70vh] flex flex-col justify-center">
+      {/* Desktop 2-col grid: video left, text right */}
+      <div className="hidden md:grid grid-cols-2 gap-16 items-center w-full relative z-10 py-10">
+        {/* Left — preview */}
+        <div className="w-full">
+          <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
         </div>
 
-        {/* Center node */}
-        <div className="flex flex-col items-center justify-center h-full relative">
-          {/* This blocker hides the global vertical line exactly below the last dot! */}
-          {isLast && (
-            <div className="absolute top-1/2 h-[1000px] w-4 bg-background-default left-1/2 -translate-x-1/2 z-0" />
-          )}
-          <TimelineDot />
-        </div>
-
-        {/* Right column */}
-        <div>
-          {textOnRight
-            ? <ProjectText project={project} fromLeft={false} />
-            : <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
-          }
+        {/* Right — text */}
+        <div className="w-full">
+          <ProjectText project={project} fromLeft={false} />
         </div>
       </div>
 
-      {/* Mobile single-column */}
-      <div className="flex flex-col gap-6 pt-0 pb-12 md:hidden relative z-10">
+      {/* Mobile single-column (normal spacing, no heavy parallax) */}
+      <div className="flex flex-col gap-6 py-12 md:hidden relative z-10">
         <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
         <ProjectText project={project} fromLeft={false} />
       </div>
@@ -169,32 +250,8 @@ export default function ProjectsSection() {
     }
   }
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start center", "end center"]
-  })
-
-  // Animate the vertical line drawing down as you scroll
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  })
-
   return (
     <section id="projects" ref={containerRef} aria-labelledby="projects-heading" className="pt-6 pb-24 md:py-24 relative overflow-hidden">
-
-      {/* Background Lines Wrapper */}
-      <div className="absolute top-0 bottom-0 left-0 right-0 pointer-events-none overflow-hidden">
-        {/* Global vertical timeline line */}
-        <div className="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-accent-purple/50 z-0" />
-
-        {/* Animated drawing vertical line */}
-        <motion.div
-          className="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-accent-purple z-0 origin-top"
-          style={{ scaleY }}
-        />
-      </div>
 
       <div className="container relative z-10">
         {/* Section label — fixes aria-labelledby="projects-heading" */}
@@ -204,12 +261,11 @@ export default function ProjectsSection() {
         >
           Selected Projects
         </h2>
-        <div className="flex flex-col gap-0">
+        <div className="flex flex-col gap-0 md:gap-[15vh]">
           {PROJECTS.map((project, index) => (
             <ProjectRow
               key={project.id}
               project={project}
-              isLast={index === PROJECTS.length - 1}
               shouldLoadVideo={index <= activeLoadIndex}
               onLoadComplete={() => handleVideoLoaded(index)}
             />

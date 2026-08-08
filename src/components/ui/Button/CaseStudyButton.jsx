@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { RiArrowRightUpLine } from 'react-icons/ri'
 import { motion } from 'framer-motion'
 
-export default function CaseStudyButton({ href = '#', label = 'Case study' }) {
+export default function CaseStudyButton({ href = '#', label = 'View case study' }) {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
@@ -12,18 +11,16 @@ export default function CaseStudyButton({ href = '#', label = 'Case study' }) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       aria-label={`View ${label} case study`}
-      className="inline-flex items-center gap-2 pl-3 pr-1 py-1 rounded-full bg-white text-[12px] font-semibold text-black transition-all hover:bg-white/90 hover:scale-105"
+      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.06] border border-white/15 text-[13px] font-medium text-white/90 transition-all duration-300 hover:bg-white/[0.10] hover:border-white/25 hover:text-white"
     >
       {label}
-      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-black/10">
-        <motion.span
-          animate={isHovered ? { x: 3, y: -3 } : { x: 0, y: 0 }}
-          transition={{ type: 'spring', stiffness: 350, damping: 7 }}
-          className="flex items-center justify-center"
-        >
-          <RiArrowRightUpLine size={13} />
-        </motion.span>
-      </span>
+      <motion.span
+        animate={isHovered ? { x: 4 } : { x: 0 }}
+        transition={{ type: 'spring', stiffness: 350, damping: 12 }}
+        className="text-white/60"
+      >
+        →
+      </motion.span>
     </Link>
   )
 }

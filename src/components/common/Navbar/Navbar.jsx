@@ -103,28 +103,7 @@ function MobileMenu({ menuOpen, NAV_LINKS, isActive, handleNavLinkClick, resumeU
   )
 }
 
-const logoContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.04,
-    }
-  }
-}
 
-const logoLetterVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "spring",
-      damping: 15,
-      stiffness: 150
-    }
-  }
-}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -251,35 +230,20 @@ export default function Navbar() {
           className="container h-16 flex items-center justify-between"
           aria-label="Main navigation"
         >
-          {/* Animated Name Logo */}
-          <Link to="/" aria-label="Go to homepage" className="group flex items-center h-10 select-none">
-            <motion.div
-              variants={logoContainerVariants}
-              initial="hidden"
-              animate="visible"
-              className="flex"
-            >
-              {Array.from("rohit arote").map((char, index) => (
-                <motion.span
-                  key={index}
-                  variants={logoLetterVariants}
-                  whileHover={{
-                    y: -2,
-                    color: '#8b5cf6',
-                    transition: { type: 'spring', stiffness: 300, damping: 10 }
-                  }}
-                  className="font-sans text-[13px] md:text-[14px] font-bold tracking-[0.06em] text-white transition-colors duration-200"
-                  style={{ marginRight: char === ' ' ? '5px' : '0.5px' }}
-                >
-                  {char}
-                </motion.span>
-              ))}
-            </motion.div>
+          {/* Logo */}
+          <Link to="/" aria-label="Go to homepage" className="group">
+            <img
+              src="/s.jpg"
+              alt="Rohit Arote Logo"
+              width={40}
+              height={40}
+              className="w-10 h-10 object-contain transition-transform group-hover:scale-105 rounded-lg"
+            />
           </Link>
 
           {/* Desktop nav (Centered Pill) */}
           <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
-            <ul className="flex items-center gap-1 list-none bg-[#0a0b10] border border-white/10 rounded-full px-2 py-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+            <ul className="flex items-center gap-1 list-none bg-[#17150F]/75 backdrop-blur-xl border border-white/10 rounded-full px-2 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)]">
               {NAV_LINKS.map((link) => {
                 const active = isActive(link.href)
                 return (
@@ -287,7 +251,7 @@ export default function Navbar() {
                     <Link
                       to={link.href}
                       onClick={() => handleNavLinkClick(link.href)}
-                      className={`relative px-4 py-1.5 rounded-full text-[12px] font-medium transition-all ${active
+                      className={`relative px-4 py-1.5 rounded-full text-[14px] font-medium transition-all ${active
                         ? 'text-white bg-white/8'
                         : 'text-white/75 hover:text-white'
                         }`}

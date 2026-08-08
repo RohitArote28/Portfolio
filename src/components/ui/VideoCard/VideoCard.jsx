@@ -30,19 +30,18 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
   }, [onLoadComplete])
 
   const isContained = (videoSrc && (videoSrc.includes('youtube') || videoSrc.includes('flowpay'))) ||
-    (poster && (poster.includes('youtube') || poster.includes('flowpay') || poster.includes('flowpay-final-ui')));
+    (poster && (poster.includes('youtube') || poster.includes('flowpay') || poster.includes('flowpay-final-ui') || poster.includes('phone mockup')));
 
   return (
     <motion.div
       className={`
         group relative overflow-hidden rounded-2xl
-        border border-background-border bg-background-surface
-        shadow-card
+        shadow-[0_12px_44px_rgba(0,0,0,0.55)]
         ${className}
       `}
       whileHover={{
         scale: 1.012,
-        boxShadow: '0 0 0 1px rgba(139,92,246,0.35), 0 0 32px 6px rgba(139,92,246,0.20)',
+        boxShadow: '0 16px 56px rgba(0,0,0,0.65)',
         transition: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] },
       }}
     >

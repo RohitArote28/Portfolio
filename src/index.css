@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap');
 
+/* Guaranteed background — must be before @tailwind to avoid purge */
+html,
+body {
+  background-color: #17150F !important;
+  color: #ffffff;
+  min-height: 100%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -165,7 +173,7 @@
   }
 
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-18px);
   }
 }
 

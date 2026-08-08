@@ -3,13 +3,14 @@
 export const PROJECTS = [
   {
     id: 'synapse',
-    slug: 'synapse',
-    title: 'SYNAPSE',
+    slug: 'synapse-ai-music',
+    title: 'Synapse',
     description:
-      'A mood-first music experience that makes discovering, sharing, and enjoying music feel more personal through AI-powered recommendations and collaborative listening.',
+      'A mood-first music experience that makes discovering, sharing, and enjoying music feel more personal through AI-powered recommendations.',
     tags: ['50+ Screens', 'AI Personalization', 'UX Research'],
-    video: '/videos/synapse.mp4',
-    image: '/synapse-splash.webp',
+    video: '', // removed video to force fallback to the new image
+    image: '/phone mockup.avif',
+    image2: '/phone mock  2.avif',
     align: 'right', // text block is on the right, preview on the left
     caseStudy: '/projects/synapse',
   },
@@ -32,8 +33,10 @@ export const PROJECTS = [
     description:
       'Designed a finance dashboard that transforms complex financial data into clear insights for budgeting, spending, and decision-making.',
     tags: ['Fintech UX', 'Data Visualization', 'Design System'],
-    video: '/videos/flowpay.mp4',
-    image: '/flowpay-final-ui.webp',
+    video: '', // Remove video to trigger image layout
+    image: '/flowpay-budget-management.webp', // Back image
+    image2: '/flowpay-transaction-management.webp', // Middle image
+    image3: '/flowpay-final-ui.webp', // Front image
     align: 'right',
     caseStudy: '/projects/finance-dashboard',
   },

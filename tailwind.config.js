@@ -6,6 +6,7 @@ export default {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        cursive: ['"Alex Brush"', '"Sacramento"', 'cursive'],
       },
       colors: {
         background: {
