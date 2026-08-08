@@ -15,7 +15,7 @@ function ProjectText({ project, fromLeft }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className={`flex flex-col gap-6 justify-center ${fromLeft ? 'pr-8 xl:pr-16' : 'pl-8 xl:pl-16'}`}
+      className={`flex flex-col gap-6 justify-center w-full px-2 md:px-0 ${fromLeft ? 'md:pr-8 xl:pr-16' : 'md:pl-8 xl:pl-16'}`}
     >
       <div className="flex flex-col gap-3">
         {/* Category / Tags row — small muted uppercase label */}
@@ -44,6 +44,89 @@ function ProjectText({ project, fromLeft }) {
   )
 }
 
+/* ── Hover-Tracking Phone Capsule Wrapper ── */
+function CursorTrackingPhone({ src, alt, message, className, onLoad, style, chipColorRGB = "16,185,129" }) {
+  const containerRef = useRef(null)
+  const capsuleRef = useRef(null)
+  const rafRef = useRef(null)
+
+  const handleMouseEnter = () => {
+    if (capsuleRef.current) capsuleRef.current.style.opacity = '1'
+  }
+
+  const handleMouseLeave = () => {
+    if (capsuleRef.current) capsuleRef.current.style.opacity = '0'
+    if (rafRef.current) cancelAnimationFrame(rafRef.current)
+  }
+
+  const handleMouseMove = (e) => {
+    if (!containerRef.current || !capsuleRef.current) return
+    const clientX = e.clientX
+    const clientY = e.clientY
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    rafRef.current = requestAnimationFrame(() => {
+      if (!containerRef.current || !capsuleRef.current) return
+      const rect = containerRef.current.getBoundingClientRect()
+      const x = clientX - rect.left
+      const y = clientY - rect.top
+      capsuleRef.current.style.transform = `translate(calc(${x}px - 50%), calc(${y}px - 100% - 14px))`
+    })
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative group ${className}`}
+      style={style}
+    >
+      <img src={src} alt={alt} onLoad={onLoad} className="w-full h-full object-contain pointer-events-none" />
+
+      {/* Tighter Hitbox (Ignores transparent padding around the phone) */}
+      <div
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onMouseMove={handleMouseMove}
+        className="absolute z-20 cursor-crosshair rounded-[2rem] top-[20%] bottom-[20%] left-[20%] right-[20%]"
+      />
+
+      {/* Emerald Capsule */}
+      <div
+        ref={capsuleRef}
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          transform: 'translate(-50%, calc(-100% - 14px))',
+          opacity: 0,
+          pointerEvents: 'none',
+          zIndex: 50,
+          transition: 'opacity 0.18s cubic-bezier(0.16,1,0.3,1)',
+          whiteSpace: 'nowrap',
+          willChange: 'transform, opacity',
+        }}
+      >
+        <span
+          style={{
+            display: 'inline-block',
+            background: `rgb(${chipColorRGB})`,
+            color: '#fff',
+            fontFamily: '"Courier New", Courier, monospace',
+            fontSize: '12px',
+            fontWeight: 600,
+            letterSpacing: '0.04em',
+            padding: '6px 14px',
+            borderRadius: '999px',
+            border: '1px solid rgba(255,255,255,0.25)',
+            boxShadow: `0 0 6px rgba(255,255,255,0.15), 0 4px 18px rgba(${chipColorRGB},0.25), 0 1px 3px rgba(0,0,0,0.3)`,
+          }}
+        >
+          {message}
+        </span>
+      </div>
+    </div>
+  )
+}
 
 /* ── Project preview block (with 3D Parallax Hover) ── */
 function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
@@ -89,6 +172,17 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
     setStackOrder(prev => [prev[1], prev[2], prev[0]]);
   };
 
+  // Alternate the primary mock image if an alternate exists (e.g. Synapse mock 1 swap)
+  const [primaryImageSource, setPrimaryImageSource] = useState(project.image);
+
+  useEffect(() => {
+    if (!project.image1Alt) return;
+    const swapTimer = setInterval(() => {
+      setPrimaryImageSource(prev => prev === project.image ? project.image1Alt : project.image);
+    }, 10000); // 10 second alternate
+    return () => clearInterval(swapTimer);
+  }, [project.image, project.image1Alt]);
+
   // Safety fallback for loading progression when there's no video event
   useEffect(() => {
     if (isImageOnly && shouldLoadVideo && onLoadComplete) {
@@ -124,9 +218,9 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
           rotateY: isImageOnly ? 0 : rotateY,
           transformStyle: "preserve-3d"
         }}
-        className={`w-full relative will-change-transform ${isImageOnly
+        className={`w-full relative will-change-transform ${isImageOnly && !(project.image2 && !project.image3)
           ? 'animate-float'
-          : 'rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]'
+          : (!isImageOnly ? 'rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]' : '')
           }`}
       >
         {isImageOnly ? (
@@ -171,19 +265,24 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
             </div>
           ) : project.image2 ? (
             /* 2-Image Tuple Layout (Phones Reference) */
-            <div className="flex items-center justify-center w-full md:w-[120%] -ml-[10%] relative">
+            <div className="flex items-center justify-center w-full md:w-[120%] max-md:-ml-[2%] md:-ml-[10%] relative">
               {/* Left Phone (Mock 1) - Positioned higher */}
-              <img
-                src={project.image}
+              <CursorTrackingPhone
+                src={primaryImageSource}
                 alt={project.title}
-                className="w-[65%] h-auto object-contain drop-shadow-[0_24px_54px_rgba(0,0,0,0.8)] pointer-events-none z-10 translate-x-[10%] -translate-y-[10%]"
+                message="Jam with your friends"
+                chipColorRGB="14,165,233"
+                className="w-[65%] h-auto drop-shadow-[0_24px_54px_rgba(0,0,0,0.8)] z-10 translate-x-[10%] -translate-y-[10%] animate-float"
                 onLoad={() => onLoadComplete && onLoadComplete()}
               />
               {/* Right Phone (Mock 2) - Positioned lower and tucked under */}
-              <img
+              <CursorTrackingPhone
                 src={project.image2}
                 alt={`${project.title} alternative view`}
-                className="w-[65%] h-auto object-contain drop-shadow-[0_20px_44px_rgba(0,0,0,0.7)] pointer-events-none z-0 -ml-[35%] translate-y-[5%]"
+                message="AI design playlist"
+                chipColorRGB="154,130,214"
+                className="w-[65%] h-auto drop-shadow-[0_20px_44px_rgba(0,0,0,0.7)] z-0 -ml-[35%] translate-y-[5%] animate-float"
+                style={{ animationDelay: '-3s' }}
               />
             </div>
           ) : (

@@ -10,7 +10,8 @@ export const PROJECTS = [
     tags: ['50+ Screens', 'AI Personalization', 'UX Research'],
     video: '', // removed video to force fallback to the new image
     image: '/phone mockup.avif',
-    image2: '/phone mock  2.avif',
+    image1Alt: '/phone mockup 1.avif',
+    image2: '/phone mock 2.avif',
     align: 'right', // text block is on the right, preview on the left
     caseStudy: '/projects/synapse',
   },
