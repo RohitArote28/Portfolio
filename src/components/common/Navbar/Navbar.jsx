@@ -73,7 +73,7 @@ function MobileMenu({ menuOpen, NAV_LINKS, isActive, handleNavLinkClick, resumeU
                 <span>{link.label}</span>
                 {active && (
                   <span
-                    className="absolute bottom-1 left-4 right-4 bg-accent-purple shadow-[0_0_8px_rgba(139,92,246,0.2)]"
+                    className="absolute bottom-1 left-4 right-4 bg-accent-primary shadow-[0_0_8px_rgba(227,218,201,0.2)]"
                     style={{ height: '1.2px' }}
                   />
                 )}
@@ -94,7 +94,7 @@ function MobileMenu({ menuOpen, NAV_LINKS, isActive, handleNavLinkClick, resumeU
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Download Resume (opens in new tab)"
-          className="inline-flex items-center justify-center w-full px-5 py-3 rounded-full bg-white text-[13px] font-bold text-black transition-all hover:bg-white/90"
+          className="inline-flex items-center justify-center w-full px-5 py-3 rounded-full border border-white/20 bg-transparent text-[13px] font-semibold text-white/90 transition-all hover:bg-white/10 hover:border-white/40"
         >
           Resume
         </a>
@@ -231,14 +231,10 @@ export default function Navbar() {
           aria-label="Main navigation"
         >
           {/* Logo */}
-          <Link to="/" aria-label="Go to homepage" className="group">
-            <img
-              src="/s.jpg"
-              alt="Rohit Arote Logo"
-              width={40}
-              height={40}
-              className="w-10 h-10 object-contain transition-transform group-hover:scale-105 rounded-lg"
-            />
+          <Link to="/" aria-label="Go to homepage" className="group flex items-center pt-1">
+            <span className="font-serif text-[28px] italic font-medium tracking-tight text-white group-hover:text-white/80 transition-colors">
+              rohit.
+            </span>
           </Link>
 
           {/* Desktop nav (Centered Pill) */}
@@ -261,7 +257,7 @@ export default function Navbar() {
                       {active && (
                         <motion.span
                           layoutId="activeUnderline"
-                          className="absolute bottom-1 left-4 right-4 bg-accent-purple z-0 shadow-[0_0_8px_rgba(139,92,246,0.2)]"
+                          className="absolute bottom-1 left-4 right-4 bg-accent-primary z-0 shadow-[0_0_8px_rgba(227,218,201,0.2)]"
                           style={{ height: '1.2px' }}
                           transition={{ type: 'tween', ease: [0.16, 1, 0.3, 1], duration: 0.38 }}
                         />
@@ -279,7 +275,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Download Resume (opens in new tab)"
-            className="hidden md:inline-flex px-5 py-2 rounded-full bg-white text-[12px] font-bold text-black transition-all hover:bg-white/90 hover:scale-105"
+            className="hidden md:inline-flex px-5 py-2 rounded-full border border-white/20 bg-transparent text-[12px] font-semibold text-white/90 transition-all hover:bg-white/10 hover:border-white/40 hover:scale-105"
           >
             Resume
           </a>

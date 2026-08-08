@@ -69,7 +69,7 @@ export default function SynapseFinalSection() {
           className="relative w-full h-[460px] md:h-[540px] flex items-center justify-center max-w-[1100px] mx-auto mb-16"
         >
           {/* Spatial Glow behind the active element */}
-          <div className="absolute inset-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[40%] bg-[#8b5cf6]/20 blur-[130px] rounded-full pointer-events-none z-0" />
+          <div className="absolute inset-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[40%] bg-[#e3dac9]/20 blur-[130px] rounded-full pointer-events-none z-0" />
 
           {CAROUSEL_IMAGES.map((src, i) => (
             <motion.div

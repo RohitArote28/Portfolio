@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 
-export default function CaseStudyDots({ sections, accentColor = "#8b5cf6" }) {
+export default function CaseStudyDots({ sections, accentColor = "#e3dac9" }) {
     const [isVisible, setIsVisible] = useState(false)
     const [activeSectionId, setActiveSectionId] = useState('')
     const [mounted, setMounted] = useState(false)

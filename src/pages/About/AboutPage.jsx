@@ -193,7 +193,7 @@ export default function AboutPage() {
         >
           {/* Pulsating Purple Grid Lines (fades after each wave iteration) */}
           <div
-            className="absolute inset-0 bg-[#8b5cf6]"
+            className="absolute inset-0 bg-[#e3dac9]"
             style={{
               animation: 'gridPulse 8s infinite ease-in-out'
             }}
@@ -212,7 +212,7 @@ export default function AboutPage() {
             />
             {/* Ripple Wave 2 — Light Purple */}
             <div
-              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#c084fc] to-transparent blur-[3px]"
+              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#e3dac9] to-transparent blur-[3px]"
               style={{
                 width: '800px',
                 height: '800px',
@@ -228,10 +228,10 @@ export default function AboutPage() {
       <section className="relative py-16 md:py-24 border-b border-white/5">
         {/* Background Grid Lines */}
         <div className="absolute inset-0 pointer-events-none select-none opacity-30">
-          <div className="absolute top-1/3 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#8b5cf6]/20 to-transparent" />
-          <div className="absolute top-2/3 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#8b5cf6]/20 to-transparent" />
-          <div className="absolute left-[30%] top-0 h-full w-[1.5px] bg-gradient-to-b from-transparent via-[#8b5cf6]/20 to-transparent" />
-          <div className="absolute left-[65%] top-0 h-full w-[1.5px] bg-gradient-to-b from-transparent via-[#8b5cf6]/20 to-transparent" />
+          <div className="absolute top-1/3 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#e3dac9]/20 to-transparent" />
+          <div className="absolute top-2/3 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#e3dac9]/20 to-transparent" />
+          <div className="absolute left-[30%] top-0 h-full w-[1.5px] bg-gradient-to-b from-transparent via-[#e3dac9]/20 to-transparent" />
+          <div className="absolute left-[65%] top-0 h-full w-[1.5px] bg-gradient-to-b from-transparent via-[#e3dac9]/20 to-transparent" />
         </div>
 
         <div className="container max-w-[1000px] relative z-10">
@@ -241,7 +241,7 @@ export default function AboutPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               style={{ willChange: 'transform, opacity' }}
-              className="text-[10px] md:text-[11px] font-bold tracking-[0.3em] text-[#8b5cf6] uppercase block"
+              className="text-[10px] md:text-[11px] font-bold tracking-[0.3em] text-[#e3dac9] uppercase block"
             >
               Rohit Arote — About
             </motion.span>
@@ -253,7 +253,7 @@ export default function AboutPage() {
               style={{ willChange: 'transform, opacity' }}
               className="text-[clamp(2.3rem,6vw,4.4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white max-w-[900px] text-balance"
             >
-              Designing <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#c084fc] via-[#e9d5ff] to-[#a78bfa] tracking-wide inline-block pb-1">intuitive</span> digital experiences that solve <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#c084fc] via-[#e9d5ff] to-[#a78bfa] tracking-wide inline-block pb-1">real</span> problems
+              Designing <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#e3dac9] via-[#e9d5ff] to-[#a78bfa] tracking-wide inline-block pb-1">intuitive</span> digital experiences that solve <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#e3dac9] via-[#e9d5ff] to-[#a78bfa] tracking-wide inline-block pb-1">real</span> problems
             </motion.h1>
 
             <motion.p
@@ -293,7 +293,7 @@ export default function AboutPage() {
                 tabIndex={0}
                 role="button"
                 aria-label={`Profile photo stack — press Enter to cycle. Currently showing: ${activeCard === 0 ? 'outdoor photo' : activeCard === 1 ? 'travel photo' : 'professional photo'}`}
-                className="relative w-full aspect-[4/5] group cursor-pointer z-10 select-none pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-purple focus-visible:ring-offset-4 focus-visible:ring-offset-[#080808] rounded-2xl"
+                className="relative w-full aspect-[4/5] group cursor-pointer z-10 select-none pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-4 focus-visible:ring-offset-[#080808] rounded-2xl"
               >
                 {/* Cursor-Following Capsule — position via direct DOM write in rAF, zero re-renders */}
                 <div
@@ -380,7 +380,7 @@ export default function AboutPage() {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col gap-6 pt-2"
             >
-              <span className="text-[11px] font-bold tracking-[0.25em] text-[#8b5cf6] uppercase">
+              <span className="text-[11px] font-bold tracking-[0.25em] text-[#e3dac9] uppercase">
                 Hello
               </span>
               <p className="text-[14px] leading-[1.65] text-[#d4d4d8]">
@@ -404,7 +404,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-10">
 
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-bold tracking-[0.25em] text-[#8b5cf6] uppercase">
+              <span className="text-[10px] font-bold tracking-[0.25em] text-[#e3dac9] uppercase">
                 What I Do
               </span>
               <h2 className="text-3xl font-bold tracking-tight text-white">
@@ -442,7 +442,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-10">
 
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-bold tracking-[0.25em] text-[#8b5cf6] uppercase">
+              <span className="text-[10px] font-bold tracking-[0.25em] text-[#e3dac9] uppercase">
                 Arsenal
               </span>
               <h2 className="text-3xl font-bold tracking-tight text-white">
@@ -500,56 +500,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* —— 5. Contact Section —— */}
-      <section id="contact" className="py-20 md:py-28 border-t border-white/5">
-        <div className="container max-w-[1000px]">
-          <div className="flex flex-col gap-6 md:gap-8">
-            <span className="text-[10px] font-bold tracking-[0.25em] text-[#8b5cf6] uppercase">
-              Contact
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
-              Let's work together
-            </h2>
-            <a
-              href={`mailto:${PERSONAL.email}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[clamp(1.5rem,5.5vw,3rem)] font-bold text-white tracking-tight hover:text-[#8b5cf6] transition-colors break-words my-2"
-            >
-              {PERSONAL.email}
-            </a>
-
-            <div className="flex flex-wrap items-center gap-6 mt-4">
-              <a
-                href={`mailto:${PERSONAL.email}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-black font-bold text-xs transition-transform hover:scale-105"
-              >
-                recruit, or just say hi <RiArrowRightLine size={14} />
-              </a>
-
-              <a
-                href={PERSONAL.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#a1a1aa] hover:text-white transition-colors"
-              >
-                LinkedIn <RiArrowRightUpLine size={13} />
-              </a>
-
-              <a
-                href={PERSONAL.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#a1a1aa] hover:text-white transition-colors"
-              >
-                Twitter/X <RiArrowRightUpLine size={13} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

@@ -18,17 +18,17 @@ function ScreenOne() {
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-white font-bold text-lg">Synapse</h2>
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-accent-purple to-pink-500" />
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-accent-primary to-pink-500" />
         </div>
 
         {/* Featured Card */}
-        <div className="w-full h-48 rounded-2xl bg-gradient-to-br from-pink-500/20 to-accent-purple/20 border border-white/10 p-4 flex flex-col justify-end mb-6 relative overflow-hidden">
+        <div className="w-full h-48 rounded-2xl bg-gradient-to-br from-pink-500/20 to-accent-primary/20 border border-white/10 p-4 flex flex-col justify-end mb-6 relative overflow-hidden">
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=400&auto=format&fit=crop')] bg-cover bg-center opacity-40 mix-blend-overlay" />
           <div className="relative z-10">
             <h3 className="text-white font-bold text-xl">Feist - My Moon</h3>
             <p className="text-white/60 text-xs mt-1">New Album Release</p>
           </div>
-          <button className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-accent-purple text-white flex items-center justify-center shadow-[0_0_15px_rgba(139,92,246,0.6)] z-10">
+          <button className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-accent-primary text-white flex items-center justify-center shadow-[0_0_15px_rgba(227,218,201,0.6)] z-10">
             <RiPlayFill size={20} />
           </button>
         </div>
@@ -50,7 +50,7 @@ function ScreenOne() {
         {/* Bottom Nav */}
         <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#0a0b10] to-transparent flex items-end justify-center pb-6">
           <div className="flex items-center justify-between w-full px-8 text-white/40">
-            <RiHome5Fill size={24} className="text-accent-purple drop-shadow-[0_0_8px_rgba(139,92,246,0.8)]" />
+            <RiHome5Fill size={24} className="text-accent-primary drop-shadow-[0_0_8px_rgba(227,218,201,0.8)]" />
             <RiSearchLine size={24} />
             <RiCompass3Line size={24} />
             <RiUserLine size={24} />
@@ -64,7 +64,7 @@ function ScreenOne() {
 function ScreenTwo() {
   return (
     <MobileScreen className="mt-8 md:mt-16">
-      <div className="absolute inset-0 bg-gradient-to-b from-accent-purple/20 via-[#0a0b10] to-[#0a0b10]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-accent-primary/20 via-[#0a0b10] to-[#0a0b10]" />
       <div className="flex flex-col h-full px-6 pt-16 pb-10 relative z-10">
 
         {/* Top bar */}
@@ -78,7 +78,7 @@ function ScreenTwo() {
         </div>
 
         {/* Album Art (Circular) */}
-        <div className="w-full aspect-square rounded-full bg-gradient-to-br from-indigo-500/40 to-purple-600/40 border-[4px] border-[#1a1c29] mb-10 relative overflow-hidden shadow-[0_0_40px_rgba(139,92,246,0.3)]">
+        <div className="w-full aspect-square rounded-full bg-gradient-to-br from-indigo-500/40 to-purple-600/40 border-[4px] border-[#1a1c29] mb-10 relative overflow-hidden shadow-[0_0_40px_rgba(227,218,201,0.3)]">
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1493225457124-a1a2a5f52281?q=80&w=400&auto=format&fit=crop')] bg-cover bg-center opacity-70 mix-blend-luminosity" />
           {/* Center hole */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0a0b10] border-2 border-[#1a1c29]" />
@@ -94,7 +94,7 @@ function ScreenTwo() {
         <div className="w-full flex items-center gap-3 mb-8">
           <span className="text-white/40 text-[10px]">1:24</span>
           <div className="flex-1 h-1 bg-white/10 rounded-full relative">
-            <div className="absolute top-0 left-0 w-1/3 h-full bg-accent-purple rounded-full shadow-[0_0_10px_rgba(139,92,246,0.8)]" />
+            <div className="absolute top-0 left-0 w-1/3 h-full bg-accent-primary rounded-full shadow-[0_0_10px_rgba(227,218,201,0.8)]" />
           </div>
           <span className="text-white/40 text-[10px]">4:02</span>
         </div>
@@ -102,7 +102,7 @@ function ScreenTwo() {
         {/* Controls */}
         <div className="flex items-center justify-center gap-8 text-white">
           <RiSkipBackFill size={28} className="text-white/60" />
-          <button className="w-16 h-16 rounded-full bg-accent-purple flex items-center justify-center shadow-[0_0_20px_rgba(139,92,246,0.5)]">
+          <button className="w-16 h-16 rounded-full bg-accent-primary flex items-center justify-center shadow-[0_0_20px_rgba(227,218,201,0.5)]">
             <RiPauseFill size={32} />
           </button>
           <RiSkipForwardFill size={28} className="text-white/60" />

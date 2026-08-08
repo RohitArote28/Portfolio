@@ -180,7 +180,7 @@ export default function ChatWidget({ isOpen, onClose }) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 15, scale: 0.95, pointerEvents: 'none' }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="absolute bottom-0 right-0 w-[288px] md:w-[342px] h-[580px] rounded-[1.5rem] bg-[#0c0d12]/95 backdrop-blur-3xl text-white shadow-[0_15px_60px_-10px_rgba(139,92,246,0.25)] flex flex-col justify-between overflow-hidden pointer-events-auto border border-white/10"
+                    className="absolute bottom-0 right-0 w-[288px] md:w-[342px] h-[580px] rounded-[1.5rem] bg-[#0c0d12]/95 backdrop-blur-3xl text-white shadow-[0_15px_60px_-10px_rgba(227,218,201,0.25)] flex flex-col justify-between overflow-hidden pointer-events-auto border border-white/10"
                 >
                     {/* Ambient Brain Glow Background */}
                     <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none rounded-[1.5rem]">
@@ -196,7 +196,7 @@ export default function ChatWidget({ isOpen, onClose }) {
                                 repeat: Infinity,
                                 ease: "easeInOut"
                             }}
-                            className="absolute -top-[10%] -left-[10%] w-[200px] h-[200px] bg-[#8b5cf6] rounded-full blur-[64px]"
+                            className="absolute -top-[10%] -left-[10%] w-[200px] h-[200px] bg-[#e3dac9] rounded-full blur-[64px]"
                         />
                         <motion.div
                             animate={{
@@ -217,7 +217,7 @@ export default function ChatWidget({ isOpen, onClose }) {
 
                     {/* Header */}
                     <div className="relative z-10 flex items-center justify-between px-5 pt-5 pb-3 border-b border-white/[0.06] flex-shrink-0">
-                        <h3 className="font-serif font-bold text-lg tracking-wide uppercase text-accent-purple">Rohit ✦</h3>
+                        <h3 className="font-serif font-bold text-lg tracking-wide uppercase text-accent-primary">Rohit ✦</h3>
                         <button
                             onClick={onClose}
                             className="text-gray-400 hover:text-white transition-colors"
@@ -284,7 +284,7 @@ export default function ChatWidget({ isOpen, onClose }) {
                                             <button
                                                 key={i}
                                                 onClick={() => handleSend(text)}
-                                                className="px-3 py-1.5 rounded-full border border-white/10 bg-transparent text-[11px] font-medium text-gray-400 hover:border-accent-purple/50 hover:bg-accent-purple/10 hover:text-white transition-colors"
+                                                className="px-3 py-1.5 rounded-full border border-white/10 bg-transparent text-[11px] font-medium text-gray-400 hover:border-accent-primary/50 hover:bg-accent-primary/10 hover:text-white transition-colors"
                                             >
                                                 {text}
                                             </button>
@@ -303,12 +303,12 @@ export default function ChatWidget({ isOpen, onClose }) {
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
                                 placeholder="Ask about Rohit"
-                                className="w-full bg-background-default border border-white/10 text-white placeholder-gray-500 text-[14px] px-5 py-4 rounded-full outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 transition-all shadow-inner"
+                                className="w-full bg-background-default border border-white/10 text-white placeholder-gray-500 text-[14px] px-5 py-4 rounded-full outline-none focus:ring-2 focus:ring-[#e3dac9]/50 transition-all shadow-inner"
                             />
                             <button
                                 type="submit"
                                 disabled={!inputValue.trim() || isLoading}
-                                className="absolute right-[6px] top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-[#2d2d2d] hover:bg-accent-purple disabled:bg-[#1a1a1a] disabled:text-gray-600 text-white rounded-full transition-all"
+                                className="absolute right-[6px] top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-[#2d2d2d] hover:bg-accent-primary disabled:bg-[#1a1a1a] disabled:text-gray-600 text-white rounded-full transition-all"
                             >
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>

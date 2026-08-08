@@ -72,10 +72,10 @@ export default function DeepDives() {
                </div>
                {/* Swatch 2 */}
                <div className="flex items-center gap-4 p-2 pr-6 rounded-full bg-[#161822] border border-white/5 w-max">
-                  <div className="w-10 h-10 rounded-full bg-accent-purple" />
+                  <div className="w-10 h-10 rounded-full bg-accent-primary" />
                   <div className="flex flex-col">
                     <span className="text-white text-xs font-bold">Synapse Purple</span>
-                    <span className="text-white/40 text-[10px]">#8b5cf6</span>
+                    <span className="text-white/40 text-[10px]">#e3dac9</span>
                   </div>
                </div>
                {/* Swatch 3 */}
@@ -96,7 +96,7 @@ export default function DeepDives() {
               Inter provides supreme legibility at small sizes for track details, while bold, tightly tracked headings give a premium editorial feel.
             </p>
             <div className="bg-[#161822] border border-white/5 rounded-3xl p-8 md:p-12 flex flex-col items-center justify-center relative overflow-hidden">
-               <div className="absolute top-0 right-0 w-32 h-32 bg-accent-purple/10 rounded-full blur-3xl" />
+               <div className="absolute top-0 right-0 w-32 h-32 bg-accent-primary/10 rounded-full blur-3xl" />
                <span className="text-white font-bold text-[6rem] leading-none mb-4 tracking-tighter">Aa</span>
                <span className="text-white/80 font-medium tracking-[0.2em] uppercase text-sm mb-8">Inter</span>
                

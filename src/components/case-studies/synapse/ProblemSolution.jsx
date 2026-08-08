@@ -66,7 +66,7 @@ export default function ProblemSolution() {
               Instead of relying on rigid genres, the interface utilizes <span className="text-green-400 font-medium">context-aware intelligence</span> to serve
               tracks that align with the user's current mood, time of day, and activity.
               <br /><br />
-              The visual language employs <span className="text-accent-purple font-medium">dynamic color mapping</span>, where the entire UI
+              The visual language employs <span className="text-accent-primary font-medium">dynamic color mapping</span>, where the entire UI
               subtly shifts its palette to reflect the album artwork, creating a deeply immersive and <span className="text-pink-400 font-medium">personalized listening sanctuary</span>.
             </p>
           </div>

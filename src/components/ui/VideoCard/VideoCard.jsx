@@ -108,8 +108,8 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
           aria-hidden="true"
           className="
             pointer-events-none absolute inset-0 rounded-2xl
-            ring-1 ring-inset ring-accent-purple/0
-            transition-all duration-500 group-hover:ring-accent-purple/20
+            ring-1 ring-inset ring-accent-primary/0
+            transition-all duration-500 group-hover:ring-accent-primary/20
             z-30
           "
         />

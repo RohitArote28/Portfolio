@@ -78,7 +78,7 @@ export default function Footer() {
       {/* Purple glow on the border */}
       <div
         aria-hidden="true"
-        className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[40%] h-px bg-gradient-to-r from-transparent via-accent-purple/50 to-transparent"
+        className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[40%] h-px bg-gradient-to-r from-transparent via-accent-primary/50 to-transparent"
       />
 
       <div className="container py-16">

@@ -51,7 +51,7 @@ export default function SynapsePage() {
             className="flex flex-col items-center gap-6 relative z-10"
           >
             {/* Soft background glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-accent-purple/20 blur-[100px] pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-accent-primary/20 blur-[100px] pointer-events-none" />
 
             <h1 className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold tracking-tight bg-gradient-to-r from-[#9A82D6] via-[#8a72cf] to-[#7B61FF] text-transparent bg-clip-text">
               Synapse
@@ -95,7 +95,7 @@ export default function SynapsePage() {
       {/* 3. Hero Video (Replaces Mocks) */}
       <section className="pb-24 overflow-hidden">
         <div className="container max-w-5xl relative">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-accent-purple/10 via-pink-500/10 to-blue-500/10 blur-[120px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-accent-primary/10 via-pink-500/10 to-blue-500/10 blur-[120px] pointer-events-none" />
           <div className="w-full bg-[#121212] rounded-2xl border border-white/10 overflow-hidden relative z-10 shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
 
             {/* Shimmer Loading Skeleton */}
@@ -171,16 +171,16 @@ export default function SynapsePage() {
         </div>
 
         <div className="container max-w-5xl flex flex-col items-center justify-center text-center gap-6">
-          <span className="text-[12px] uppercase tracking-[0.2em] text-accent-purple font-semibold">Up Next</span>
+          <span className="text-[12px] uppercase tracking-[0.2em] text-accent-primary font-semibold">Up Next</span>
           <Link
             to="/projects/youtube-reimagined"
-            className="group flex flex-col items-center gap-6 text-white hover:text-accent-purple transition-colors relative"
+            className="group flex flex-col items-center gap-6 text-white hover:text-accent-primary transition-colors relative"
           >
             <h2 className="text-[2rem] md:text-[3.5rem] font-bold tracking-tighter uppercase relative z-10">
               YouTube Reimagined
             </h2>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-20 bg-accent-purple/0 group-hover:bg-accent-purple/20 blur-[60px] transition-all duration-500 rounded-full" />
-            <div className="flex items-center gap-2 text-[13px] uppercase tracking-widest font-bold text-white/50 group-hover:text-accent-purple transition-colors relative z-10">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-20 bg-accent-primary/0 group-hover:bg-accent-primary/20 blur-[60px] transition-all duration-500 rounded-full" />
+            <div className="flex items-center gap-2 text-[13px] uppercase tracking-widest font-bold text-white/50 group-hover:text-accent-primary transition-colors relative z-10">
               View Case Study <RiArrowRightLine className="group-hover:translate-x-2 transition-transform duration-300" />
             </div>
           </Link>

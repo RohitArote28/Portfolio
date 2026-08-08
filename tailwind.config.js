@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
         cursive: ['"Alex Brush"', '"Sacramento"', 'cursive'],
       },
       colors: {
@@ -16,8 +16,8 @@ export default {
           border: '#2f2d27',
         },
         accent: {
-          purple: '#8b5cf6',
-          dim: '#7c3aed',
+          primary: '#e3dac9',
+          dim: '#c8ba9d',
         },
         content: {
           primary: '#ffffff',
@@ -27,8 +27,6 @@ export default {
         }
       },
       backgroundImage: {
-        'hero-glow':
-          'radial-gradient(ellipse 80% 60% at 70% 0%, rgba(139, 92, 246, 0.18) 0%, transparent 70%)',
       },
       boxShadow: {
         'glow-sm': '0 0 8px rgba(139, 92, 246, 0.4)',

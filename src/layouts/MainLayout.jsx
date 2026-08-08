@@ -159,9 +159,18 @@ export default function MainLayout({ children }) {
 
       {/* Thin scroll progress indicator bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#8b5cf6] origin-left z-[9999] shadow-[0_0_8px_rgba(139,92,246,0.5)] pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#e3dac9] origin-left z-[9999] shadow-[0_0_8px_rgba(227,218,201,0.5)] pointer-events-none"
         style={{ scaleX }}
       />
+
+      {/* Subtle Grain / Noise Overlay */}
+      <div
+        className="fixed inset-0 z-0 pointer-events-none opacity-[0.04] mix-blend-overlay"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+        }}
+      />
+
       <Navbar />
       <main id="main-content" tabIndex={-1} className="outline-none">
         {children}
@@ -180,7 +189,7 @@ export default function MainLayout({ children }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
-                className="relative mb-3 mr-2 bg-[#13141a]/85 backdrop-blur-xl border border-white/10 text-white px-5 py-2.5 rounded-2xl shadow-[0_0_25px_rgba(139,92,246,0.15)] text-[13px] font-medium tracking-tight whitespace-nowrap pointer-events-auto cursor-pointer"
+                className="relative mb-3 mr-2 bg-[#13141a]/85 backdrop-blur-xl border border-white/10 text-white px-5 py-2.5 rounded-2xl shadow-[0_0_25px_rgba(227,218,201,0.15)] text-[13px] font-medium tracking-tight whitespace-nowrap pointer-events-auto cursor-pointer"
                 onClick={() => setShowGreeting(false)}
               >
                 Ask me about Rohit's design work!
@@ -213,7 +222,7 @@ export default function MainLayout({ children }) {
                 <motion.svg
                   animate={{ rotate: 360 }}
                   transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
-                  className="absolute inset-0 w-full h-full text-accent-purple pointer-events-none drop-shadow-[0_0_8px_rgba(139,92,246,0.5)]"
+                  className="absolute inset-0 w-full h-full text-accent-primary pointer-events-none drop-shadow-[0_0_8px_rgba(227,218,201,0.5)]"
                   viewBox="0 0 100 100"
                 >
                   <motion.path

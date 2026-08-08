@@ -36,18 +36,18 @@ export default function UIDesign() {
         <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-8 lg:gap-16 items-center">
           
           {/* Logo Showcase Mockup */}
-          <div className="w-full aspect-[4/5] bg-gradient-to-br from-[#120a1f] to-[#0a0510] rounded-3xl border border-accent-purple/20 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_50px_rgba(139,92,246,0.15)] group">
+          <div className="w-full aspect-[4/5] bg-gradient-to-br from-[#120a1f] to-[#0a0510] rounded-3xl border border-accent-primary/20 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_50px_rgba(227,218,201,0.15)] group">
             
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/noise-pattern-with-subtle-cross-lines.png')] opacity-20 mix-blend-overlay" />
             
             {/* Custom CSS Logo Art ("VA" shaped wave) */}
             <div className="relative w-48 h-48 mb-8 z-10">
-               <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_0_20px_rgba(139,92,246,0.8)]">
+               <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_0_20px_rgba(227,218,201,0.8)]">
                   <path d="M 10 90 Q 30 10 50 50 T 90 10" fill="transparent" stroke="url(#gradient)" strokeWidth="8" strokeLinecap="round" />
                   <defs>
                     <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#ec4899" />
-                      <stop offset="50%" stopColor="#8b5cf6" />
+                      <stop offset="50%" stopColor="#e3dac9" />
                       <stop offset="100%" stopColor="#06b6d4" />
                     </linearGradient>
                   </defs>

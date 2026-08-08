@@ -60,13 +60,13 @@ function InteractivePortrait({ name }) {
                 backgroundColor: [
                   "rgba(255,255,255,0.15)",
                   "rgba(255,255,255,1)",
-                  "rgba(167,139,250,1)",
+                  "rgba(227,218,201,1)",
                   "rgba(255,255,255,0.15)"
                 ],
                 boxShadow: [
                   "0px 0px 0px rgba(0,0,0,0)",
                   "0px 0px 5px rgba(255,255,255,0.8)",
-                  "0px 0px 8px rgba(167,139,250,0.8)",
+                  "0px 0px 8px rgba(227,218,201,0.8)",
                   "0px 0px 0px rgba(0,0,0,0)"
                 ]
               }}
@@ -128,7 +128,7 @@ function AnimatedHeadline() {
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   className={`inline-block leading-[1.12] will-change-transform ${isGradient
-                    ? "font-serif italic font-normal tracking-[0.06em] md:tracking-[0.03em] text-transparent bg-clip-text bg-gradient-to-r from-[#c084fc] via-[#e9d5ff] to-[#a78bfa] drop-shadow-[0_0_15px_rgba(167,139,250,0.18)]"
+                    ? "font-serif italic font-normal tracking-[0.06em] md:tracking-[0.03em] text-[#e3dac9]"
                     : "text-white/95"
                     }`}
                 >
@@ -151,7 +151,7 @@ export default function HeroSection() {
     <section
       ref={containerRef}
       aria-label="Hero introduction"
-      className="relative flex min-h-[85vh] md:min-h-screen flex-col justify-center overflow-hidden pt-24 pb-4 md:pb-16"
+      className="relative flex min-h-[80vh] md:min-h-[95vh] flex-col justify-center overflow-hidden pt-24 pb-2 md:pb-8"
     >
       <div className="container relative z-10 flex flex-col items-center text-center mt-12">
         {/* Main Headline */}
@@ -173,35 +173,32 @@ export default function HeroSection() {
           </p>
         </motion.div>
 
-        {/* CTA scroll button */}
+        {/* Bare Chevron Scroll Indicator */}
         <motion.button
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.3 }}
+          whileHover={{ opacity: 0.8 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
           onClick={() => {
             document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
           }}
           aria-label="Scroll to projects"
-          className="mt-[28px] group hidden md:flex flex-col items-center gap-2.5 transition-colors duration-300 cursor-none"
+          className="mt-[40px] hidden md:flex items-center justify-center transition-opacity duration-300 cursor-pointer"
         >
-          <motion.span
-            className="text-[11px] uppercase tracking-[0.25em] font-bold text-transparent bg-clip-text"
-            style={{
-              backgroundImage: 'linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #c084fc 50%, #ffffff 60%, #ffffff 100%)',
-              backgroundSize: '200% 100%',
-            }}
-            animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
-            transition={{ repeat: Infinity, duration: 3, ease: 'linear' }}
+          <motion.svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
           >
-            Scroll
-          </motion.span>
-          <motion.span
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="text-white transition-colors duration-300"
-          >
-            ↓
-          </motion.span>
+            <path d="M6 9l6 6 6-6" />
+          </motion.svg>
         </motion.button>
       </div>
     </section>
