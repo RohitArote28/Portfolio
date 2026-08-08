@@ -164,7 +164,7 @@ export default function YoutubeReimaginedPage() {
 
 
   return (
-    <div className="bg-[#080808] min-h-screen text-white pt-32 pb-0 relative overflow-hidden">
+    <div className=" min-h-screen text-white pt-32 pb-0 relative overflow-hidden">
       <CaseStudyDots sections={youtubeSections} accentColor="#f87171" />
       <Helmet>
         <title>Youtube Reimagined — Case Study | Rohit Arote</title>
@@ -174,12 +174,11 @@ export default function YoutubeReimaginedPage() {
       {/* ── 1. Hero Title Section ── */}
       <section className="pt-16 pb-8 relative">
         {/* Orange Glow */}
-        <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-64 h-64 bg-orange-500/10 blur-[120px] pointer-events-none" />
         <div className="container max-w-[1000px] text-center flex flex-col items-center gap-4 relative z-10">
           <span className="text-[10px] font-bold tracking-[0.25em] text-orange-400 uppercase">
             Case Study
           </span>
-          <h1 className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-bold tracking-tight leading-tight bg-gradient-to-r from-[#f87171] to-[#b91c1c] bg-clip-text text-transparent">
+          <h1 className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-bold tracking-tight leading-tight text-white">
             Reimagining YouTube
           </h1>
           <p className="text-[14px] md:text-[15px] text-[#a1a1aa] max-w-xl leading-relaxed">
@@ -370,7 +369,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ Key Takeaways Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section className="py-20 md:py-28 border-t border-white/5 bg-[#0a0a0a]">
+      <section className="py-20 md:py-28 border-t border-white/5 ">
         <div className="container max-w-[1000px]">
 
           {/* Centered heading */}
@@ -431,7 +430,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ Define Section Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section id="define" className="py-16 md:py-24 border-t border-white/5 bg-[#080808]">
+      <section id="define" className="py-16 md:py-24 border-t border-white/5 ">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
@@ -1009,7 +1008,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* ── 05 Final Design ── */}
-      <section id="final-ui" className="py-16 md:py-24 border-t border-white/5 bg-[#0a0a0a]">
+      <section id="final-ui" className="py-16 md:py-24 border-t border-white/5 ">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
@@ -1218,7 +1217,7 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* ── 07 Next steps ── */}
-      <section id="next-steps" className="py-16 md:py-24 border-t border-white/5 bg-[#080808]">
+      <section id="next-steps" className="py-16 md:py-24 border-t border-white/5 ">
         <div className="container max-w-[1000px]">
 
           {/* Header */}

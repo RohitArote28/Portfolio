@@ -32,7 +32,7 @@ export default function CareplusPage() {
   }, [])
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen text-white pt-16 pb-0 relative overflow-hidden">
+    <div className=" min-h-screen text-white pt-16 pb-0 relative overflow-hidden">
       <CaseStudyDots sections={careplusSections} accentColor="#6b5ecc" />
       <Helmet>
         <title>CarePlus — Case Study | Rohit Arote</title>

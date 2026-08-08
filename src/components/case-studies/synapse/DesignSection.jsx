@@ -39,7 +39,7 @@ export default function DesignSection() {
               {/* Missing Image Placeholder */}
               <div className="absolute inset-0 z-0 bg-transparent animate-pulse" />
               <img
-                src="/synapse-low-fidelity-wireframe.webp"
+                src="/synapse-low-fidelity-wireframe.avif"
                 alt="Synapse Low-Fidelity Wireframes"
                 width={1280}
                 height={832}

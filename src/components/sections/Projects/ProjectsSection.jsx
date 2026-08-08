@@ -350,7 +350,7 @@ export default function ProjectsSection() {
   }
 
   return (
-    <section id="projects" ref={containerRef} aria-labelledby="projects-heading" className="pt-2 pb-24 md:pt-[5vh] md:pb-24 relative overflow-hidden">
+    <section id="projects" ref={containerRef} aria-labelledby="projects-heading" className="pt-6 pb-24 md:py-24 relative overflow-hidden">
 
       <div className="container relative z-10">
         {/* Section label — fixes aria-labelledby="projects-heading" */}

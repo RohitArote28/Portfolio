@@ -42,7 +42,7 @@ export default function FlowpayDashboardPage() {
       <section className="pt-32 pb-16 relative">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#7B61FF]/20 blur-[100px] pointer-events-none" />
         <div className="container max-w-4xl flex flex-col items-center text-center relative z-10">
-          <h1 className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold tracking-tight bg-gradient-to-r from-[#9A82D6] via-[#8a72cf] to-[#7B61FF] text-transparent bg-clip-text mb-6">
+          <h1 className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold tracking-tight text-white mb-6">
             FlowPay
           </h1>
           <h3 className="text-white font-bold text-[15px] md:text-[16px] mb-6">Personal Finance Dashboard</h3>

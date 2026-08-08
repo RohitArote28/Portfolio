@@ -53,7 +53,7 @@ export default function SynapsePage() {
             {/* Soft background glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-accent-primary/20 blur-[100px] pointer-events-none" />
 
-            <h1 className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold tracking-tight bg-gradient-to-r from-[#9A82D6] via-[#8a72cf] to-[#7B61FF] text-transparent bg-clip-text">
+            <h1 className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold tracking-tight text-white">
               Synapse
             </h1>
             <p className="text-[15px] md:text-[16px] text-white/60 max-w-2xl leading-relaxed">
@@ -95,7 +95,6 @@ export default function SynapsePage() {
       {/* 3. Hero Video (Replaces Mocks) */}
       <section className="pb-24 overflow-hidden">
         <div className="container max-w-5xl relative">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-accent-primary/10 via-pink-500/10 to-blue-500/10 blur-[120px] pointer-events-none" />
           <div className="w-full bg-[#121212] rounded-2xl border border-white/10 overflow-hidden relative z-10 shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
 
             {/* Shimmer Loading Skeleton */}

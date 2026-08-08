@@ -65,7 +65,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               onLoadedMetadata={handleLoaded}
               onCanPlay={handleLoaded}
               onError={handleError}
-              className={`absolute inset-0 h-full w-full ${isContained
+              className={`absolute inset-0 h-full w-full outline-none focus:outline-none ${isContained
                 ? 'object-contain py-[4%] px-0 bg-background-default'
                 : 'object-cover'
                 }`}
@@ -93,7 +93,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
             width={800}
             height={450}
             onLoad={handleLoaded}
-            className={`absolute inset-0 h-full w-full ${isContained
+            className={`absolute inset-0 h-full w-full outline-none focus:outline-none ${isContained
               ? 'object-contain py-[4%] px-0 bg-background-default'
               : 'object-cover'
               }`}
@@ -103,16 +103,6 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
           <div className="absolute inset-0 bg-background-default" />
         )}
 
-        {/* Corner glow on hover */}
-        <motion.div
-          aria-hidden="true"
-          className="
-            pointer-events-none absolute inset-0 rounded-2xl
-            ring-1 ring-inset ring-accent-primary/0
-            transition-all duration-500 group-hover:ring-accent-primary/20
-            z-30
-          "
-        />
       </div>
     </motion.div>
   )
