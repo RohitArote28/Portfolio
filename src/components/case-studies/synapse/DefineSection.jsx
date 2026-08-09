@@ -10,7 +10,7 @@ export default function DefineSection() {
   ]
 
   return (
-    <section className="py-24 bg-[#0a0a0a]">
+    <section className="py-24">
       <div className="container max-w-5xl">
         {/* Header */}
         <div className="mb-12">

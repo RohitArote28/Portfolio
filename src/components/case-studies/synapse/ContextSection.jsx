@@ -7,7 +7,7 @@ function ContextCard({ title, text, delay }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay }}
-      className="bg-[#0f1016] border border-white/5 rounded-xl p-6 flex flex-col gap-3"
+      className="bg-white/[0.02] border border-white/5 rounded-xl p-6 flex flex-col gap-3"
     >
       <div className="w-1.5 h-1.5 rounded-sm bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]" />
       <h4 className="text-white font-medium text-[13px] uppercase tracking-wide">{title}</h4>
@@ -20,7 +20,7 @@ function ContextCard({ title, text, delay }) {
 
 function Pill({ text }) {
   return (
-    <div className="px-5 py-2 rounded-full border border-white/10 bg-[#0a0b10] text-[12px] font-medium text-white/70 tracking-wide text-center">
+    <div className="px-5 py-2 rounded-full border border-white/10 bg-white/[0.02] text-[12px] font-medium text-white/70 tracking-wide text-center">
       {text}
     </div>
   )

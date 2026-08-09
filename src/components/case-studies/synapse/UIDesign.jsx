@@ -3,7 +3,7 @@ import { RiPlayFill } from 'react-icons/ri'
 
 function SmallAppScreen({ title, subtitle, color }) {
   return (
-    <div className="w-full max-w-[200px] aspect-[9/19.5] rounded-[2rem] bg-[#0a0b10] border-[4px] border-[#161822] overflow-hidden flex flex-col relative shadow-mockup">
+    <div className="w-full max-w-[200px] aspect-[9/19.5] rounded-[2rem] bg-white/[0.02] border-[4px] border-[#161822] overflow-hidden flex flex-col relative shadow-mockup border border-white/5">
       <div className={`absolute top-0 left-0 right-0 h-32 bg-gradient-to-b ${color} opacity-20`} />
       <div className="p-4 relative z-10 flex flex-col h-full">
          <div className="w-8 h-8 rounded-full bg-white/10 mb-4" />

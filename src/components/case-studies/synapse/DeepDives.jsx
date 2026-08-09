@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 
 function DeepScreen({ color, title, subtitle }) {
   return (
-    <div className="w-full max-w-[220px] aspect-[9/19.5] rounded-[2rem] bg-[#0a0b10] border-[4px] border-[#161822] overflow-hidden flex flex-col relative shadow-mockup mx-auto">
+    <div className="w-full max-w-[220px] aspect-[9/19.5] rounded-[2rem] bg-white/[0.02] border-[4px] border-[#161822] overflow-hidden flex flex-col relative shadow-mockup mx-auto border border-white/5">
       <div className={`absolute top-0 left-0 right-0 h-40 bg-gradient-to-b ${color} opacity-30`} />
       <div className="p-5 relative z-10 flex flex-col h-full mt-4">
          <div className="w-16 h-16 rounded bg-white/10 mb-6 shadow-xl" />
@@ -63,15 +63,15 @@ export default function DeepDives() {
             </p>
             <div className="flex flex-col gap-4">
                {/* Swatch 1 */}
-               <div className="flex items-center gap-4 p-2 pr-6 rounded-full bg-[#161822] border border-white/5 w-max">
-                  <div className="w-10 h-10 rounded-full bg-[#0a0b10] border border-white/10" />
+               <div className="flex items-center gap-4 p-2 pr-6 rounded-full bg-white/[0.02] border border-white/5 w-max">
+                  <div className="w-10 h-10 rounded-full bg-white/[0.02] border border-white/10" />
                   <div className="flex flex-col">
                     <span className="text-white text-xs font-bold">Deep Space</span>
                     <span className="text-white/40 text-[10px]">#0a0b10</span>
                   </div>
                </div>
                {/* Swatch 2 */}
-               <div className="flex items-center gap-4 p-2 pr-6 rounded-full bg-[#161822] border border-white/5 w-max">
+               <div className="flex items-center gap-4 p-2 pr-6 rounded-full bg-white/[0.02] border border-white/5 w-max">
                   <div className="w-10 h-10 rounded-full bg-accent-primary" />
                   <div className="flex flex-col">
                     <span className="text-white text-xs font-bold">Synapse Purple</span>
@@ -79,7 +79,7 @@ export default function DeepDives() {
                   </div>
                </div>
                {/* Swatch 3 */}
-               <div className="flex items-center gap-4 p-2 pr-6 rounded-full bg-[#161822] border border-white/5 w-max">
+               <div className="flex items-center gap-4 p-2 pr-6 rounded-full bg-white/[0.02] border border-white/5 w-max">
                   <div className="w-10 h-10 rounded-full bg-pink-500" />
                   <div className="flex flex-col">
                     <span className="text-white text-xs font-bold">Neon Pink</span>
@@ -95,7 +95,7 @@ export default function DeepDives() {
             <p className="text-white/50 text-sm mb-8 leading-relaxed">
               Inter provides supreme legibility at small sizes for track details, while bold, tightly tracked headings give a premium editorial feel.
             </p>
-            <div className="bg-[#161822] border border-white/5 rounded-3xl p-8 md:p-12 flex flex-col items-center justify-center relative overflow-hidden">
+            <div className="bg-white/[0.02] border border-white/5 rounded-3xl p-8 md:p-12 flex flex-col items-center justify-center relative overflow-hidden">
                <div className="absolute top-0 right-0 w-32 h-32 bg-accent-primary/10 rounded-full blur-3xl" />
                <span className="text-white font-bold text-[6rem] leading-none mb-4 tracking-tighter">Aa</span>
                <span className="text-white/80 font-medium tracking-[0.2em] uppercase text-sm mb-8">Inter</span>

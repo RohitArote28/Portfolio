@@ -48,13 +48,13 @@ export default function FlowpayGoalsSection() {
         {/* Header */}
         <div className="mb-12">
           <div className="h-[1px] w-full bg-white/10 mb-5" />
-          <h2 className="text-white font-bold text-3xl mb-5">
-            <span className="text-[#a38eee]">01</span> Design Goals
+          <h2 className="text-white font-semibold text-[34px] leading-[1.47] tracking-[-0.374px] mb-5">
+            <span className="text-[#e3dac9]">01</span> Design Goals
           </h2>
           <div className="h-[1px] w-full bg-white/10" />
         </div>
 
-        <p className="text-[#d1d1d6] text-[15.5px] mb-12 max-w-5xl leading-relaxed">
+        <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] mb-12 max-w-5xl">
           The goal of FlowPay was to design a modern financial dashboard that transforms complex financial information into a clean, easy-to-understand experience. Rather than overwhelming users with numbers, the interface prioritizes visual hierarchy, quick insights, and efficient workflows that support everyday financial decisions.
         </p>
 
@@ -68,14 +68,14 @@ export default function FlowpayGoalsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-[#121214] rounded-2xl py-4 px-6 md:py-5 md:px-8 flex flex-col gap-3 border-l-[4px] border-l-[#FFC2BA] border-t border-r border-b border-white/5"
+                className="bg-white/[0.02] rounded-2xl py-4 px-6 md:py-5 md:px-8 flex flex-col gap-3 border-l-[4px] border-l-[#e3dac9] border-t border-r border-b border-white/5 border border-white/5"
               >
-                <div className="text-[#FFC2BA] text-[24px] mb-1">
+                <div className="text-[#e3dac9] text-[24px] mb-1">
                   <Icon />
                 </div>
                 <div>
-                  <h4 className="text-white font-semibold text-[15.5px] mb-2">{card.title}</h4>
-                  <p className="text-[#a1a1aa] text-[14px] leading-relaxed line-clamp-3">
+                  <h4 className="text-white font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] mb-2">{card.title}</h4>
+                  <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px] line-clamp-3">
                     {card.text}
                   </p>
                 </div>

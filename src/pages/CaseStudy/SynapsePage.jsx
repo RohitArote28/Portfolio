@@ -34,7 +34,7 @@ export default function SynapsePage() {
   }, [])
 
   return (
-    <div className="bg-[#050508] min-h-screen">
+    <div className="min-h-screen">
       <CaseStudyDots sections={synapseSections} accentColor="#9A82D6" />
       <Helmet>
         <title>Synapse Music — Case Study | Rohit Arote</title>
@@ -72,19 +72,19 @@ export default function SynapsePage() {
             <h2 className="text-white text-3xl font-medium tracking-tight">Work overview</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-[#313038] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center">
+            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
               <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Role</span>
               <span className="text-[13.5px] text-white/90 font-medium tracking-wide">UI/UX Designer</span>
             </div>
-            <div className="bg-[#313038] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center">
+            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
               <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Timeline</span>
               <span className="text-[13.5px] text-white/90 font-medium tracking-wide">5 Weeks</span>
             </div>
-            <div className="bg-[#313038] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center">
+            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
               <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Platform</span>
               <span className="text-[13.5px] text-white/90 font-medium tracking-wide">Mobile Application</span>
             </div>
-            <div className="bg-[#313038] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center">
+            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
               <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Tools</span>
               <span className="text-[13.5px] text-white/90 font-medium tracking-wide">Figma, Protopie, Jitter</span>
             </div>
@@ -161,7 +161,7 @@ export default function SynapsePage() {
       </div>
 
       {/* 8. Conclusion & Up Next */}
-      <section className="py-24 border-t border-white/5 bg-[#030305]">
+      <section className="py-24 border-t border-white/5">
         <div className="container max-w-3xl text-center mb-32">
           <h2 className="text-white font-bold text-2xl mb-6">Conclusion</h2>
           <p className="text-white/60 text-[15px] leading-relaxed">

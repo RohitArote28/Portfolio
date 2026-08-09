@@ -26,13 +26,13 @@ export default function CareplusDesignSection() {
   ]
 
   return (
-    <section className="py-24 bg-[#0a0a0a]">
+    <section className="py-24">
       <div className="container max-w-6xl">
         {/* Header */}
         <div className="mb-12 max-w-5xl mx-auto">
           <div className="h-[1px] w-full bg-white/10 mb-5" />
-          <h2 className="text-white font-bold text-3xl mb-5">
-            <span className="text-[#9A82D6]">03</span> Design
+          <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+            <span className="text-[#e3dac9]">03</span> Design
           </h2>
           <div className="h-[1px] w-full bg-white/10" />
         </div>
@@ -40,8 +40,8 @@ export default function CareplusDesignSection() {
         <div className="flex flex-col gap-32 max-w-5xl mx-auto">
           {/* Low-Fidelity Wireframes */}
           <div className="flex flex-col gap-6 border-b border-white/5 pb-16">
-            <h3 className="text-white font-bold text-[22px]">Low-Fidelity Wireframes</h3>
-            <p className="text-[#a1a1aa] text-[15.5px] leading-relaxed max-w-3xl mb-4">
+            <h3 className="text-white font-[600] text-[21px] leading-[1.19] tracking-[0.231px]">Low-Fidelity Wireframes</h3>
+            <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] max-w-3xl mb-4">
               Before developing high-fidelity user interfaces, I designed low-fidelity concepts. This mapping process allowed me to structure the patient appointment booking system, specialized doctor profiles, and specialized search directories for smooth navigation paths.
             </p>
 
@@ -50,7 +50,7 @@ export default function CareplusDesignSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="w-full rounded-2xl overflow-hidden border border-white/5 relative bg-[#121214] aspect-[1154/458] shadow-lg flex items-center justify-center image-hover-zoom"
+              className="w-full rounded-2xl overflow-hidden border border-white/5 relative bg-white/[0.02] aspect-[1154/458] shadow-lg flex items-center justify-center image-hover-zoom"
             >
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
               <img
@@ -84,7 +84,7 @@ export default function CareplusDesignSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="w-full md:w-[65%] rounded-2xl overflow-hidden border border-white/5 relative bg-[#121214] min-h-[300px] md:min-h-[450px] shadow-lg flex items-center justify-center"
+                className="w-full md:w-[65%] rounded-2xl overflow-hidden border border-white/5 relative bg-white/[0.02] min-h-[300px] md:min-h-[450px] shadow-lg flex items-center justify-center"
               >
                 <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
                 <img
@@ -117,10 +117,10 @@ export default function CareplusDesignSection() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="w-full md:w-[35%] flex flex-col items-start"
               >
-                <h3 className="text-white font-medium text-[22px] mb-6">
+                <h3 className="text-white font-[600] text-[21px] leading-[1.19] tracking-[0.231px] mb-6">
                   {block.id} {block.title}
                 </h3>
-                <p className="text-[#a1a1aa] text-[15.5px] leading-relaxed mb-10">
+                <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] mb-10">
                   {block.text}
                 </p>
 
@@ -128,7 +128,7 @@ export default function CareplusDesignSection() {
                   {block.tags.map((tag, tIndex) => (
                     <span
                       key={tIndex}
-                      className="px-4 py-2.5 rounded-full bg-[#1c1c1f] border border-white/5 text-[#d1d1d6] text-[11px] font-bold tracking-widest uppercase"
+                      className="px-4 py-2.5 rounded-full bg-white/[0.02] border border-white/5 text-[#cccccc] text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0]"
                     >
                       {tag}
                     </span>

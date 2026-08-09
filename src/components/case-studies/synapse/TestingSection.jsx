@@ -18,7 +18,7 @@ export default function TestingSection() {
   ]
 
   return (
-    <section className="py-24 bg-[#101010]">
+    <section className="py-24">
       <div className="container max-w-5xl">
         {/* Header */}
         <div className="mb-12">

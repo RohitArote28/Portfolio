@@ -9,7 +9,7 @@ export default function CareplusOverviewSection() {
   ]
 
   return (
-    <section className="py-16 bg-[#0a0a0a]">
+    <section className="py-16">
       <div className="container max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -18,28 +18,28 @@ export default function CareplusOverviewSection() {
           transition={{ duration: 0.5 }}
           className="flex flex-col gap-2 mb-10 pl-0 md:pl-2"
         >
-          <span className="text-[11px] font-bold tracking-[0.2em] text-[#a1a1aa] uppercase">
+          <span className="text-[#cccccc] text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0]">
             PROJECT OVERVIEW
           </span>
-          <h2 className="text-3xl font-semibold text-white tracking-tight">
+          <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
             Work overview
           </h2>
         </motion.div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {details.map((item, i) => (
-            <motion.div 
+            <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-[#121214] border border-white/5 rounded-xl py-8 px-4 flex flex-col items-center justify-center text-center gap-2 hover:bg-[#18181b] transition-colors"
+              className="bg-white/[0.02] border border-white/5 rounded-xl py-8 px-4 flex flex-col items-center justify-center text-center gap-2 hover:bg-white/[0.02] transition-colors"
             >
-              <span className="text-[11px] uppercase tracking-[0.1em] text-[#e6a89c] font-bold">
+              <span className="text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] text-[#c8ba9d]">
                 {item.label}
               </span>
-              <span className="text-[15px] text-[#e4e4e7] font-medium mt-1">
+              <span className="text-[17px] text-white font-[600] leading-[1.24] tracking-[-0.374px] mt-1">
                 {item.value}
               </span>
             </motion.div>

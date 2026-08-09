@@ -65,7 +65,7 @@ export default function ResearchSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-[#151515] rounded-xl py-3 px-6 md:py-4 md:px-8 flex flex-col gap-3 border-l-[3px] border-l-[#9A82D6]"
+                className="bg-white/[0.02] rounded-xl py-3 px-6 md:py-4 md:px-8 flex flex-col gap-3 border-l-[3px] border-l-[#9A82D6] border border-white/5"
               >
                 <div className="text-[#9A82D6] text-xl mb-1">
                   <Icon />
@@ -96,7 +96,7 @@ export default function ResearchSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="py-2.5 px-6 rounded-2xl bg-[#151515] border border-white/5 text-center text-white/80 text-[14.5px] shadow-sm"
+                className="py-2.5 px-6 rounded-2xl bg-white/[0.02] border border-white/5 text-center text-white/80 text-[14.5px] shadow-sm"
               >
                 {item}
               </motion.div>

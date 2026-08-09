@@ -29,7 +29,7 @@ export default function MeasuringSuccessSection() {
   ]
 
   return (
-    <section className="py-24 bg-[#0a0a0a]">
+    <section className="py-24">
       <div className="container max-w-5xl">
         {/* Header */}
         <div className="mb-12">
@@ -62,7 +62,7 @@ export default function MeasuringSuccessSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-[#141416] border border-white/5 rounded-[12px] p-6 relative overflow-hidden flex flex-col justify-center min-h-[140px] shadow-lg"
+                className="bg-white/[0.02] border border-white/5 rounded-[12px] p-6 relative overflow-hidden flex flex-col justify-center min-h-[140px] shadow-lg"
               >
                 {/* Left accent border */}
                 <div className="absolute left-0 top-6 bottom-6 w-[3px] bg-[#ffb6b6] rounded-r-full" />

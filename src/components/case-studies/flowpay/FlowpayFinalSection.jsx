@@ -2,13 +2,13 @@ import { motion } from 'framer-motion'
 
 export default function FlowpayFinalSection() {
   return (
-    <section className="py-24 bg-[#0a0a0a]">
+    <section className="py-24">
       <div className="container max-w-5xl">
         {/* Header */}
         <div className="mb-12">
           <div className="h-[1px] w-full bg-white/10 mb-5" />
-          <h2 className="text-white font-bold text-3xl mb-5">
-            <span className="text-[#a38eee]">04</span> Final UI
+          <h2 className="text-white font-semibold text-[34px] leading-[1.47] tracking-[-0.374px] mb-5">
+            <span className="text-[#e3dac9]">04</span> Final UI
           </h2>
           <div className="h-[1px] w-full bg-white/10" />
         </div>
@@ -21,8 +21,8 @@ export default function FlowpayFinalSection() {
           transition={{ duration: 0.5 }}
           className="pl-0 md:pl-16 max-w-4xl mb-16"
         >
-          <h3 className="text-white font-semibold text-[17px] mb-1">Final Experience</h3>
-          <p className="text-[#d1d1d6] text-[18px] md:text-[20px] leading-snug tracking-wide">
+          <h3 className="text-white font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] mb-1">Final Experience</h3>
+          <p className="text-[#cccccc] text-[28px] font-normal leading-[1.14] tracking-[0.196px]">
             The final interface delivers a polished and scalable finance dashboard that balances functionality with simplicity. Every screen follows a consistent visual language, making financial information easier to explore, understand, and manage.
           </p>
         </motion.div>
@@ -35,7 +35,7 @@ export default function FlowpayFinalSection() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="w-full flex items-center justify-center"
         >
-          <div className="w-full min-h-[400px] md:min-h-[600px] rounded-2xl overflow-hidden border border-white/5 relative bg-[#121214]">
+          <div className="w-full min-h-[400px] md:min-h-[600px] rounded-2xl overflow-hidden border border-white/5 relative bg-white/[0.02]">
             <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
 
             <img

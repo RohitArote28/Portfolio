@@ -31,8 +31,8 @@ export default function FlowpayDashboardPage() {
 
 
   return (
-    <div className="bg-[#050508] min-h-screen text-white pt-10 pb-0 relative overflow-hidden">
-      <CaseStudyDots sections={flowpaySections} accentColor="#7B61FF" />
+    <div className="min-h-screen text-white pt-10 pb-0 relative overflow-hidden">
+      <CaseStudyDots sections={flowpaySections} accentColor="#e3dac9" />
       <Helmet>
         <title>FlowPay Dashboard — Case Study | Rohit Arote</title>
         <meta name="description" content="A comprehensive financial dashboard designed to simplify multi-currency management and automate global transfers." />
@@ -40,13 +40,13 @@ export default function FlowpayDashboardPage() {
 
       {/* ── 1. Hero Title Section ── */}
       <section className="pt-32 pb-16 relative">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#7B61FF]/20 blur-[100px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#e3dac9]/20 blur-[100px] pointer-events-none" />
         <div className="container max-w-4xl flex flex-col items-center text-center relative z-10">
-          <h1 className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold tracking-tight text-white mb-6">
+          <h1 className="text-[40px] md:text-[56px] font-semibold leading-[1.07] tracking-[-0.28px] text-white mb-6">
             FlowPay
           </h1>
-          <h3 className="text-white font-bold text-[15px] md:text-[16px] mb-6">Personal Finance Dashboard</h3>
-          <p className="text-[15px] md:text-[16px] text-white/60 max-w-2xl leading-relaxed">
+          <h3 className="text-white font-semibold text-[21px] leading-[1.19] tracking-[0.231px] mb-6">Personal Finance Dashboard</h3>
+          <p className="text-[#cccccc] text-[18px] md:text-[28px] font-normal leading-[1.14] tracking-[0.196px]">
             A modern finance dashboard designed to help users track spending, manage budgets,
             monitor investments, and make smarter financial decisions through clear data visualization.
           </p>
@@ -57,25 +57,25 @@ export default function FlowpayDashboardPage() {
       <section className="pb-16 pt-8">
         <div className="container max-w-5xl">
           <div className="flex flex-col mb-8">
-            <h4 className="text-white/60 text-[11px] font-bold uppercase tracking-[0.15em] mb-2">Project Overview</h4>
-            <h2 className="text-white text-3xl font-medium tracking-tight">Work overview</h2>
+            <h4 className="text-[#cccccc] text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] mb-2">Project Overview</h4>
+            <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white">Work overview</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-[#313038] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Role</span>
-              <span className="text-[13.5px] text-white/90 font-medium tracking-wide">UI/UX Designer</span>
+            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
+              <span className="text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] text-[#c8ba9d]">Role</span>
+              <span className="text-[14px] text-white font-semibold leading-[1.29] tracking-[-0.224px]">UI/UX Designer</span>
             </div>
-            <div className="bg-[#313038] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Timeline</span>
-              <span className="text-[13.5px] text-white/90 font-medium tracking-wide">2 Weeks</span>
+            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
+              <span className="text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] text-[#c8ba9d]">Timeline</span>
+              <span className="text-[14px] text-white font-semibold leading-[1.29] tracking-[-0.224px]">2 Weeks</span>
             </div>
-            <div className="bg-[#313038] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Platform</span>
-              <span className="text-[13.5px] text-white/90 font-medium tracking-wide">Web Dashboard</span>
+            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
+              <span className="text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] text-[#c8ba9d]">Platform</span>
+              <span className="text-[14px] text-white font-semibold leading-[1.29] tracking-[-0.224px]">Web Dashboard</span>
             </div>
-            <div className="bg-[#313038] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Tools</span>
-              <span className="text-[13.5px] text-white/90 font-medium tracking-wide">Figma, Illustrator</span>
+            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
+              <span className="text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] text-[#c8ba9d]">Tools</span>
+              <span className="text-[14px] text-white font-semibold leading-[1.29] tracking-[-0.224px]">Figma, Illustrator</span>
             </div>
           </div>
         </div>
@@ -145,20 +145,20 @@ export default function FlowpayDashboardPage() {
       </div>
 
       {/* ── 10. Up Next Navigation Footer ── */}
-      <section className="py-24 border-t border-white/5 bg-[#050505]">
+      <section className="py-24 border-t border-white/5">
         <div className="container max-w-[1000px] flex flex-col items-center justify-center text-center gap-6">
-          <span className="text-[11px] uppercase tracking-[0.25em] text-cyan-400 font-bold">
+          <span className="text-[11px] uppercase tracking-[0.25em] text-[#c8ba9d] font-bold">
             Up Next
           </span>
           <Link
             to="/projects/careplus"
-            className="group flex flex-col items-center gap-6 text-white hover:text-cyan-400 transition-colors relative"
+            className="group flex flex-col items-center gap-6 text-white hover:text-[#e3dac9] transition-colors relative"
           >
-            <h2 className="text-[2rem] md:text-[3.5rem] font-bold tracking-tight uppercase relative z-10 transition-colors group-hover:text-cyan-400">
+            <h2 className="text-[2rem] md:text-[3.5rem] font-bold tracking-tight uppercase relative z-10 transition-colors group-hover:text-[#e3dac9]">
               Careplus
             </h2>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-20 bg-cyan-600/0 group-hover:bg-cyan-600/10 blur-[60px] transition-all duration-500 rounded-full" />
-            <div className="flex items-center gap-2 text-[12px] uppercase tracking-widest font-bold text-[#71717a] group-hover:text-cyan-400 transition-colors relative z-10">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-20 bg-[#e3dac9]/0 group-hover:bg-[#e3dac9]/10 blur-[60px] transition-all duration-500 rounded-full" />
+            <div className="flex items-center gap-2 text-[12px] uppercase tracking-widest font-bold text-[#71717a] group-hover:text-[#e3dac9] transition-colors relative z-10">
               View Case Study <RiArrowRightLine className="group-hover:translate-x-2 transition-transform duration-300" />
             </div>
           </Link>

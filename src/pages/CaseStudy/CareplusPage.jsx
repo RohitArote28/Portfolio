@@ -33,7 +33,7 @@ export default function CareplusPage() {
 
   return (
     <div className=" min-h-screen text-white pt-16 pb-0 relative overflow-hidden">
-      <CaseStudyDots sections={careplusSections} accentColor="#6b5ecc" />
+      <CaseStudyDots sections={careplusSections} accentColor="#e3dac9" />
       <Helmet>
         <title>CarePlus — Case Study | Rohit Arote</title>
         <meta name="description" content="A responsive healthcare website designed to bridge the gap between patients and medical professionals." />
@@ -84,20 +84,20 @@ export default function CareplusPage() {
       </div>
 
       {/* ── 11. Up Next Navigation Footer ── */}
-      <section className="py-24 border-t border-white/5 bg-[#050505] mt-16">
+      <section className="py-24 border-t border-white/5 mt-16">
         <div className="container max-w-[1000px] flex flex-col items-center justify-center text-center gap-6">
-          <span className="text-[11px] uppercase tracking-[0.25em] text-[#6b5ecc] font-bold">
+          <span className="text-[11px] uppercase tracking-[0.25em] text-[#e3dac9] font-bold">
             Up Next
           </span>
           <Link
             to="/projects/synapse"
-            className="group flex flex-col items-center gap-6 text-white hover:text-[#6b5ecc] transition-colors relative"
+            className="group flex flex-col items-center gap-6 text-white hover:text-[#e3dac9] transition-colors relative"
           >
-            <h2 className="text-[2.2rem] md:text-[4rem] font-bold tracking-tight uppercase relative z-10 transition-colors group-hover:text-[#6b5ecc]">
+            <h2 className="text-[2.2rem] md:text-[4rem] font-bold tracking-tight uppercase relative z-10 transition-colors group-hover:text-[#e3dac9]">
               Synapse Music
             </h2>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-20 bg-[#6b5ecc]/0 group-hover:bg-[#6b5ecc]/10 blur-[60px] transition-all duration-500 rounded-full" />
-            <div className="flex items-center gap-2 text-[12px] uppercase tracking-widest font-bold text-[#71717a] group-hover:text-[#6b5ecc] transition-colors relative z-10">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-20 bg-[#e3dac9]/0 group-hover:bg-[#e3dac9]/10 blur-[60px] transition-all duration-500 rounded-full" />
+            <div className="flex items-center gap-2 text-[12px] uppercase tracking-widest font-bold text-[#71717a] group-hover:text-[#e3dac9] transition-colors relative z-10">
               View Case Study <RiArrowRightLine className="group-hover:translate-x-2 transition-transform duration-300" />
             </div>
           </Link>

@@ -221,7 +221,7 @@ export default function Navbar() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         role="banner"
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${scrolled
+        className={`fixed top-0 left-0 right-0 z-50 pt-[10px] transition-all duration-400 ${scrolled
           ? 'bg-background-default/85 backdrop-blur-[20px] border-b border-white/5'
           : 'bg-transparent border-b border-transparent'
           }`}

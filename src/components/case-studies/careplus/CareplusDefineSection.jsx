@@ -9,23 +9,23 @@ export default function CareplusDefineSection() {
   ]
 
   return (
-    <section className="py-24 bg-[#0a0a0a]">
+    <section className="py-24">
       <div className="container max-w-5xl">
         {/* Header */}
         <div className="mb-12">
           <div className="h-[1px] w-full bg-white/10 mb-5" />
-          <h2 className="text-white font-bold text-3xl mb-5">
-            <span className="text-[#9A82D6]">02</span> Define
+          <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+            <span className="text-[#e3dac9]">02</span> Define
           </h2>
           <div className="h-[1px] w-full bg-white/10" />
         </div>
 
         {/* Product Vision */}
         <div className="flex flex-col items-center text-center mb-16">
-          <span className="text-[11px] font-bold tracking-[0.2em] text-[#6b5ecc] uppercase mb-4">
+          <span className="text-[#cccccc] text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] mb-4">
             PRODUCT VISION
           </span>
-          <h3 className="text-[2.2rem] md:text-[3rem] font-bold text-white tracking-tight">
+          <h3 className="text-[34px] md:text-[40px] font-[600] leading-[1.10] tracking-0 text-white">
             Defining the Experience
           </h3>
         </div>
@@ -36,10 +36,10 @@ export default function CareplusDefineSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="bg-[#121214] border border-white/5 rounded-2xl p-8 md:p-12 mb-20 max-w-4xl mx-auto shadow-lg"
+          className="bg-white/[0.02] border border-white/5 rounded-2xl p-8 md:p-12 mb-20 max-w-4xl mx-auto shadow-lg"
         >
-          <h4 className="text-xl md:text-[22px] font-semibold text-white mb-6">Problem Statement</h4>
-          <p className="text-[#d1d1d6] text-[16px] md:text-[17px] leading-relaxed">
+          <h4 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-white mb-6">Problem Statement</h4>
+          <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
             Patients often struggle with fragmented healthcare experiences where finding doctors and booking appointments is cumbersome, leading to delayed care. CarePlus aims to unify these touchpoints into a single, high-trust digital ecosystem that empowers patients with clarity and control over their health journey.
           </p>
         </motion.div>
@@ -67,8 +67,8 @@ export default function CareplusDefineSection() {
                 <div className="w-[42px] h-[42px] rounded-full bg-[#0c66e4] flex items-center justify-center text-white font-medium text-[15px] mb-5">
                   {step.num}
                 </div>
-                <h5 className="text-white font-medium text-[16px] mb-2">{step.title}</h5>
-                <p className="text-[#a1a1aa] text-[13px]">{step.desc}</p>
+                <h5 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white mb-2">{step.title}</h5>
+                <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px]">{step.desc}</p>
               </div>
             </div>
           ))}

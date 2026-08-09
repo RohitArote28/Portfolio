@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 
 export default function DesignSection() {
   return (
-    <section className="py-24 bg-[#0d0d0f]">
+    <section className="py-24">
       <div className="container max-w-5xl">
         {/* Header */}
         <div className="mb-12">
@@ -75,7 +75,7 @@ export default function DesignSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="relative bg-[#121214] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-[65%] max-w-[220px] mx-auto lg:mx-0 lg:max-w-none lg:w-full aspect-[349/756] image-hover-zoom"
+              className="relative bg-white/[0.02] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-[65%] max-w-[220px] mx-auto lg:mx-0 lg:max-w-none lg:w-full aspect-[349/756] image-hover-zoom"
             >
               {/* Missing Image Placeholder */}
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
@@ -103,7 +103,7 @@ export default function DesignSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="relative bg-[#121214] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[794/405] image-hover-zoom"
+                className="relative bg-white/[0.02] rounded-3xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[794/405] image-hover-zoom"
               >
                 {/* Missing Image Placeholder */}
                 <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
@@ -205,7 +205,7 @@ export default function DesignSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.1 * idx }}
-                  className="relative bg-[#121214] rounded-2xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[282/611] hover:scale-[1.05] transition-transform duration-300 shadow-xl"
+                  className="relative bg-white/[0.02] rounded-2xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[282/611] hover:scale-[1.05] transition-transform duration-300 shadow-xl"
                 >
                   {/* Missing Image Placeholder */}
                   <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
@@ -255,7 +255,7 @@ export default function DesignSection() {
                 { title: "Shared Queue", image: "synapse-collaborative-3.webp" },
                 { title: "Real-Time Sync", image: "synapse-collaborative-4.webp" }
               ].map((feature, idx) => (
-                <div key={idx} className="relative bg-[#121214] rounded-2xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[282/611] image-hover-zoom">
+                <div key={idx} className="relative bg-white/[0.02] rounded-2xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[282/611] image-hover-zoom">
                   {/* Missing Image Placeholder */}
                   <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
                   <img
@@ -354,7 +354,7 @@ export default function DesignSection() {
                     </div>
                   )}
 
-                  <div className="relative bg-[#121214] rounded-2xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[282/611] image-hover-zoom">
+                  <div className="relative bg-white/[0.02] rounded-2xl overflow-hidden flex items-center justify-center border border-white/5 w-full aspect-[282/611] image-hover-zoom">
                     {/* Missing Image Placeholder */}
                     <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
                     <img

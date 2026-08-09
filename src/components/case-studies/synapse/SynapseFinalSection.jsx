@@ -35,7 +35,7 @@ export default function SynapseFinalSection() {
   const springConfig = { type: "spring", stiffness: 300, damping: 28, mass: 1 }
 
   return (
-    <section className="py-24 bg-background-default overflow-hidden">
+    <section className="py-24 overflow-hidden">
       <div className="container max-w-[1200px] overflow-visible">
 
         {/* Header */}
@@ -91,7 +91,7 @@ export default function SynapseFinalSection() {
               animate={getFramerState(i)}
               transition={springConfig}
               whileHover={{ scale: getFramerState(i).scale * 1.02, transition: { duration: 0.2 } }}
-              className="absolute w-[180px] md:w-[230px] aspect-[1/2.15] rounded-[24px] overflow-hidden cursor-pointer bg-[#0f0f12] border border-white/5 will-change-transform shadow-[0_20px_50px_rgba(0,0,0,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050508]"
+              className="absolute w-[180px] md:w-[230px] aspect-[1/2.15] rounded-[24px] overflow-hidden cursor-pointer bg-white/[0.02] border border-white/5 will-change-transform shadow-[0_20px_50px_rgba(0,0,0,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050508]"
             >
               <img
                 src={src}

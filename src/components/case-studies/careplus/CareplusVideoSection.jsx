@@ -9,13 +9,13 @@ export default function CareplusVideoSection() {
     <section className="pb-24 overflow-hidden mt-8">
       <div className="container max-w-5xl relative">
         {/* Ambient Glow behind video */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[#6b5ecc]/10 blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[#e3dac9]/10 blur-[120px] pointer-events-none" />
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="w-full bg-[#121214] rounded-2xl border border-white/10 overflow-hidden relative z-10 shadow-2xl min-h-[300px] md:min-h-[500px] flex flex-col items-center justify-center"
+          className="w-full bg-white/[0.02] rounded-2xl border border-white/10 overflow-hidden relative z-10 shadow-2xl min-h-[300px] md:min-h-[500px] flex flex-col items-center justify-center"
         >
           {/* Shimmer Loading Skeleton */}
           {!videoLoaded && !videoError && (

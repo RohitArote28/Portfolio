@@ -60,7 +60,7 @@ export default function ProblemSolution() {
             <div className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 text-xs">Micro-interactions</div>
           </div>
 
-          <div className="bg-[#0f1016] border border-white/10 p-8 md:p-12 rounded-2xl">
+          <div className="bg-white/[0.02] border border-white/10 p-8 md:p-12 rounded-2xl">
             <p className="text-white/60 text-[15px] leading-loose md:text-lg md:leading-loose">
               The app is designed around a core philosophy: <span className="text-cyan-400 font-medium">music is fundamentally emotional</span>.
               Instead of relying on rigid genres, the interface utilizes <span className="text-green-400 font-medium">context-aware intelligence</span> to serve

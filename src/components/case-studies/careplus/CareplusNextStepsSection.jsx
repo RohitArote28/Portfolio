@@ -7,13 +7,13 @@ export default function CareplusNextStepsSection() {
   ]
 
   return (
-    <section className="py-24 bg-[#0a0a0a]">
+    <section className="py-24">
       <div className="container max-w-5xl">
         {/* Header */}
         <div className="mb-12">
           <div className="h-[1px] w-full bg-white/10 mb-5" />
-          <h2 className="text-white font-bold text-3xl mb-5">
-            <span className="text-[#9A82D6]">07</span> Next steps
+          <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+            <span className="text-[#e3dac9]">07</span> Next steps
           </h2>
           <div className="h-[1px] w-full bg-white/10" />
         </div>
@@ -37,10 +37,10 @@ export default function CareplusNextStepsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-[#121214] border border-white/5 rounded-2xl p-8 flex flex-col gap-3 text-left hover:bg-[#18181b] transition-colors"
+              className="bg-white/[0.02] border border-white/5 rounded-2xl p-8 flex flex-col gap-3 text-left hover:bg-white/[0.02] transition-colors"
             >
-              <h4 className="text-white font-semibold text-[16px]">{step.title}</h4>
-              <p className="text-[#a1a1aa] text-[14px] leading-relaxed">
+              <h4 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white">{step.title}</h4>
+              <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px]">
                 {step.text}
               </p>
             </motion.div>

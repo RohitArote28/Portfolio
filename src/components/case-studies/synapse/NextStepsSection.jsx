@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 
 export default function NextStepsSection() {
   return (
-    <section className="py-24 bg-[#050508]">
+    <section className="py-24">
       <div className="container max-w-5xl">
         {/* Header */}
         <div className="mb-12">

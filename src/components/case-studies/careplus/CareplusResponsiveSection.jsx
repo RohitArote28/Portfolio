@@ -2,12 +2,12 @@ import { motion } from 'framer-motion'
 
 export default function CareplusResponsiveSection() {
   return (
-    <section className="py-24 bg-[#0a0a0a]">
+    <section className="py-24">
       <div className="container max-w-6xl">
         <div className="mb-12 max-w-5xl mx-auto">
           <div className="h-[1px] w-full bg-white/10 mb-5" />
-          <h2 className="text-white font-bold text-3xl mb-5">
-            <span className="text-[#9A82D6]">04</span> Responsive Design
+          <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+            <span className="text-[#e3dac9]">04</span> Responsive Design
           </h2>
           <div className="h-[1px] w-full bg-white/10" />
         </div>
@@ -17,7 +17,7 @@ export default function CareplusResponsiveSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="w-full rounded-[2rem] overflow-hidden border border-white/5 relative bg-[#121214] min-h-[400px] md:min-h-[700px] shadow-2xl flex items-center justify-center max-w-5xl mx-auto"
+          className="w-full rounded-[2rem] overflow-hidden border border-white/5 relative bg-white/[0.02] min-h-[400px] md:min-h-[700px] shadow-2xl flex items-center justify-center max-w-5xl mx-auto"
         >
           {/* Missing Image Placeholder */}
           <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />

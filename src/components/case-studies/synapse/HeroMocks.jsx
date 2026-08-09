@@ -3,9 +3,9 @@ import { RiPlayFill, RiPauseFill, RiSkipBackFill, RiSkipForwardFill, RiHeartLine
 
 function MobileScreen({ children, className = '' }) {
   return (
-    <div className={`relative w-full max-w-[280px] aspect-[9/19.5] rounded-[2.5rem] bg-[#0a0b10] border-[6px] border-[#161822] overflow-hidden shadow-mockup ${className}`}>
+    <div className={`relative w-full max-w-[280px] aspect-[9/19.5] rounded-[2.5rem] bg-white/[0.02] border-[6px] border-[#161822] overflow-hidden shadow-mockup ${className}`}>
       {/* Notch / Dynamic Island placeholder */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-6 bg-[#161822] rounded-b-3xl z-50" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-6 bg-white/[0.02] rounded-b-3xl z-50 border border-white/5" />
       {children}
     </div>
   )
@@ -81,7 +81,7 @@ function ScreenTwo() {
         <div className="w-full aspect-square rounded-full bg-gradient-to-br from-indigo-500/40 to-purple-600/40 border-[4px] border-[#1a1c29] mb-10 relative overflow-hidden shadow-[0_0_40px_rgba(227,218,201,0.3)]">
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1493225457124-a1a2a5f52281?q=80&w=400&auto=format&fit=crop')] bg-cover bg-center opacity-70 mix-blend-luminosity" />
           {/* Center hole */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0a0b10] border-2 border-[#1a1c29]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/[0.02] border-2 border-[#1a1c29] border border-white/5" />
         </div>
 
         {/* Song Info */}
@@ -116,7 +116,7 @@ function ScreenTwo() {
 function ScreenThree() {
   return (
     <MobileScreen>
-      <div className="flex flex-col h-full px-5 pt-14 pb-6 relative z-10 bg-[#0a0b10]">
+      <div className="flex flex-col h-full px-5 pt-14 pb-6 relative z-10 bg-white/[0.02] border border-white/5">
 
         {/* Search */}
         <div className="w-full h-10 rounded-full bg-white/5 border border-white/10 flex items-center px-4 mb-8 text-white/40">
