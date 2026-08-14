@@ -29,8 +29,8 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
     }
   }, [onLoadComplete])
 
-  const isContained = (videoSrc && (videoSrc.includes('youtube') || videoSrc.includes('flowpay'))) ||
-    (poster && (poster.includes('youtube') || poster.includes('flowpay') || poster.includes('flowpay-final-ui') || poster.includes('phone mockup')));
+  const isContained = (videoSrc && (videoSrc.includes('flowpay') || videoSrc.includes('youtube'))) ||
+    (poster && (poster.includes('flowpay') || poster.includes('flowpay-final-ui') || poster.includes('phone mockup') || poster.includes('youtube')));
 
   return (
     <motion.div
@@ -45,8 +45,8 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
         transition: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] },
       }}
     >
-      {/* Aspect ratio container — 16:10 */}
-      <div ref={containerRef} className="relative aspect-[16/10] w-full bg-background-default">
+      {/* Aspect ratio container — Native sizing to fit content precisely */}
+      <div ref={containerRef} className="relative w-full bg-background-default flex items-center justify-center min-h-[50%]">
 
         {/* Shimmer Loading Skeleton */}
         {!loaded && !error && (
@@ -62,12 +62,14 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               loop
               playsInline
               preload="none"
+              width={1600}
+              height={900}
               onLoadedMetadata={handleLoaded}
               onCanPlay={handleLoaded}
               onError={handleError}
-              className={`absolute inset-0 h-full w-full outline-none focus:outline-none ${isContained
-                ? 'object-contain py-[4%] px-0 bg-background-default'
-                : 'object-cover'
+              className={`relative h-auto w-full outline-none focus:outline-none ${isContained
+                ? 'py-[4%] px-0'
+                : 'block'
                 }`}
               aria-label={alt}
             >
@@ -93,9 +95,9 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
             width={800}
             height={450}
             onLoad={handleLoaded}
-            className={`absolute inset-0 h-full w-full outline-none focus:outline-none ${isContained
-              ? 'object-contain py-[4%] px-0 bg-background-default'
-              : 'object-cover'
+            className={`relative h-auto w-full outline-none focus:outline-none ${isContained
+              ? 'py-[4%] px-0'
+              : 'block'
               }`}
           />
         ) : (

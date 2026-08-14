@@ -10,7 +10,7 @@ export default function CareplusHeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-[40px] md:text-[56px] font-semibold leading-[1.07] tracking-[-0.28px] text-white whitespace-nowrap"
+          className="text-[40px] md:text-[56px] font-semibold leading-[1.07] tracking-[-0.28px] text-white"
         >
           Designing CarePlus
         </motion.h1>
@@ -18,7 +18,7 @@ export default function CareplusHeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-[#cccccc] text-[18px] md:text-[28px] font-normal leading-[1.14] tracking-[0.196px] max-w-2xl"
+          className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] max-w-2xl px-4 md:px-0"
         >
           A responsive healthcare website designed to bridge the gap between patients and medical professionals through clarity, efficiency, and trust.
         </motion.p>

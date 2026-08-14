@@ -46,7 +46,7 @@ export default function FlowpayDashboardPage() {
             FlowPay
           </h1>
           <h3 className="text-white font-semibold text-[21px] leading-[1.19] tracking-[0.231px] mb-6">Personal Finance Dashboard</h3>
-          <p className="text-[#cccccc] text-[18px] md:text-[28px] font-normal leading-[1.14] tracking-[0.196px]">
+          <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] max-w-2xl px-4 md:px-0">
             A modern finance dashboard designed to help users track spending, manage budgets,
             monitor investments, and make smarter financial decisions through clear data visualization.
           </p>

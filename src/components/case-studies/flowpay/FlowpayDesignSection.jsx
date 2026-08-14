@@ -41,12 +41,12 @@ export default function FlowpayDesignSection() {
               <img
                 src="/low%20fi%201.avif"
                 alt="FlowPay Low-Fidelity Wireframe 1"
-                className="w-full md:w-1/2 h-auto object-contain rounded-[18px] border border-white/5 shadow-[3px_5px_30px_rgba(0,0,0,0.22)]"
+                className="flex-1 w-full h-auto object-contain rounded-[18px] border border-white/5 shadow-[3px_5px_30px_rgba(0,0,0,0.22)] image-hover-zoom"
               />
               <img
                 src="/low%20fi%202.avif"
                 alt="FlowPay Low-Fidelity Wireframe 2"
-                className="w-full md:w-1/2 h-auto object-contain rounded-[18px] border border-white/5 shadow-[3px_5px_30px_rgba(0,0,0,0.22)]"
+                className="flex-1 w-full h-auto object-contain rounded-[18px] border border-white/5 shadow-[3px_5px_30px_rgba(0,0,0,0.22)] image-hover-zoom"
               />
             </div>
             <div className="h-[1px] w-full bg-white/10 mt-12 mb-4" />

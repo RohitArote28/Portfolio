@@ -29,7 +29,7 @@ export default function FlowpayDefineSection() {
           className="pl-0 md:pl-16 max-w-4xl mb-32"
         >
           <h3 className="text-white font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] mb-1">Product Vision</h3>
-          <p className="text-[#cccccc] text-[28px] font-normal leading-[1.14] tracking-[0.196px]">
+          <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
             FlowPay is designed to simplify financial management by bringing budgets, transactions, savings, and analytics into one organized workspace. The focus is on helping users quickly understand their finances and confidently make better financial decisions.
           </p>
         </motion.div>

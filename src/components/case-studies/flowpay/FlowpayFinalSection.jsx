@@ -22,7 +22,7 @@ export default function FlowpayFinalSection() {
           className="pl-0 md:pl-16 max-w-4xl mb-16"
         >
           <h3 className="text-white font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] mb-1">Final Experience</h3>
-          <p className="text-[#cccccc] text-[28px] font-normal leading-[1.14] tracking-[0.196px]">
+          <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
             The final interface delivers a polished and scalable finance dashboard that balances functionality with simplicity. Every screen follows a consistent visual language, making financial information easier to explore, understand, and manage.
           </p>
         </motion.div>

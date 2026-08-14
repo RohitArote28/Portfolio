@@ -390,7 +390,7 @@ export default function AboutPage() {
                 Over the past few years, I've focused on building complete product experiences — from understanding users and defining product strategy to designing polished interfaces and reusable design systems. Every project has helped me strengthen my ability to balance user needs with business goals.
               </p>
               <p className="text-[14px] leading-[1.65] text-[#d4d4d8]">
-                My recent work spans AI, social platforms, fintech, and healthcare, where I transform complex workflows into simple, user-centered digital experiences.
+                My recent work Synapse Mood based Music Apps, social platforms, fintech, and healthcare, where I transform complex workflows into simple, user-centered digital experiences.
               </p>
             </motion.div>
 

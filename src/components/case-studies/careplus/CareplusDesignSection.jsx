@@ -45,34 +45,18 @@ export default function CareplusDesignSection() {
               Before developing high-fidelity user interfaces, I designed low-fidelity concepts. This mapping process allowed me to structure the patient appointment booking system, specialized doctor profiles, and specialized search directories for smooth navigation paths.
             </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="w-full rounded-2xl overflow-hidden border border-white/5 relative bg-white/[0.02] aspect-[1154/458] shadow-lg flex items-center justify-center image-hover-zoom"
-            >
-              <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+            <div className="flex flex-col md:flex-row gap-6 w-full mt-6">
               <img
-                src="/careplus-low-fidelity-wireframe.webp"
-                alt="CarePlus Low-Fidelity Wireframes"
-                width={1154}
-                height={458}
-                className="w-full h-auto object-cover relative z-10 transition-opacity duration-300 opacity-0"
-                onError={(e) => { e.target.style.opacity = '0'; }}
-                onLoad={(e) => {
-                  e.target.style.opacity = '1';
-                  if (e.target.previousElementSibling) {
-                    e.target.previousElementSibling.style.display = 'none';
-                  }
-                  if (e.target.parentElement) {
-                    e.target.parentElement.style.backgroundColor = 'transparent';
-                    e.target.parentElement.style.borderColor = 'transparent';
-                    e.target.parentElement.style.border = 'none';
-                  }
-                }}
+                src="/low-fi%20careplus1.avif"
+                alt="CarePlus Low-Fidelity Wireframe 1"
+                className="flex-1 w-full h-auto object-contain rounded-[18px] border border-white/5 shadow-[3px_5px_30px_rgba(0,0,0,0.22)] image-hover-zoom"
               />
-            </motion.div>
+              <img
+                src="/low-fi%20careplus2.avif"
+                alt="CarePlus Low-Fidelity Wireframe 2"
+                className="flex-1 w-full h-auto object-contain rounded-[18px] border border-white/5 shadow-[3px_5px_30px_rgba(0,0,0,0.22)] image-hover-zoom"
+              />
+            </div>
           </div>
 
           {blocks.map((block, i) => (
