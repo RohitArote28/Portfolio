@@ -29,19 +29,20 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
     }
   }, [onLoadComplete])
 
-  const isContained = (videoSrc && (videoSrc.includes('flowpay') || videoSrc.includes('youtube'))) ||
-    (poster && (poster.includes('flowpay') || poster.includes('flowpay-final-ui') || poster.includes('phone mockup') || poster.includes('youtube')));
+  const isContained = (videoSrc && (videoSrc.includes('flowpay'))) ||
+    (poster && (poster.includes('flowpay') || poster.includes('flowpay-final-ui') || poster.includes('phone mockup')));
 
   return (
     <motion.div
       className={`
         group relative overflow-hidden rounded-2xl
-        shadow-[0_12px_44px_rgba(0,0,0,0.55)]
+        shadow-[0_8px_30px_rgba(255,255,255,0.06)] border border-white/5
         ${className}
       `}
       whileHover={{
         scale: 1.012,
-        boxShadow: '0 16px 56px rgba(0,0,0,0.65)',
+        boxShadow: '0 12px 40px rgba(255,255,255,0.12)',
+        borderColor: 'rgba(255,255,255,0.15)',
         transition: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] },
       }}
     >
@@ -67,9 +68,9 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               onLoadedMetadata={handleLoaded}
               onCanPlay={handleLoaded}
               onError={handleError}
-              className={`relative h-auto w-full outline-none focus:outline-none ${isContained
+              className={`relative h-auto aspect-video w-full object-cover outline-none focus:outline-none rounded-2xl ${isContained
                 ? 'py-[4%] px-0'
-                : 'block'
+                : 'block scale-[1.01] transform'
                 }`}
               aria-label={alt}
             >

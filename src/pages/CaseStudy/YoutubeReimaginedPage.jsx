@@ -220,13 +220,13 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* ── 3. Hero Video Mockup ── */}
-      <section className="py-12">
+      <section className="pb-16 md:pb-24">
         <div className="container max-w-[1000px]">
-          <div className="w-full bg-[#121212] rounded-2xl border border-white/10 overflow-hidden relative shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
+          <div className="w-full relative shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-[20px] md:rounded-[32px] overflow-hidden border border-white/5">
 
             {/* Shimmer Loading Skeleton */}
             {!videoLoaded && !videoError && (
-              <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
+              <div className="absolute inset-0 z-0 bg-[#0f0f12] animate-pulse aspect-video" />
             )}
 
             {!videoError && (
@@ -236,11 +236,10 @@ export default function YoutubeReimaginedPage() {
                 muted
                 playsInline
                 preload="none"
-                className={`w-full h-auto object-cover relative z-10 transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
+                className={`w-full h-auto block object-cover relative z-10 transition-opacity duration-500 rounded-[20px] md:rounded-[32px] ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => {
                   setVideoLoaded(true);
-                  e.currentTarget.parentElement.style.minHeight = 'auto';
                 }}
               >
                 <source src="/videos/youtube.mp4" type="video/mp4" />

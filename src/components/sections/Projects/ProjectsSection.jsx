@@ -220,7 +220,7 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
         }}
         className={`w-full relative will-change-transform ${isImageOnly && !(project.image2 && !project.image3)
           ? 'animate-float'
-          : (!isImageOnly ? 'rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]' : '')
+          : (!isImageOnly ? 'rounded-2xl overflow-hidden' : '')
           }`}
       >
         {isImageOnly ? (
