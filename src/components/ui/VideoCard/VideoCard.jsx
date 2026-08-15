@@ -76,17 +76,6 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
             >
               <source src={videoSrc} type="video/mp4" />
             </video>
-            {/* Subtle bottom gradient overlay */}
-            {!isContained && (
-              <div
-                aria-hidden="true"
-                className="
-                  pointer-events-none absolute inset-x-0 bottom-0 h-1/3
-                  bg-gradient-to-t from-background-surface/60 to-transparent
-                  z-10
-                "
-              />
-            )}
           </>
         ) : poster ? (
           /* Render the mockup image */
