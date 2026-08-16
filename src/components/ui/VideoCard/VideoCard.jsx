@@ -1,5 +1,4 @@
 import { useRef, useState, useCallback, useEffect } from 'react'
-import { motion } from 'framer-motion'
 
 export default function VideoCard({ videoSrc, poster, alt, className = '', shouldLoadVideo = true, onLoadComplete }) {
   const videoRef = useRef(null)
@@ -33,21 +32,14 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
     (poster && (poster.includes('flowpay') || poster.includes('flowpay-final-ui') || poster.includes('phone mockup')));
 
   return (
-    <motion.div
+    <div
       className={`
-        group relative overflow-hidden rounded-2xl
-        shadow-[0_8px_30px_rgba(255,255,255,0.06)] border border-white/5
+        group relative overflow-hidden rounded-2xl border border-white/5
         ${className}
       `}
-      whileHover={{
-        scale: 1.012,
-        boxShadow: '0 12px 40px rgba(255,255,255,0.12)',
-        borderColor: 'rgba(255,255,255,0.15)',
-        transition: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] },
-      }}
     >
-      {/* Aspect ratio container — Native sizing to fit content precisely */}
-      <div ref={containerRef} className="relative w-full bg-background-default flex items-center justify-center min-h-[50%]">
+      {/* Aspect ratio container */}
+      <div ref={containerRef} className="relative w-full bg-background-default flex items-center justify-center aspect-video">
 
         {/* Shimmer Loading Skeleton */}
         {!loaded && !error && (
@@ -62,15 +54,15 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               muted
               loop
               playsInline
-              preload="none"
+              preload="metadata"
               width={1600}
               height={900}
               onLoadedMetadata={handleLoaded}
               onCanPlay={handleLoaded}
               onError={handleError}
-              className={`relative h-auto aspect-video w-full object-cover outline-none focus:outline-none rounded-2xl ${isContained
+              className={`relative w-full h-auto outline-none focus:outline-none rounded-2xl ${isContained
                 ? 'py-[4%] px-0'
-                : 'block scale-[1.01] transform'
+                : 'block'
                 }`}
               aria-label={alt}
             >
@@ -82,8 +74,8 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
           <img
             src={poster}
             alt={alt}
-            width={800}
-            height={450}
+            width={1600}
+            height={900}
             onLoad={handleLoaded}
             className={`relative h-auto w-full outline-none focus:outline-none ${isContained
               ? 'py-[4%] px-0'
@@ -96,6 +88,6 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
         )}
 
       </div>
-    </motion.div>
+    </div>
   )
 }

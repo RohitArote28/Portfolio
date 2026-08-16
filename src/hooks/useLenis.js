@@ -12,15 +12,14 @@ export function useLenis() {
   const prevPathnameRef = useRef(pathname)
 
   useEffect(() => {
-    // Only initialize smooth scroll container on desktop devices (width >= 768px) for native mobile scroll physics
-    if (window.innerWidth < 768) {
-      return
-    }
+    // Initialize smooth scroll container globally
 
     const lenis = new Lenis({
-      lerp: 0.085, // Premium inertia, highly responsive and buttery-smooth
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.045, // Lower lerp for floaty buttery smoothness
       smoothWheel: true,
-      wheelMultiplier: 1.0,
+      wheelMultiplier: 0.9,
       touchMultiplier: 1.2,
       infinite: false,
     })

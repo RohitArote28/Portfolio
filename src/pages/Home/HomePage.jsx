@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async'
 import HeroSection from '../../components/sections/Hero/HeroSection'
 
 const ProjectsSection = React.lazy(() => import('../../components/sections/Projects/ProjectsSection'))
-const ScrubTextSection = React.lazy(() => import('../../components/sections/ScrubText/ScrubTextSection'))
 
 /**
  * HomePage
@@ -39,7 +38,6 @@ export default function HomePage() {
 
       <HeroSection />
       <Suspense fallback={null}>
-        <ScrubTextSection />
         <ProjectsSection />
       </Suspense>
     </>

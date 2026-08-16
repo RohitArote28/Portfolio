@@ -7,6 +7,16 @@ import { PROJECTS } from '../../../constants/data'
 
 import ScrollReveal from '../../ui/ScrollReveal/ScrollReveal'
 
+/* ── Shared reveal transition ── */
+const revealVariants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] }
+  })
+}
+
 /* ── Project text block ── */
 function ProjectText({ project, fromLeft }) {
   return (
@@ -14,28 +24,56 @@ function ProjectText({ project, fromLeft }) {
       className={`flex flex-col gap-6 justify-center w-full px-2 md:px-0 ${fromLeft ? 'md:pr-8 xl:pr-16' : 'md:pl-8 xl:pl-16'}`}
     >
       <div className="flex flex-col gap-3">
-        {/* Category / Tags row — small muted uppercase label */}
+        {/* Tags */}
         {project.tags.length > 0 && (
-          <p className="text-[10.5px] font-semibold tracking-[0.15em] uppercase text-white/40 leading-none mb-1">
+          <motion.p
+            variants={revealVariants}
+            initial="hidden"
+            whileInView="visible"
+            custom={0}
+            viewport={{ once: true, margin: '-10% 0px' }}
+            className="text-[10.5px] font-semibold tracking-[0.15em] uppercase text-white/40 leading-none mb-1"
+          >
             {project.tags.join(' \u00B7 ')}
-          </p>
+          </motion.p>
         )}
 
-        {/* Project Title — large serif display */}
-        <h2 className="font-serif text-[2.8rem] md:text-[3.5rem] leading-[1.1] font-normal text-white tracking-normal">
+        {/* Project Title — fade + rise reveal */}
+        <motion.h2
+          variants={revealVariants}
+          initial="hidden"
+          whileInView="visible"
+          custom={0.1}
+          viewport={{ once: true, margin: '-10% 0px' }}
+          className="font-serif text-[2.8rem] md:text-[3.5rem] leading-[1.1] font-normal text-white tracking-normal"
+        >
           {project.title}
-        </h2>
+        </motion.h2>
       </div>
 
       {/* Description */}
-      <p className="text-[16px] md:text-[18px] leading-[1.65] tracking-[0.022em] text-white/70 font-normal max-w-[480px]">
+      <motion.p
+        variants={revealVariants}
+        initial="hidden"
+        whileInView="visible"
+        custom={0.35}
+        viewport={{ once: true, margin: '-10% 0px' }}
+        className="text-[16px] md:text-[18px] leading-[1.65] tracking-[0.022em] text-white/70 font-normal max-w-[480px]"
+      >
         {project.description}
-      </p>
+      </motion.p>
 
       {/* CTA */}
-      <div className="mt-2">
+      <motion.div
+        variants={revealVariants}
+        initial="hidden"
+        whileInView="visible"
+        custom={0.5}
+        viewport={{ once: true, margin: '-10% 0px' }}
+        className="mt-2"
+      >
         <CaseStudyButton href={project.caseStudy} label="View case study" />
-      </div>
+      </motion.div>
     </div>
   )
 }
@@ -205,14 +243,14 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
         ref={ref}
         onMouseMove={isImageOnly ? undefined : handleMouseMove}
         onMouseLeave={isImageOnly ? undefined : handleMouseLeave}
-        style={{
-          rotateX: isImageOnly ? 0 : rotateX,
-          rotateY: isImageOnly ? 0 : rotateY,
+        style={isImageOnly ? {
+          rotateX: rotateX,
+          rotateY: rotateY,
           transformStyle: "preserve-3d"
-        }}
-        className={`w-full relative will-change-transform ${isImageOnly && !(project.image2 && !project.image3)
-          ? 'animate-float'
-          : (!isImageOnly ? 'rounded-2xl overflow-hidden' : '')
+        } : {}}
+        className={`relative mx-auto ${isImageOnly && !(project.image2 && !project.image3)
+          ? 'w-full animate-float will-change-transform'
+          : (!isImageOnly ? 'w-full rounded-2xl' : 'w-full')
           }`}
       >
         {isImageOnly ? (
@@ -294,11 +332,6 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
             onLoadComplete={onLoadComplete}
           />
         )}
-
-        {/* Inner dynamic gloss layer to sell the 3D effect (only for containers) */}
-        {!isImageOnly && (
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent mix-blend-overlay pointer-events-none z-20" />
-        )}
       </motion.div>
     </div>
   )
@@ -308,32 +341,42 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
 /* ── Single project row ── */
 function ProjectRow({ project, shouldLoadVideo, onLoadComplete, index }) {
   return (
-    <motion.div
-      initial={{ y: 80, scale: 0.96, opacity: 0, filter: 'blur(8px)' }}
-      whileInView={{ y: 0, scale: 1, opacity: 1, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '-10% 0px' }}
-      transition={{ delay: index * 0.08, duration: 1.2, ease: "easeOut" }}
-      className="relative group md:min-h-[70vh] flex flex-col justify-center"
-    >
-      {/* Desktop 2-col grid: video left, text right */}
-      <div className="hidden md:grid grid-cols-2 gap-16 items-center w-full relative z-10 py-10">
-        {/* Left — preview */}
-        <div className="w-full">
-          <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
-        </div>
+    <div className="relative group md:min-h-[70vh] flex flex-col justify-center">
 
-        {/* Right — text */}
-        <div className="w-full">
+      {/* Desktop 2-col grid */}
+      <div className="hidden md:grid grid-cols-2 gap-16 items-center w-full relative z-10 py-10">
+
+        {/* Left — video slides in from left */}
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-8% 0px' }}
+          transition={{ delay: index * 0.05, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full"
+        >
+          <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
+        </motion.div>
+
+        {/* Right — text slides in from right */}
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-8% 0px' }}
+          transition={{ delay: index * 0.05 + 0.12, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full"
+        >
           <ProjectText project={project} fromLeft={false} />
-        </div>
+        </motion.div>
+
       </div>
 
-      {/* Mobile single-column (normal spacing, no heavy parallax) */}
+      {/* Mobile single-column */}
       <div className="flex flex-col gap-6 py-12 md:hidden relative z-10">
         <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
         <ProjectText project={project} fromLeft={false} />
       </div>
-    </motion.div>
+
+    </div>
   )
 }
 
@@ -352,26 +395,12 @@ export default function ProjectsSection() {
 
       <div className="container relative z-10">
         {/* Section label — fixes aria-labelledby="projects-heading" */}
-        {/* Section label (Editorial Animated) */}
-        <div className="mb-16 md:mb-24 flex flex-col items-center">
-          <motion.h2
-            id="projects-heading"
-            initial={{ y: 60, opacity: 0, filter: 'blur(8px)' }}
-            whileInView={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-            viewport={{ once: true, margin: '-20% 0px' }}
-            transition={{ duration: 1, ease: 'easeOut' }}
-            className="text-[14px] md:text-[15px] font-semibold tracking-[0.2em] uppercase text-white/80 mb-4"
-          >
-            Selected Work
-          </motion.h2>
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: '100px' }}
-            viewport={{ once: true, margin: '-20% 0px' }}
-            transition={{ delay: 0.15, duration: 1, ease: 'easeInOut' }}
-            className="h-[1px] bg-white/30"
-          />
-        </div>
+        <h2
+          id="projects-heading"
+          className="sr-only"
+        >
+          Selected Projects
+        </h2>
         <div className="flex flex-col gap-0 md:gap-[15vh]">
           {PROJECTS.map((project, index) => (
             <ProjectRow
