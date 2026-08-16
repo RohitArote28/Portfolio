@@ -10,11 +10,7 @@ import ScrollReveal from '../../ui/ScrollReveal/ScrollReveal'
 /* ── Project text block ── */
 function ProjectText({ project, fromLeft }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-10% 0px' }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+    <div
       className={`flex flex-col gap-6 justify-center w-full px-2 md:px-0 ${fromLeft ? 'md:pr-8 xl:pr-16' : 'md:pl-8 xl:pl-16'}`}
     >
       <div className="flex flex-col gap-3">
@@ -40,7 +36,7 @@ function ProjectText({ project, fromLeft }) {
       <div className="mt-2">
         <CaseStudyButton href={project.caseStudy} label="View case study" />
       </div>
-    </motion.div>
+    </div>
   )
 }
 
@@ -201,11 +197,7 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
   }, [project.image3, stackOrder]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-10% 0px' }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+    <div
       className="relative z-10 w-full flex items-center justify-center p-4"
       style={{ perspective: 1200 }}
     >
@@ -308,15 +300,21 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
           <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent mix-blend-overlay pointer-events-none z-20" />
         )}
       </motion.div>
-    </motion.div>
+    </div>
   )
 }
 
 
 /* ── Single project row ── */
-function ProjectRow({ project, shouldLoadVideo, onLoadComplete }) {
+function ProjectRow({ project, shouldLoadVideo, onLoadComplete, index }) {
   return (
-    <div className="relative group md:min-h-[70vh] flex flex-col justify-center">
+    <motion.div
+      initial={{ y: 80, scale: 0.96, opacity: 0, filter: 'blur(8px)' }}
+      whileInView={{ y: 0, scale: 1, opacity: 1, filter: 'blur(0px)' }}
+      viewport={{ once: true, margin: '-10% 0px' }}
+      transition={{ delay: index * 0.08, duration: 1.2, ease: "easeOut" }}
+      className="relative group md:min-h-[70vh] flex flex-col justify-center"
+    >
       {/* Desktop 2-col grid: video left, text right */}
       <div className="hidden md:grid grid-cols-2 gap-16 items-center w-full relative z-10 py-10">
         {/* Left — preview */}
@@ -335,7 +333,7 @@ function ProjectRow({ project, shouldLoadVideo, onLoadComplete }) {
         <ProjectPreview project={project} shouldLoadVideo={shouldLoadVideo} onLoadComplete={onLoadComplete} />
         <ProjectText project={project} fromLeft={false} />
       </div>
-    </div>
+    </motion.div>
   )
 }
 
@@ -354,17 +352,32 @@ export default function ProjectsSection() {
 
       <div className="container relative z-10">
         {/* Section label — fixes aria-labelledby="projects-heading" */}
-        <h2
-          id="projects-heading"
-          className="sr-only"
-        >
-          Selected Projects
-        </h2>
+        {/* Section label (Editorial Animated) */}
+        <div className="mb-16 md:mb-24 flex flex-col items-center">
+          <motion.h2
+            id="projects-heading"
+            initial={{ y: 60, opacity: 0, filter: 'blur(8px)' }}
+            whileInView={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+            viewport={{ once: true, margin: '-20% 0px' }}
+            transition={{ duration: 1, ease: 'easeOut' }}
+            className="text-[14px] md:text-[15px] font-semibold tracking-[0.2em] uppercase text-white/80 mb-4"
+          >
+            Selected Work
+          </motion.h2>
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: '100px' }}
+            viewport={{ once: true, margin: '-20% 0px' }}
+            transition={{ delay: 0.15, duration: 1, ease: 'easeInOut' }}
+            className="h-[1px] bg-white/30"
+          />
+        </div>
         <div className="flex flex-col gap-0 md:gap-[15vh]">
           {PROJECTS.map((project, index) => (
             <ProjectRow
               key={project.id}
               project={project}
+              index={index}
               shouldLoadVideo={index <= activeLoadIndex}
               onLoadComplete={() => handleVideoLoaded(index)}
             />

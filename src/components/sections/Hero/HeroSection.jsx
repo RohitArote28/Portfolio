@@ -120,12 +120,12 @@ function AnimatedHeadline() {
             return (
               <span key={wordIdx} className="inline-block overflow-hidden py-[0.55em] -my-[0.55em] px-[0.18em] -mx-[0.18em]">
                 <motion.span
-                  initial={{ y: "160%" }}
-                  animate={{ y: "0%" }}
+                  initial={{ y: 80, opacity: 0, filter: 'blur(8px)' }}
+                  animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
                   transition={{
-                    delay: 0.15 + globalIdx * 0.05,
-                    duration: 0.85,
-                    ease: [0.16, 1, 0.3, 1],
+                    delay: 0.1 + lineIdx * 0.08 + wordIdx * 0.02, // Stagger rows, slight stagger words
+                    duration: 1.2,
+                    ease: "easeOut",
                   }}
                   className={`inline-block leading-[1.12] will-change-transform ${isGradient
                     ? "font-serif italic font-normal tracking-[0.06em] md:tracking-[0.03em] text-[#e3dac9]"
@@ -147,6 +147,11 @@ export default function HeroSection() {
   const containerRef = useRef(null)
   const { scrollY } = useScroll()
 
+  // Horizontal Parallax transforms based on scroll
+  const headingX = useTransform(scrollY, [0, 500], [0, -30]) // 1.0x (base representation)
+  const subtitleX = useTransform(scrollY, [0, 500], [0, -21]) // 0.7x
+  const indicatorX = useTransform(scrollY, [0, 500], [0, -12]) // 0.4x
+
   return (
     <section
       ref={containerRef}
@@ -155,12 +160,13 @@ export default function HeroSection() {
     >
       <div className="container relative z-10 flex flex-col items-center text-center mt-12">
         {/* Main Headline */}
-        <div className="mb-[12px] max-w-[850px] text-[clamp(2.3rem,5.5vw,4.6rem)]">
+        <motion.div style={{ x: headingX }} className="mb-[12px] max-w-[850px] text-[clamp(2.3rem,5.5vw,4.6rem)]">
           <AnimatedHeadline text={PERSONAL.headline} />
-        </div>
+        </motion.div>
 
         {/* Subtext */}
         <motion.div
+          style={{ x: subtitleX }}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -175,6 +181,7 @@ export default function HeroSection() {
 
         {/* Bare Chevron Scroll Indicator */}
         <motion.button
+          style={{ x: indicatorX }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.3 }}
           whileHover={{ opacity: 0.8 }}
