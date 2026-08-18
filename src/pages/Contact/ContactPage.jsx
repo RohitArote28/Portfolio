@@ -5,7 +5,7 @@ import { PERSONAL } from '../../constants/data'
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#050505] min-h-screen text-white pt-32 pb-24 relative overflow-hidden flex flex-col justify-center">
+    <div className="bg-transparent min-h-screen text-white pt-32 pb-24 relative overflow-hidden flex flex-col justify-center">
       <Helmet>
         <title>Contact — {PERSONAL.name} | {PERSONAL.title}</title>
         <meta name="description" content={`Get in touch with ${PERSONAL.name} for product design work.`} />

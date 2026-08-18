@@ -149,90 +149,14 @@ export default function AboutPage() {
   ]
 
   return (
-    <div className="bg-[#080808] min-h-screen text-white pt-32 pb-24 relative overflow-hidden">
+    <div className="bg-transparent min-h-screen text-white pt-32 pb-24 relative overflow-hidden">
       <Helmet>
         <title>About — {PERSONAL.name} | {PERSONAL.title}</title>
         <meta name="description" content={`Read about ${PERSONAL.name} — product designer and computer engineering student.`} />
       </Helmet>
 
-      {/* Scattered Tech Grid Wrapper with Travel/Ripple Light Effect */}
-      <div
-        className="absolute inset-0 pointer-events-none z-0"
-        style={{
-          maskImage: `
-            radial-gradient(ellipse at 20% 15%, black 0%, transparent 20%),
-            radial-gradient(ellipse at 85% 45%, black 0%, transparent 25%),
-            radial-gradient(ellipse at 25% 75%, black 0%, transparent 25%),
-            radial-gradient(ellipse at 75% 90%, black 0%, transparent 20%)
-          `,
-          WebkitMaskImage: `
-            radial-gradient(ellipse at 20% 15%, black 0%, transparent 20%),
-            radial-gradient(ellipse at 85% 45%, black 0%, transparent 25%),
-            radial-gradient(ellipse at 25% 75%, black 0%, transparent 25%),
-            radial-gradient(ellipse at 75% 90%, black 0%, transparent 20%)
-          `
-        }}
-      >
-        {/* Inner Masked Grid — Masks everything inside by the 1px grid lines */}
-        <div
-          className="absolute inset-0"
-          style={{
-            maskImage: `
-              linear-gradient(to right, rgba(255, 255, 255, 1) 1.5px, transparent 1.5px),
-              linear-gradient(to bottom, rgba(255, 255, 255, 1) 1.5px, transparent 1.5px)
-            `,
-            WebkitMaskImage: `
-              linear-gradient(to right, rgba(255, 255, 255, 1) 1.5px, transparent 1.5px),
-              linear-gradient(to bottom, rgba(255, 255, 255, 1) 1.5px, transparent 1.5px)
-            `,
-            maskSize: '100px 100px',
-            WebkitMaskSize: '100px 100px',
-            maskPosition: 'center top',
-            WebkitMaskPosition: 'center top',
-          }}
-        >
-          {/* Pulsating Purple Grid Lines (fades after each wave iteration) */}
-          <div
-            className="absolute inset-0 bg-[#e3dac9]"
-            style={{
-              animation: 'gridPulse 8s infinite ease-in-out'
-            }}
-          />
-
-          {/* Glowing Ripple Travel Waves (confined only to the grid lines) */}
-          <div className="absolute inset-0 overflow-hidden">
-            {/* Ripple Wave 1 — Golden */}
-            <div
-              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#fbbf24] to-transparent blur-[3px]"
-              style={{
-                width: '800px',
-                height: '800px',
-                animation: 'ripple 16s infinite cubic-bezier(0.16, 1, 0.3, 1)',
-              }}
-            />
-            {/* Ripple Wave 2 — Light Purple */}
-            <div
-              className="absolute top-1/2 left-1/2 rounded-full bg-gradient-to-r from-white via-[#e3dac9] to-transparent blur-[3px]"
-              style={{
-                width: '800px',
-                height: '800px',
-                animation: 'ripple 16s infinite cubic-bezier(0.16, 1, 0.3, 1)',
-                animationDelay: '8s',
-              }}
-            />
-          </div>
-        </div>
-      </div>
-
       {/* —— 1. Hero Section —— */}
       <section className="relative py-16 md:py-24 border-b border-white/5">
-        {/* Background Grid Lines */}
-        <div className="absolute inset-0 pointer-events-none select-none opacity-30">
-          <div className="absolute top-1/3 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#e3dac9]/20 to-transparent" />
-          <div className="absolute top-2/3 left-0 w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#e3dac9]/20 to-transparent" />
-          <div className="absolute left-[30%] top-0 h-full w-[1.5px] bg-gradient-to-b from-transparent via-[#e3dac9]/20 to-transparent" />
-          <div className="absolute left-[65%] top-0 h-full w-[1.5px] bg-gradient-to-b from-transparent via-[#e3dac9]/20 to-transparent" />
-        </div>
 
         <div className="container max-w-[1000px] relative z-10">
           <div className="flex flex-col gap-6">
@@ -397,47 +321,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Ã¢â€â‚¬Ã¢â€â‚¬ 3. Focus Areas Section Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section className="py-20 md:py-28 border-t border-white/5 bg-[#0a0a0a]/40">
-        <div className="container max-w-[1000px]">
-          <div className="flex flex-col gap-10">
-
-            <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-bold tracking-[0.25em] text-[#e3dac9] uppercase">
-                What I Do
-              </span>
-              <h2 className="text-3xl font-bold tracking-tight text-white">
-                Focus areas
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-0 border-t border-white/10">
-              {focusAreas.map((area, index) => (
-                <motion.div
-                  key={area.num}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.05 }}
-                  className="flex items-center gap-6 py-6 border-b border-white/5 hover:bg-white/[0.01] transition-colors px-2"
-                >
-                  <span className="text-[11px] font-mono text-[#52525b] font-bold">
-                    {area.num}
-                  </span>
-                  <span className="text-[15px] font-medium text-[#e4e4e7] tracking-wide">
-                    {area.title}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* —— 4. Tools Section —— */}
-      <section className="py-20 md:py-24 border-t border-white/5 bg-[#0a0a0a]/60">
+      {/* —— 3. Tools Section —— */}
+      <section className="py-20 md:py-24 border-t border-white/5 bg-transparent">
         <div className="container max-w-[1000px]">
           <div className="flex flex-col gap-10">
 
@@ -491,6 +376,44 @@ export default function AboutPage() {
                   </div>
                   <span className="relative z-10 text-[14px] font-medium text-[#e4e4e7] tracking-wide">
                     {pill.label}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* —— 4. Focus Areas Section —— */}
+      <section className="py-20 md:py-28 border-t border-white/5 bg-transparent">
+        <div className="container max-w-[1000px]">
+          <div className="flex flex-col gap-10">
+
+            <div className="flex flex-col gap-2">
+              <span className="text-[10px] font-bold tracking-[0.25em] text-[#e3dac9] uppercase">
+                What I Do
+              </span>
+              <h2 className="text-3xl font-bold tracking-tight text-white">
+                Focus areas
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-0 border-t border-white/10">
+              {focusAreas.map((area, index) => (
+                <motion.div
+                  key={area.num}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: index * 0.05 }}
+                  className="flex items-center gap-6 py-6 border-b border-white/5 hover:bg-white/[0.01] transition-colors px-2"
+                >
+                  <span className="text-[11px] font-mono text-[#52525b] font-bold">
+                    {area.num}
+                  </span>
+                  <span className="text-[15px] font-medium text-[#e4e4e7] tracking-wide">
+                    {area.title}
                   </span>
                 </motion.div>
               ))}
