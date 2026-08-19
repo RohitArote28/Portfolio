@@ -165,7 +165,7 @@ export default function YoutubeReimaginedPage() {
 
   return (
     <div className=" min-h-screen text-white pt-32 pb-0 relative overflow-hidden">
-      <CaseStudyDots sections={youtubeSections} accentColor="#f87171" />
+      <CaseStudyDots sections={youtubeSections} accentColor="#e3dac9" />
       <Helmet>
         <title>Youtube Reimagined — Case Study | Rohit Arote</title>
         <meta name="description" content="A bold, modern redesign of YouTube focusing on minimalism, ambient modes, and unified media consumption." />
@@ -175,13 +175,13 @@ export default function YoutubeReimaginedPage() {
       <section className="pt-16 pb-8 relative">
         {/* Orange Glow */}
         <div className="container max-w-[1000px] text-center flex flex-col items-center gap-4 relative z-10">
-          <span className="text-[10px] font-bold tracking-[0.25em] text-orange-400 uppercase">
+          <span className="text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] text-[#c8ba9d]">
             Case Study
           </span>
-          <h1 className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-bold tracking-tight leading-tight text-white">
+          <h1 className="text-[40px] md:text-[56px] font-semibold leading-[1.07] tracking-[-0.28px] text-white my-4">
             Reimagining YouTube
           </h1>
-          <p className="text-[14px] md:text-[15px] text-[#a1a1aa] max-w-xl leading-relaxed">
+          <p className="text-[#cccccc] text-[18px] md:text-[28px] font-normal leading-[1.14] tracking-[0.196px] max-w-xl">
             Redesigned the YouTube experience by improving comment discovery, moderation, and community engagement through AI-assisted features.
           </p>
         </div>
@@ -191,29 +191,29 @@ export default function YoutubeReimaginedPage() {
       <section className="py-8">
         <div className="container max-w-[1000px]">
           <div className="flex flex-col mb-10">
-            <span className="text-[11px] font-bold tracking-[0.2em] text-[#a1a1aa] uppercase mb-2">
+            <span className="text-[#cccccc] text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] mb-2">
               PROJECT OVERVIEW
             </span>
-            <h2 className="text-3xl font-semibold text-white tracking-tight">
+            <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white">
               Work overview
             </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="bg-white/[0.02] border border-white/5 rounded-xl p-5 flex flex-col gap-1">
-              <span className="text-[10px] uppercase tracking-wider text-[#f87171] font-bold">Role</span>
-              <span className="text-[13px] text-white font-medium">UI/UX Designer</span>
+              <span className="text-[#c8ba9d] text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0]">Role</span>
+              <span className="text-[14px] text-white font-[600] leading-[1.29] tracking-[-0.224px]">UI/UX Designer</span>
             </div>
             <div className="bg-white/[0.02] border border-white/5 rounded-xl p-5 flex flex-col gap-1">
-              <span className="text-[10px] uppercase tracking-wider text-[#f87171] font-bold">Duration</span>
-              <span className="text-[13px] text-white font-medium">4 Weeks</span>
+              <span className="text-[#c8ba9d] text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0]">Duration</span>
+              <span className="text-[14px] text-white font-[600] leading-[1.29] tracking-[-0.224px]">4 Weeks</span>
             </div>
             <div className="bg-white/[0.02] border border-white/5 rounded-xl p-5 flex flex-col gap-1">
-              <span className="text-[10px] uppercase tracking-wider text-[#f87171] font-bold">Platform</span>
-              <span className="text-[13px] text-white font-medium">Website</span>
+              <span className="text-[#c8ba9d] text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0]">Platform</span>
+              <span className="text-[14px] text-white font-[600] leading-[1.29] tracking-[-0.224px]">Website</span>
             </div>
             <div className="bg-white/[0.02] border border-white/5 rounded-xl p-5 flex flex-col gap-1">
-              <span className="text-[10px] uppercase tracking-wider text-[#f87171] font-bold">Tools</span>
-              <span className="text-[13px] text-white font-medium">Figma, Miro</span>
+              <span className="text-[#c8ba9d] text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0]">Tools</span>
+              <span className="text-[14px] text-white font-[600] leading-[1.29] tracking-[-0.224px]">Figma, Miro</span>
             </div>
           </div>
         </div>
@@ -222,11 +222,11 @@ export default function YoutubeReimaginedPage() {
       {/* ── 3. Hero Video Mockup ── */}
       <section className="pb-16 md:pb-24">
         <div className="container max-w-[1000px]">
-          <div className="w-full relative shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-[20px] md:rounded-[32px] overflow-hidden border border-white/5">
+          <div className="w-full relative shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-[18px] md:rounded-[18px] border border-white/5">
 
             {/* Shimmer Loading Skeleton */}
             {!videoLoaded && !videoError && (
-              <div className="absolute inset-0 z-0 bg-[#0f0f12] animate-pulse aspect-video" />
+              <div className="absolute inset-0 z-0 bg-[#0f0f12] animate-pulse aspect-video rounded-[18px] md:rounded-[18px]" />
             )}
 
             {!videoError && (
@@ -235,8 +235,10 @@ export default function YoutubeReimaginedPage() {
                 loop
                 muted
                 playsInline
-                preload="none"
-                className={`w-full h-auto block object-cover relative z-10 transition-opacity duration-500 rounded-[20px] md:rounded-[32px] ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
+                preload="metadata"
+                disablePictureInPicture
+                controls={false}
+                className={`w-full h-auto pointer-events-none block object-cover relative z-10 transition-opacity duration-500 rounded-[18px] md:rounded-[18px] ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
                 onLoadedData={(e) => {
                   setVideoLoaded(true);
@@ -250,20 +252,20 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ Research Section Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section id="research" className="py-16 md:py-24 border-t border-white/5">
+      <section id="research" className="py-24 border-t border-white/5">
         <div className="container max-w-[1150px]">
 
           {/* Header */}
           <div className="mb-12">
             <div className="h-[1px] w-full bg-white/10 mb-5" />
-            <h2 className="text-white font-bold text-3xl mb-5">
-              <span className="text-[#f87171]">01</span> Research
+            <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+              <span className="text-[#e3dac9]">01</span> Research
             </h2>
             <div className="h-[1px] w-full bg-white/10" />
           </div>
 
           {/* Intro text */}
-          <p className="text-[13px] text-[#a1a1aa] leading-relaxed mb-10">
+          <p className="text-[18px] md:text-[28px] font-normal leading-[1.14] tracking-[0.196px] text-[#cccccc] mb-16 max-w-5xl">
             Analyzed YouTube's current experience to identify friction across discovery, engagement, comments, subscriptions, and navigation.
           </p>
 
@@ -331,9 +333,9 @@ export default function YoutubeReimaginedPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-white/[0.02] rounded-xl py-3 px-6 md:py-4 md:px-8 flex flex-col gap-3 border-l-[3px] border-l-[#f87171] border border-white/5"
+                className="bg-white/[0.02] rounded-xl py-3 px-6 md:py-4 md:px-8 flex flex-col gap-3 border-l-[3px] border-l-[#e3dac9] border border-white/5"
               >
-                <div className="text-[#f87171] text-xl mb-1">
+                <div className="text-[#e3dac9] text-xl mb-1">
                   {card.icon}
                 </div>
                 <div>
@@ -348,7 +350,7 @@ export default function YoutubeReimaginedPage() {
 
           {/* Research Approach */}
           <div className="flex flex-col items-center gap-8">
-            <h3 className="text-[1.3rem] font-bold text-white tracking-tight">Research Approach</h3>
+            <h3 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-white">Research Approach</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-24 gap-y-4 w-full max-w-[560px]">
               {[
                 'Competitive analysis',
@@ -356,8 +358,8 @@ export default function YoutubeReimaginedPage() {
                 'Existing platform audit',
                 'Community feedback analysis',
               ].map((item) => (
-                <div key={item} className="flex items-center gap-2.5 text-[13px] text-[#d4d4d8]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#f87171] shrink-0" />
+                <div key={item} className="flex items-center gap-2.5 text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#e3dac9] shrink-0" />
                   {item}
                 </div>
               ))}
@@ -368,11 +370,11 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ Key Takeaways Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section className="py-20 md:py-28 border-t border-white/5 ">
+      <section className="py-24 border-t border-white/5 ">
         <div className="container max-w-[1000px]">
 
           {/* Centered heading */}
-          <h2 className="text-[1.4rem] font-bold text-white text-center tracking-tight mb-14">
+          <h2 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-white text-center mb-14">
             Key Takeaways
           </h2>
 
@@ -382,11 +384,11 @@ export default function YoutubeReimaginedPage() {
             {/* Creator column */}
             <div className="flex flex-col items-center w-full">
               <div className="flex flex-col items-center mb-10 w-full">
-                <span className="text-[17px] font-medium text-[#f87171] mb-4">Creator</span>
+                <span className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-[#e3dac9] mb-4">Creator</span>
                 <div className="w-[1.5px] h-6 bg-white/60"></div>
               </div>
               <div className="flex justify-center w-full">
-                <ul className="space-y-6 text-[#c4c4c8] text-[15px] flex flex-col items-start">
+                <ul className="space-y-6 text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] flex flex-col items-start">
                   {[
                     'Limited ways to build meaningful relationships with viewers.',
                     'Community interactions are fragmented across features.',
@@ -404,11 +406,11 @@ export default function YoutubeReimaginedPage() {
             {/* User column */}
             <div className="flex flex-col items-center w-full">
               <div className="flex flex-col items-center mb-10 w-full">
-                <span className="text-[17px] font-medium text-[#f87171] mb-4">User</span>
+                <span className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-[#e3dac9] mb-4">User</span>
                 <div className="w-[1.5px] h-6 bg-white/60"></div>
               </div>
               <div className="flex justify-center w-full">
-                <ul className="space-y-6 text-[#c4c4c8] text-[15px] flex flex-col items-start">
+                <ul className="space-y-6 text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] flex flex-col items-start">
                   {[
                     'Valuable comments are difficult to discover.',
                     'Content discovery lacks personalization.',
@@ -429,21 +431,21 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ Define Section Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section id="define" className="py-16 md:py-24 border-t border-white/5 ">
+      <section id="define" className="py-24 border-t border-white/5 ">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
           <div className="mb-12">
             <div className="h-[1px] w-full bg-white/10 mb-5" />
-            <h2 className="text-white font-bold text-3xl mb-5">
-              <span className="text-[#f87171]">02</span> Define
+            <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+              <span className="text-[#e3dac9]">02</span> Define
             </h2>
             <div className="h-[1px] w-full bg-white/10" />
           </div>
 
           {/* Problem Statement */}
           <div className="flex justify-center mb-20">
-            <h3 className="text-[1.3rem] md:text-[1.6rem] font-medium text-white leading-snug text-center max-w-[800px]">
+            <h3 className="text-[21px] md:text-[28px] font-normal leading-[1.14] tracking-[0.196px] text-white text-center max-w-[800px]">
               How might we redesign YouTube to create stronger creator-audience relationships while improving content discovery and reducing information overload?
             </h3>
           </div>
@@ -453,7 +455,7 @@ export default function YoutubeReimaginedPage() {
             {/* Existing Home Screen */}
             <div className="flex flex-col gap-4 w-full">
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#f87171]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e3dac9]" />
                 <span className="text-[13px] font-bold text-white tracking-wide">Existing home screen</span>
               </div>
               <ImagePlaceholder
@@ -468,7 +470,7 @@ export default function YoutubeReimaginedPage() {
             {/* Existing Comment Section */}
             <div className="flex flex-col gap-4 w-full">
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#f87171]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e3dac9]" />
                 <span className="text-[13px] font-bold text-white tracking-wide">Existing comment section</span>
               </div>
               <ImagePlaceholder
@@ -486,15 +488,15 @@ export default function YoutubeReimaginedPage() {
 
             {/* Current Journey */}
             <div className="flex flex-col gap-6 max-w-[280px]">
-              <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-8 flex flex-col items-center text-center shadow-lg">
-                <h4 className="text-[14px] font-bold text-white mb-6">Current Journey</h4>
+              <div className="bg-white/[0.02] border border-white/5 rounded-[18px] p-8 flex flex-col items-center text-center shadow-lg">
+                <h4 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white mb-6">Current Journey</h4>
                 <div className="flex flex-col items-center gap-3">
                   <span className="text-[15px] text-[#c4c4c8]">Search</span>
-                  <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                  <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                   <span className="text-[15px] text-[#c4c4c8]">Watch</span>
-                  <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                  <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                   <span className="text-[15px] text-[#c4c4c8]">Comment</span>
-                  <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                  <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                   <span className="text-[15px] text-[#c4c4c8]">Leave Platform</span>
                 </div>
               </div>
@@ -518,19 +520,19 @@ export default function YoutubeReimaginedPage() {
             </div>
 
             {/* Proposed Journey */}
-            <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-8 flex flex-col items-center text-center shadow-lg min-w-[280px]">
-              <h4 className="text-[14px] font-bold text-white mb-6">Proposed Journey</h4>
+            <div className="bg-white/[0.02] border border-white/5 rounded-[18px] p-8 flex flex-col items-center text-center shadow-lg min-w-[280px]">
+              <h4 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white mb-6">Proposed Journey</h4>
               <div className="flex flex-col items-center gap-3">
                 <span className="text-[15px] text-[#c4c4c8]">Search</span>
-                <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                 <span className="text-[15px] text-[#c4c4c8]">Watch</span>
-                <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                 <span className="text-[15px] text-[#c4c4c8]">Discover</span>
-                <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                 <span className="text-[15px] text-[#c4c4c8]">Join Creator<br />Conversation</span>
-                <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                 <span className="text-[15px] text-[#c4c4c8]">Follow Community</span>
-                <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                 <span className="text-[15px] text-[#c4c4c8]">Return Regularly</span>
               </div>
             </div>
@@ -541,19 +543,19 @@ export default function YoutubeReimaginedPage() {
           <div className="w-full flex flex-col md:flex-row items-center justify-center gap-12 md:gap-20 mt-20 md:mt-32">
 
             {/* Proposed Journey (Left Side) */}
-            <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-8 flex flex-col items-center text-center shadow-lg min-w-[280px]">
-              <h4 className="text-[14px] font-bold text-white mb-6">Proposed Journey</h4>
+            <div className="bg-white/[0.02] border border-white/5 rounded-[18px] p-8 flex flex-col items-center text-center shadow-lg min-w-[280px]">
+              <h4 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white mb-6">Proposed Journey</h4>
               <div className="flex flex-col items-center gap-3">
                 <span className="text-[15px] text-[#c4c4c8]">Search</span>
-                <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                 <span className="text-[15px] text-[#c4c4c8]">Watch</span>
-                <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                 <span className="text-[15px] text-[#c4c4c8]">Discover</span>
-                <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                 <span className="text-[15px] text-[#c4c4c8]">Join Creator<br />Conversation</span>
-                <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                 <span className="text-[15px] text-[#c4c4c8]">Follow Community</span>
-                <span className="text-[#f87171]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
+                <span className="text-[#e3dac9]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span>
                 <span className="text-[15px] text-[#c4c4c8]">Return Regularly</span>
               </div>
             </div>
@@ -582,8 +584,8 @@ export default function YoutubeReimaginedPage() {
                 { title: 'Follow Community :', desc: 'Community-focused features help users stay connected with creators and ongoing discussions.' },
                 { title: 'Return Regularly :', desc: 'Improved discovery and engagement encourage long-term retention and repeat visits.' },
               ].map((item, i) => (
-                <p key={i} className="text-[13px] md:text-[14px] text-[#c4c4c8] leading-relaxed">
-                  <span className="font-bold text-[#f87171] mr-1.5">{item.title}</span>
+                <p key={i} className="text-[13px] md:text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
+                  <span className="font-bold text-[#e3dac9] mr-1.5">{item.title}</span>
                   {item.desc}
                 </p>
               ))}
@@ -595,28 +597,28 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* Ã¢â€â‚¬Ã¢â€â‚¬ 03 Design Intro Ã¢â€â‚¬Ã¢â€â‚¬ */}
-      <section id="design" className="py-16 md:py-24 border-t border-white/5">
+      <section id="design" className="py-24 border-t border-white/5">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
           <div className="mb-12">
             <div className="h-[1px] w-full bg-white/10 mb-5" />
-            <h2 className="text-white font-bold text-3xl mb-5">
-              <span className="text-[#f87171]">03</span> Design
+            <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+              <span className="text-[#e3dac9]">03</span> Design
             </h2>
             <div className="h-[1px] w-full bg-white/10" />
           </div>
 
           {/* Text Block */}
           <div className="flex flex-col gap-10 max-w-[850px]">
-            <p className="text-[13px] md:text-[14px] text-[#c4c4c8] leading-relaxed">
+            <p className="text-[13px] md:text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
               Using insights gathered during research, I redesigned key touchpoints across discovery, communication, and community engagement.
             </p>
 
             {/* Low-Fidelity Wireframes */}
             <div className="flex flex-col gap-2">
-              <h4 className="text-[14px] font-bold text-white">Low-Fidelity Wireframes</h4>
-              <p className="text-[13px] md:text-[14px] text-[#c4c4c8] leading-relaxed">
+              <h4 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white">Low-Fidelity Wireframes</h4>
+              <p className="text-[13px] md:text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
                 Before detailing high-fidelity components, I constructed low-fidelity wireframes to visualize structural changes. This allowed me to map user options, refine the comments display flow, and optimize search filter placement.
               </p>
             </div>
@@ -630,8 +632,8 @@ export default function YoutubeReimaginedPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <h4 className="text-[14px] font-bold text-white">Search Experience Redesign</h4>
-              <p className="text-[13px] md:text-[14px] text-[#c4c4c8] leading-relaxed">
+              <h4 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white">Search Experience Redesign</h4>
+              <p className="text-[13px] md:text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
                 The original search experience focused primarily on keyword matching. <br className="hidden sm:block" />
                 The redesign introduces smart filters, contextual suggestions, and <br className="hidden sm:block" />
                 category-based discovery to help users find relevant content faster.
@@ -651,8 +653,8 @@ export default function YoutubeReimaginedPage() {
 
           {/* Comment Section Mockup */}
           <div className="mt-20 md:mt-32 w-full max-w-[1100px] mx-auto">
-            <h3 className="text-white font-bold text-[22px] md:text-[28px] mb-2">Comment section</h3>
-            <p className="text-[#c4c4c8] text-[15px] leading-relaxed mb-6 max-w-2xl">
+            <h3 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-white md:text-[28px] mb-2">Comment section</h3>
+            <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] leading-relaxed mb-6 max-w-2xl">
               Redesigned the interaction model for comments to categorize insights, segment feedback, and surface valuable conversations over generic top-level replies.
             </p>
             <div className="w-full flex justify-center">
@@ -666,17 +668,17 @@ export default function YoutubeReimaginedPage() {
 
           {/* Direct Messages Mockup */}
           <div className="mt-20 md:mt-32 w-full max-w-[1100px] mx-auto">
-            <h3 className="text-white font-bold text-[22px] md:text-[28px] mb-2">Direct Messages</h3>
-            <p className="text-[#c4c4c8] text-[15px] leading-relaxed mb-10 max-w-2xl">
+            <h3 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-white md:text-[28px] mb-2">Direct Messages</h3>
+            <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] leading-relaxed mb-10 max-w-2xl">
               Users often rely on external platforms to communicate with creators. Direct messaging creates a dedicated channel for meaningful interactions and community building.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[950px] mx-auto w-full">
 
               {/* Panel 1: Messages List */}
-              <div className="bg-white/[0.02] rounded-[24px] border border-white/5 overflow-hidden flex flex-col h-[620px] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+              <div className="bg-white/[0.02] rounded-[18px] border border-white/5 overflow-hidden flex flex-col h-[620px] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                 {/* Header */}
                 <div className="px-6 py-5 flex justify-between items-center border-b border-white/[0.04]">
-                  <h4 className="text-white font-semibold text-[17px]">Direct messages</h4>
+                  <h4 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white">Direct messages</h4>
                   <span className="text-[#a1a1aa] text-[13px] hover:text-white cursor-pointer transition-colors">2 requests &gt;</span>
                 </div>
 
@@ -692,26 +694,26 @@ export default function YoutubeReimaginedPage() {
                 <div className="flex-1 overflow-hidden flex flex-col px-2 py-2 gap-1 pb-4">
 
                   {/* Item: YouTube (Active) */}
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/[0.06] transition-colors cursor-pointer relative mt-1 mb-1 shadow-inner">
-                    <div className="w-[42px] h-[42px] rounded-full bg-[#111111] flex items-center justify-center shrink-0 border border-white/10 shadow-inner">
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-[18px] bg-white/[0.06] transition-colors cursor-pointer relative mt-1 mb-1 shadow-inner">
+                    <div className="w-[42px] h-[42px] rounded-full bg-[#111111] flex items-center justify-center shrink-0 border border-white/5 shadow-inner">
                       {/* generic red play icon */}
                       <div className="w-5 h-4 bg-red-600 rounded-[4px] relative flex items-center justify-center shadow-lg"><div className="w-0 h-0 border-t-[4px] border-t-transparent border-l-[6px] border-l-white border-b-[4px] border-b-transparent ml-0.5"></div></div>
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between items-baseline mb-0.5">
                         <h5 className="text-white font-medium text-[14px] truncate">Youtube</h5>
-                        <span className="text-[#f87171] text-[12px] truncate ml-2">4h ago</span>
+                        <span className="text-[#e3dac9] text-[12px] truncate ml-2">4h ago</span>
                       </div>
                       <div className="flex justify-between items-center mt-0.5">
                         <p className="text-[#d4d4d8] text-[13px] truncate font-medium">Send the Figma. The team wants this.</p>
-                        <div className="w-2 h-2 rounded-full bg-[#f87171] shrink-0 ml-2 shadow-[0_0_8px_rgba(248,113,113,0.8)]"></div>
+                        <div className="w-2 h-2 rounded-full bg-[#e3dac9] shrink-0 ml-2 shadow-[0_0_8px_rgba(248,113,113,0.8)]"></div>
                       </div>
                     </div>
                   </div>
 
                   {/* Item: Aria Tanaka */}
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/[0.03] transition-colors cursor-pointer group">
-                    <div className="w-[42px] h-[42px] rounded-full bg-blue-900/60 flex items-center justify-center shrink-0 border border-white/10">
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-[18px] hover:bg-white/[0.03] transition-colors cursor-pointer group">
+                    <div className="w-[42px] h-[42px] rounded-full bg-blue-900/60 flex items-center justify-center shrink-0 border border-white/5">
                       <span className="text-blue-100 font-semibold text-[15px]">A</span>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -724,8 +726,8 @@ export default function YoutubeReimaginedPage() {
                   </div>
 
                   {/* Item: Vikram Rao */}
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/[0.03] transition-colors cursor-pointer group">
-                    <div className="w-[42px] h-[42px] rounded-full bg-orange-900/60 flex items-center justify-center shrink-0 border border-white/10">
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-[18px] hover:bg-white/[0.03] transition-colors cursor-pointer group">
+                    <div className="w-[42px] h-[42px] rounded-full bg-orange-900/60 flex items-center justify-center shrink-0 border border-white/5">
                       <span className="text-orange-100 font-semibold text-[15px]">V</span>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -738,8 +740,8 @@ export default function YoutubeReimaginedPage() {
                   </div>
 
                   {/* Item: Vikram */}
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/[0.03] transition-colors cursor-pointer group">
-                    <div className="w-[42px] h-[42px] rounded-full bg-[#1e293b] flex items-center justify-center shrink-0 overflow-hidden border border-white/10">
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-[18px] hover:bg-white/[0.03] transition-colors cursor-pointer group">
+                    <div className="w-[42px] h-[42px] rounded-full bg-[#1e293b] flex items-center justify-center shrink-0 overflow-hidden border border-white/5">
                       <span className="text-white font-serif font-bold text-lg">V</span>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -752,8 +754,8 @@ export default function YoutubeReimaginedPage() {
                   </div>
 
                   {/* Item: Ethan */}
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/[0.03] transition-colors cursor-pointer">
-                    <div className="w-[42px] h-[42px] rounded-full bg-emerald-900 flex items-center justify-center shrink-0 overflow-hidden border border-white/10">
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-[18px] hover:bg-white/[0.03] transition-colors cursor-pointer">
+                    <div className="w-[42px] h-[42px] rounded-full bg-emerald-900 flex items-center justify-center shrink-0 overflow-hidden border border-white/5">
                       <span className="text-white text-[13px] font-bold">E</span>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -766,8 +768,8 @@ export default function YoutubeReimaginedPage() {
                   </div>
 
                   {/* Item: Maya */}
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/[0.03] transition-colors cursor-pointer">
-                    <div className="w-[42px] h-[42px] rounded-full bg-amber-900 flex items-center justify-center shrink-0 overflow-hidden border border-white/10">
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-[18px] hover:bg-white/[0.03] transition-colors cursor-pointer">
+                    <div className="w-[42px] h-[42px] rounded-full bg-amber-900 flex items-center justify-center shrink-0 overflow-hidden border border-white/5">
                       <span className="text-white text-[13px] font-bold">M</span>
                     </div>
                     <div className="flex-1 min-w-0">
@@ -784,13 +786,13 @@ export default function YoutubeReimaginedPage() {
 
 
               {/* Panel 2: Chat View */}
-              <div className="bg-white/[0.02] rounded-[24px] border border-white/5 overflow-hidden flex flex-col h-[620px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative">
+              <div className="bg-white/[0.02] rounded-[18px] border border-white/5 overflow-hidden flex flex-col h-[620px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative">
 
                 {/* Header */}
                 <div className="px-5 py-4 flex justify-between items-center bg-white/[0.02] border-b border-white/[0.04] relative z-10 shrink-0 border border-white/5">
                   <div className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#a1a1aa]"><path d="m15 18-6-6 6-6" /></svg>
-                    <h4 className="text-white font-semibold text-[17px]">Youtube</h4>
+                    <h4 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white">Youtube</h4>
                   </div>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-[#a1a1aa] cursor-pointer hover:text-white transition-colors"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
                 </div>
@@ -801,9 +803,9 @@ export default function YoutubeReimaginedPage() {
                   <SimulatedLiveMessage
                     delayIndex={0}
                     isMe={true}
-                    avatarElement={<div className="w-8 h-8 rounded-full bg-gray-200 shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><img src="/about_third.avif" className="w-full h-full object-cover" alt="Me" /></div>}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-gray-200 shrink-0 border border-white/5 flex items-center justify-center overflow-hidden self-end shadow-sm"><img src="/about_third.avif" className="w-full h-full object-cover" alt="Me" /></div>}
                   >
-                    <div className="bg-gradient-to-tr from-indigo-500 to-purple-600 text-white text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tr-[4px] shadow-sm">
+                    <div className="bg-gradient-to-tr from-indigo-500 to-purple-600 text-white text-[13.5px] px-4 py-2.5 rounded-[18px] rounded-tr-[4px] shadow-sm">
                       Hey YouTube 👋
                     </div>
                   </SimulatedLiveMessage>
@@ -812,9 +814,9 @@ export default function YoutubeReimaginedPage() {
                   <SimulatedLiveMessage
                     delayIndex={1}
                     isMe={false}
-                    avatarElement={<div className="w-8 h-8 rounded-full bg-[#111111] shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><div className="w-3.5 h-3 bg-red-600 rounded-[2px] relative flex items-center justify-center"><div className="w-0 h-0 border-t-[2px] border-t-transparent border-l-[3px] border-l-white border-b-[2px] border-b-transparent ml-0.5"></div></div></div>}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-[#111111] shrink-0 border border-white/5 flex items-center justify-center overflow-hidden self-end shadow-sm"><div className="w-3.5 h-3 bg-red-600 rounded-[2px] relative flex items-center justify-center"><div className="w-0 h-0 border-t-[2px] border-t-transparent border-l-[3px] border-l-white border-b-[2px] border-b-transparent ml-0.5"></div></div></div>}
                   >
-                    <div className="bg-white/[0.08] text-[#f4f4f5] text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tl-[4px] shadow-sm flex items-center gap-1.5 leading-relaxed">
+                    <div className="bg-white/[0.08] text-[#f4f4f5] text-[13.5px] px-4 py-2.5 rounded-[18px] rounded-tl-[4px] shadow-sm flex items-center gap-1.5 leading-relaxed">
                       Saw your redesign concept. This is impressive. <span className="text-green-500 ml-1">✅</span>
                     </div>
                   </SimulatedLiveMessage>
@@ -823,9 +825,9 @@ export default function YoutubeReimaginedPage() {
                   <SimulatedLiveMessage
                     delayIndex={2}
                     isMe={true}
-                    avatarElement={<div className="w-8 h-8 rounded-full bg-gray-200 shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><img src="/about_third.avif" className="w-full h-full object-cover" alt="Me" /></div>}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-gray-200 shrink-0 border border-white/5 flex items-center justify-center overflow-hidden self-end shadow-sm"><img src="/about_third.avif" className="w-full h-full object-cover" alt="Me" /></div>}
                   >
-                    <div className="bg-gradient-to-tr from-indigo-500 to-purple-600 text-white text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tr-[4px] shadow-sm">
+                    <div className="bg-gradient-to-tr from-indigo-500 to-purple-600 text-white text-[13.5px] px-4 py-2.5 rounded-[18px] rounded-tr-[4px] shadow-sm">
                       I reworked the watch page and comments.
                     </div>
                   </SimulatedLiveMessage>
@@ -834,9 +836,9 @@ export default function YoutubeReimaginedPage() {
                   <SimulatedLiveMessage
                     delayIndex={3}
                     isMe={false}
-                    avatarElement={<div className="w-8 h-8 rounded-full bg-[#111111] shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><div className="w-3.5 h-3 bg-red-600 rounded-[2px] relative flex items-center justify-center"><div className="w-0 h-0 border-t-[2px] border-t-transparent border-l-[3px] border-l-white border-b-[2px] border-b-transparent ml-0.5"></div></div></div>}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-[#111111] shrink-0 border border-white/5 flex items-center justify-center overflow-hidden self-end shadow-sm"><div className="w-3.5 h-3 bg-red-600 rounded-[2px] relative flex items-center justify-center"><div className="w-0 h-0 border-t-[2px] border-t-transparent border-l-[3px] border-l-white border-b-[2px] border-b-transparent ml-0.5"></div></div></div>}
                   >
-                    <div className="bg-white/[0.08] text-[#f4f4f5] text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tl-[4px] shadow-sm leading-relaxed">
+                    <div className="bg-white/[0.08] text-[#f4f4f5] text-[13.5px] px-4 py-2.5 rounded-[18px] rounded-tl-[4px] shadow-sm leading-relaxed">
                       The sorting feature is actually smart.
                     </div>
                   </SimulatedLiveMessage>
@@ -845,9 +847,9 @@ export default function YoutubeReimaginedPage() {
                   <SimulatedLiveMessage
                     delayIndex={4}
                     isMe={true}
-                    avatarElement={<div className="w-8 h-8 rounded-full bg-gray-200 shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><img src="/about_third.avif" className="w-full h-full object-cover" alt="Me" /></div>}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-gray-200 shrink-0 border border-white/5 flex items-center justify-center overflow-hidden self-end shadow-sm"><img src="/about_third.avif" className="w-full h-full object-cover" alt="Me" /></div>}
                   >
-                    <div className="bg-gradient-to-tr from-indigo-500 to-purple-600 text-white text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tr-[4px] shadow-sm">
+                    <div className="bg-gradient-to-tr from-indigo-500 to-purple-600 text-white text-[13.5px] px-4 py-2.5 rounded-[18px] rounded-tr-[4px] shadow-sm">
                       Wait till you see the player interactions 👀
                     </div>
                   </SimulatedLiveMessage>
@@ -856,9 +858,9 @@ export default function YoutubeReimaginedPage() {
                   <SimulatedLiveMessage
                     delayIndex={5}
                     isMe={false}
-                    avatarElement={<div className="w-8 h-8 rounded-full bg-[#111111] shrink-0 border border-white/10 flex items-center justify-center overflow-hidden self-end shadow-sm"><div className="w-3.5 h-3 bg-red-600 rounded-[2px] relative flex items-center justify-center"><div className="w-0 h-0 border-t-[2px] border-t-transparent border-l-[3px] border-l-white border-b-[2px] border-b-transparent ml-0.5"></div></div></div>}
+                    avatarElement={<div className="w-8 h-8 rounded-full bg-[#111111] shrink-0 border border-white/5 flex items-center justify-center overflow-hidden self-end shadow-sm"><div className="w-3.5 h-3 bg-red-600 rounded-[2px] relative flex items-center justify-center"><div className="w-0 h-0 border-t-[2px] border-t-transparent border-l-[3px] border-l-white border-b-[2px] border-b-transparent ml-0.5"></div></div></div>}
                   >
-                    <div className="bg-white/[0.08] text-[#f4f4f5] text-[13.5px] px-4 py-2.5 rounded-[20px] rounded-tl-[4px] shadow-sm leading-relaxed">
+                    <div className="bg-white/[0.08] text-[#f4f4f5] text-[13.5px] px-4 py-2.5 rounded-[18px] rounded-tl-[4px] shadow-sm leading-relaxed">
                       Send the Figma. The team wants this.
                     </div>
                   </SimulatedLiveMessage>
@@ -888,33 +890,33 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* ── 04 Usability Testing ── */}
-      <section id="testing" className="py-16 md:py-24 border-t border-white/5">
+      <section id="testing" className="py-24 border-t border-white/5">
         <div className="container max-w-[1200px]">
 
           {/* Header */}
           <div className="mb-12">
             <div className="h-[1px] w-full bg-white/10 mb-5" />
-            <h2 className="text-white font-bold text-3xl mb-5">
-              <span className="text-[#f87171]">04</span> Usability Testing
+            <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+              <span className="text-[#e3dac9]">04</span> Usability Testing
             </h2>
             <div className="h-[1px] w-full bg-white/10" />
           </div>
 
-          <p className="text-[14px] text-[#c4c4c8] leading-relaxed mb-10 max-w-[850px]">
+          <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] mb-10 max-w-[850px]">
             Usability testing was conducted with 8 participants to evaluate key tasks across navigation, content discovery, comments, and direct messaging.
           </p>
 
           {/* Testing Process Details */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div className="bg-white/[0.02] border border-white/5 rounded-xl p-6 flex flex-col gap-3">
-              <h4 className="text-[12px] font-bold text-[#f87171] uppercase tracking-wider">01. Participants</h4>
-              <p className="text-[13px] text-[#a1a1aa] leading-relaxed">
+              <h4 className="text-[12px] uppercase tracking-[-0.12px] font-[600] leading-[1.0] text-[#c8ba9d]">01. Participants</h4>
+              <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px] leading-relaxed">
                 8 active digital video platform users with diverse backgrounds and varied screen size preferences.
               </p>
             </div>
             <div className="bg-white/[0.02] border border-white/5 rounded-xl p-6 flex flex-col gap-3">
-              <h4 className="text-[12px] font-bold text-[#f87171] uppercase tracking-wider">02. Assigned Tasks</h4>
-              <ul className="text-[13px] text-[#a1a1aa] list-disc pl-4 space-y-1">
+              <h4 className="text-[12px] uppercase tracking-[-0.12px] font-[600] leading-[1.0] text-[#c8ba9d]">02. Assigned Tasks</h4>
+              <ul className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px] list-disc pl-4 space-y-1">
                 <li>Search for specific video tags using layout filters.</li>
                 <li>Collapse/expand sidebar navigation options.</li>
                 <li>Locate and reply to a specific nested comment.</li>
@@ -922,8 +924,8 @@ export default function YoutubeReimaginedPage() {
               </ul>
             </div>
             <div className="bg-white/[0.02] border border-white/5 rounded-xl p-6 flex flex-col gap-3">
-              <h4 className="text-[12px] font-bold text-[#f87171] uppercase tracking-wider">03. Key Observations</h4>
-              <p className="text-[13px] text-[#a1a1aa] leading-relaxed">
+              <h4 className="text-[12px] uppercase tracking-[-0.12px] font-[600] leading-[1.0] text-[#c8ba9d]">03. Key Observations</h4>
+              <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px] leading-relaxed">
                 Users struggled with collapsed menu clarity, preferred explicit categorizations in comment feeds, and valued clear status confirmations on message dispatches.
               </p>
             </div>
@@ -932,9 +934,9 @@ export default function YoutubeReimaginedPage() {
 
           {/* Test 01 */}
           <div className="mb-20">
-            <h4 className="text-[14px] font-bold text-[#f87171] uppercase tracking-wider mb-2">Test 01</h4>
-            <h3 className="text-white font-bold text-[18px] mb-4">Comment sorting</h3>
-            <p className="text-[#a1a1aa] text-[14px] leading-relaxed mb-8 max-w-3xl">
+            <h4 className="text-[12px] uppercase tracking-[-0.12px] font-[600] leading-[1.0] text-[#c8ba9d] mb-4 mb-2">Test 01</h4>
+            <h3 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-white mb-4">Comment sorting</h3>
+            <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px] mb-8 max-w-3xl">
               We tested two variations of comment sorting interfaces to determine which layout best highlighted insightful conversations rather than just the most-liked top comments. Evaluated usability, clarity, and the amount of meaningful engagement each variation fostered.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -945,9 +947,9 @@ export default function YoutubeReimaginedPage() {
 
           {/* Test 02 */}
           <div className="mb-20">
-            <h4 className="text-[14px] font-bold text-[#f87171] uppercase tracking-wider mb-2">Test 02</h4>
-            <h3 className="text-white font-bold text-[18px] mb-4">Sidebar navigation</h3>
-            <p className="text-[#a1a1aa] text-[14px] leading-relaxed mb-8 max-w-3xl">
+            <h4 className="text-[12px] uppercase tracking-[-0.12px] font-[600] leading-[1.0] text-[#c8ba9d] mb-4 mb-2">Test 02</h4>
+            <h3 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-white mb-4">Sidebar navigation</h3>
+            <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px] mb-8 max-w-3xl">
               We compared two collapsing sidebar navigation models to optimize screen real estate while retaining quick access to subscriptions and playlists. The final design significantly reduced visual clutter without negatively impacting navigation speed.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -957,7 +959,7 @@ export default function YoutubeReimaginedPage() {
           </div>
           {/* Key Usability Findings */}
           <div className="mt-20">
-            <h3 className="text-white font-bold text-[20px] mb-8">Key Usability Findings</h3>
+            <h3 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-white mb-8">Key Usability Findings</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
                 {
@@ -986,17 +988,17 @@ export default function YoutubeReimaginedPage() {
                 }
               ].map((item, idx) => (
                 <div key={idx} className="bg-white/[0.02] border border-white/5 rounded-xl p-6 flex flex-col gap-4 relative overflow-hidden">
-                  <div className="absolute top-0 left-0 w-[3px] h-full bg-[#f87171]" />
+                  <div className="absolute top-0 left-0 w-[3px] h-full bg-[#e3dac9]" />
                   <div className="flex flex-col gap-1">
-                    <span className="text-[10px] uppercase tracking-wider text-red-500 font-bold">Problem</span>
-                    <h5 className="text-[15px] text-white font-semibold">{item.problem}</h5>
-                    <p className="text-[13px] text-[#a1a1aa] leading-relaxed mt-1">{item.descProblem}</p>
+                    <span className="text-[12px] uppercase tracking-[-0.12px] font-[600] leading-[1.0] text-[#c8ba9d]">Problem</span>
+                    <h5 className="text-[14px] font-[600] leading-[1.29] tracking-[-0.224px] text-white">{item.problem}</h5>
+                    <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px] leading-relaxed mt-1">{item.descProblem}</p>
                   </div>
                   <div className="h-[1px] w-full bg-white/5" />
                   <div className="flex flex-col gap-1">
-                    <span className="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Design Change</span>
-                    <h5 className="text-[15px] text-white font-semibold">{item.change}</h5>
-                    <p className="text-[13px] text-[#a1a1aa] leading-relaxed mt-1">{item.descChange}</p>
+                    <span className="text-[12px] uppercase tracking-[-0.12px] font-[600] leading-[1.0] text-emerald-400">Design Change</span>
+                    <h5 className="text-[14px] font-[600] leading-[1.29] tracking-[-0.224px] text-white">{item.change}</h5>
+                    <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px] leading-relaxed mt-1">{item.descChange}</p>
                   </div>
                 </div>
               ))}
@@ -1007,14 +1009,14 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* ── 05 Final Design ── */}
-      <section id="final-ui" className="py-16 md:py-24 border-t border-white/5 ">
+      <section id="final-ui" className="py-24 border-t border-white/5 ">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
           <div className="mb-12">
             <div className="h-[1px] w-full bg-white/10 mb-5" />
-            <h2 className="text-white font-bold text-3xl mb-5">
-              <span className="text-[#f87171]">05</span> Final Design
+            <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+              <span className="text-[#e3dac9]">05</span> Final Design
             </h2>
             <div className="h-[1px] w-full bg-white/10" />
           </div>
@@ -1035,7 +1037,7 @@ export default function YoutubeReimaginedPage() {
                 transformStyle: "preserve-3d",
                 transformOrigin: "bottom center"
               }}
-              className="w-full max-w-[1200px] rounded-[16px] md:rounded-[24px] overflow-hidden border border-white/10 relative bg-[#0a0a0c] flex items-center justify-center will-change-transform"
+              className="w-full max-w-[1200px] rounded-[18px] md:rounded-[18px] overflow-hidden border border-white/5 relative bg-[#0a0a0c] flex items-center justify-center will-change-transform"
             >
               {/* Shimmer Loading Skeleton */}
               <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#0a0a0c] via-[#1a1a1f] to-[#0a0a0c] bg-[length:200%_100%] animate-pulse" />
@@ -1064,7 +1066,7 @@ export default function YoutubeReimaginedPage() {
               href="https://www.figma.com/proto/nIbNXrch7OPMOGdjTsreAh/Youtube-Redesign?node-id=252-5560&viewport=-381%2C-155%2C0.35&t=O5d1ZlNddoMyUPtH-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=252%3A5560&page-id=1%3A2"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[15px] font-medium px-8 py-3.5 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors"
+              className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-[14px] text-white font-[600] leading-[1.29] tracking-[-0.224px] px-8 py-3.5 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors"
             >
               <span>View Prototype</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-80">
@@ -1078,20 +1080,20 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* ── 06 Validation & Impact ── */}
-      <section id="success" className="py-16 md:py-24 border-t border-white/5">
+      <section id="success" className="py-24 border-t border-white/5">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
           <div className="mb-12">
             <div className="h-[1px] w-full bg-white/10 mb-5" />
-            <h2 className="text-white font-bold text-3xl mb-5">
-              <span className="text-[#f87171]">06</span> Validation & Impact
+            <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+              <span className="text-[#e3dac9]">06</span> Validation & Impact
             </h2>
             <div className="h-[1px] w-full bg-white/10" />
           </div>
 
           <div className="mb-12 max-w-[700px]">
-            <p className="text-[14px] text-[#c4c4c8] leading-relaxed">
+            <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
               Usability testing with 8 participants across 5 key tasks showed improvements in task efficiency and perceived usability. Across 40 task attempts per version, overall task success increased from 75% to 90%, while average completion time decreased from 45 to 32 seconds. Participants also made fewer errors, and the redesigned experience achieved a SUS score of 81/100.
             </p>
           </div>
@@ -1099,30 +1101,30 @@ export default function YoutubeReimaginedPage() {
           {/* Large Metric Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
             <div className="bg-white/[0.02] border border-white/5 rounded-xl p-8 flex flex-col justify-between items-center text-center shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-red-500 to-orange-500" />
+              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#e3dac9] to-[#c8ba9d]" />
               <span className="text-4xl font-extrabold text-white tracking-tight">90%</span>
-              <span className="text-[13px] md:text-[14px] text-white font-semibold mt-3 uppercase tracking-wider">TASK SUCCESS RATE</span>
+              <span className="text-[#cccccc] text-[12px] uppercase tracking-[-0.12px] font-[600] leading-[1.0] mt-3 uppercase tracking-wider">TASK SUCCESS RATE</span>
               <span className="text-[11px] text-emerald-400 font-medium tracking-wide mt-2">+15 percentage points</span>
             </div>
 
             <div className="bg-white/[0.02] border border-white/5 rounded-xl p-8 flex flex-col justify-between items-center text-center shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-red-500 to-orange-500" />
+              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#e3dac9] to-[#c8ba9d]" />
               <span className="text-4xl font-extrabold text-white tracking-tight">32 SEC</span>
-              <span className="text-[13px] md:text-[14px] text-[#e4e4e7] font-semibold mt-3 uppercase tracking-wider">AVG. COMPLETION TIME</span>
+              <span className="text-[#cccccc] text-[12px] uppercase tracking-[-0.12px] font-[600] leading-[1.0] mt-3 uppercase tracking-wider">AVG. COMPLETION TIME</span>
               <span className="text-[11px] text-emerald-400 font-medium tracking-wide mt-2">29% faster</span>
             </div>
 
             <div className="bg-white/[0.02] border border-white/5 rounded-xl p-8 flex flex-col justify-between items-center text-center shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-red-500 to-orange-500" />
+              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#e3dac9] to-[#c8ba9d]" />
               <span className="text-4xl font-extrabold text-white tracking-tight">81/100</span>
-              <span className="text-[13px] md:text-[14px] text-white font-semibold mt-3 uppercase tracking-wider">SUS SCORE</span>
+              <span className="text-[#cccccc] text-[12px] uppercase tracking-[-0.12px] font-[600] leading-[1.0] mt-3 uppercase tracking-wider">SUS SCORE</span>
               <span className="text-[11px] text-emerald-400 font-medium tracking-wide mt-2">+13 points</span>
             </div>
           </div>
 
           {/* Before vs After comparison bars */}
           <div className="mb-16">
-            <h3 className="text-white font-bold text-[18px] mb-8">Before vs. After Comparison</h3>
+            <h3 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-white mb-8">Before vs. After Comparison</h3>
             <div className="flex flex-col gap-4">
               {[
                 { label: 'Overall Task Success Rate', before: 75, target: 90, format: (val) => `${val}%`, maxVal: 100 },
@@ -1139,17 +1141,17 @@ export default function YoutubeReimaginedPage() {
                   <div key={idx} className="bg-white/[0.02] border border-white/5 rounded-xl p-4 md:p-6 flex flex-col md:grid md:grid-cols-12 md:items-center gap-4">
                     {/* Label */}
                     <div className="md:col-span-4 flex flex-col justify-start">
-                      <h5 className="text-[14px] font-bold text-white">{item.label}</h5>
+                      <h5 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white">{item.label}</h5>
                     </div>
 
                     {/* Before */}
                     <div className="md:col-span-4 flex flex-col gap-1.5">
                       <div className="flex justify-between items-center text-[10px] text-[#a1a1aa] uppercase tracking-wider">
                         <span>Baseline</span>
-                        <span className="font-semibold text-[#ef4444]">{item.format(item.before)}</span>
+                        <span className="font-semibold text-[#c8ba9d]">{item.format(item.before)}</span>
                       </div>
                       <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                        <div className="h-full bg-red-500/40 rounded-full" style={{ width: `${beforePercent}%` }} />
+                        <div className="h-full bg-[#c8ba9d]/60 rounded-full" style={{ width: `${beforePercent}%` }} />
                       </div>
                     </div>
 
@@ -1176,7 +1178,7 @@ export default function YoutubeReimaginedPage() {
 
           {/* Design Decisions & Impact Subsection */}
           <div className="mt-16">
-            <h3 className="text-white font-bold text-[18px] mb-8">Design Decisions & Impact</h3>
+            <h3 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-white mb-8">Design Decisions & Impact</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
                 {
@@ -1200,13 +1202,13 @@ export default function YoutubeReimaginedPage() {
                   desc: "Integrating a native message overlay client eliminates third-party sharing detours, driving DM workflow success rate to 87.5%."
                 }
               ].map((item, idx) => (
-                <div key={idx} className="bg-white/[0.02] border border-white/5 border-l-2 border-l-[#f87171] rounded-xl p-6 flex flex-col gap-2">
-                  <h4 className="text-white font-bold text-[15px]">{item.design}</h4>
+                <div key={idx} className="bg-white/[0.02] border border-white/5 border-l-2 border-l-[#e3dac9] rounded-xl p-6 flex flex-col gap-2">
+                  <h4 className="text-[17px] font-[600] leading-[1.24] tracking-[-0.374px] text-white">{item.design}</h4>
                   <div className="flex items-center gap-1.5 my-1">
                     <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Impact:</span>
                     <span className="text-[12px] text-emerald-400/90 font-medium">{item.impact}</span>
                   </div>
-                  <p className="text-[#a1a1aa] text-[13px] leading-relaxed">{item.desc}</p>
+                  <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px]">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -1216,26 +1218,26 @@ export default function YoutubeReimaginedPage() {
       </section>
 
       {/* ── 07 Next steps ── */}
-      <section id="next-steps" className="py-16 md:py-24 border-t border-white/5 ">
+      <section id="next-steps" className="py-24 border-t border-white/5 ">
         <div className="container max-w-[1000px]">
 
           {/* Header */}
           <div className="mb-12">
             <div className="h-[1px] w-full bg-white/10 mb-5" />
-            <h2 className="text-white font-bold text-3xl mb-5">
-              <span className="text-[#f87171]">07</span> Next steps
+            <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+              <span className="text-[#e3dac9]">07</span> Next steps
             </h2>
             <div className="h-[1px] w-full bg-white/10" />
           </div>
 
           <div className="flex flex-col gap-8 max-w-[850px] mx-auto md:mx-0 md:ml-12">
-            <p className="text-[15px] md:text-[16px] text-[#d4d4d8] leading-relaxed">
+            <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
               This redesign focused on improving content discovery, creator engagement, community interaction, and navigation efficiency while keeping YouTube familiar to existing users. Features such as AI-powered search, creator messaging, enhanced comments, and improved channel experiences create a stronger foundation for meaningful user engagement.
             </p>
-            <p className="text-[15px] md:text-[16px] text-[#d4d4d8] leading-relaxed">
+            <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
               There are still exciting opportunities to explore, including <strong className="text-white">AI video summaries, creator communities, smart playlists,</strong> and advanced recommendation controls. These features could further improve personalization and strengthen the connection between creators and their audiences.
             </p>
-            <p className="text-[15px] md:text-[16px] text-[#d4d4d8] leading-relaxed">
+            <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
               The biggest lesson from this project was learning how to prioritize impactful solutions over endless feature ideas. Rather than redesigning everything at once, I focused on solving the most important user problems first and building a scalable foundation for future improvements.
             </p>
           </div>
@@ -1246,18 +1248,18 @@ export default function YoutubeReimaginedPage() {
       {/* ── Up Next Navigation Footer ── */}
       <section className="py-24 border-t border-white/5">
         <div className="container max-w-[1000px] flex flex-col items-center justify-center text-center gap-6">
-          <span className="text-[11px] uppercase tracking-[0.25em] text-orange-400 font-bold">
+          <span className="text-[11px] uppercase tracking-[0.25em] text-[#c8ba9d] font-bold">
             Up Next
           </span>
           <Link
             to="/projects/finance-dashboard"
-            className="group flex flex-col items-center gap-6 text-white hover:text-orange-400 transition-colors relative"
+            className="group flex flex-col items-center gap-6 text-white hover:text-[#c8ba9d] transition-colors relative"
           >
-            <h2 className="text-[2rem] md:text-[3.5rem] font-bold tracking-tight uppercase relative z-10 transition-colors group-hover:text-orange-400">
+            <h2 className="text-[2rem] md:text-[3.5rem] font-bold tracking-tight uppercase relative z-10 transition-colors group-hover:text-[#c8ba9d]">
               Flowpay Dashboard
             </h2>
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-20 bg-orange-500/0 group-hover:bg-orange-500/10 blur-[60px] transition-all duration-500 rounded-full" />
-            <div className="flex items-center gap-2 text-[12px] uppercase tracking-widest font-bold text-[#71717a] group-hover:text-orange-400 transition-colors relative z-10">
+            <div className="flex items-center gap-2 text-[12px] uppercase tracking-widest font-bold text-[#71717a] group-hover:text-[#c8ba9d] transition-colors relative z-10">
               View Case Study <RiArrowRightLine className="group-hover:translate-x-2 transition-transform duration-300" />
             </div>
           </Link>

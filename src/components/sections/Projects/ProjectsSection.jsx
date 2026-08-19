@@ -237,7 +237,7 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
   return (
     <div
       className="relative z-10 w-full flex items-center justify-center p-4"
-      style={{ perspective: 1200 }}
+      style={isImageOnly ? { perspective: 1200 } : {}}
     >
       <motion.div
         ref={ref}

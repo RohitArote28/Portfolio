@@ -46,7 +46,7 @@ CRITICAL RULES:
 
         // 3. Force safe constraints (never trust the client for model or max_tokens)
         const securePayload = {
-            model: "llama-3.1-8b-instant",
+            model: "groq/compound-mini",
             temperature: 0.6,
             max_tokens: 300,
             messages: [

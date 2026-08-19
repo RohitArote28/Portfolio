@@ -126,7 +126,7 @@ export default function ChatWidget({ isOpen, onClose }) {
             let res;
 
             const reqBody = {
-                model: "llama-3.1-8b-instant",
+                model: "groq/compound-mini",
                 messages: [
                     { role: "system", content: getSystemPrompt() },
                     ...newMessages

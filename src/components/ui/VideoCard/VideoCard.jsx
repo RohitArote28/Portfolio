@@ -34,16 +34,16 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
   return (
     <div
       className={`
-        group relative overflow-hidden rounded-2xl border border-white/5
+        group relative rounded-2xl border border-white/5
         ${className}
       `}
     >
       {/* Aspect ratio container */}
-      <div ref={containerRef} className="relative w-full bg-background-default flex items-center justify-center aspect-video">
+      <div ref={containerRef} className="relative w-full bg-background-default flex items-center justify-center aspect-video rounded-2xl">
 
         {/* Shimmer Loading Skeleton */}
         {!loaded && !error && (
-          <div className="absolute inset-0 z-0 border border-white/5 bg-background-surface animate-pulse" />
+          <div className="absolute inset-0 z-0 border border-white/5 bg-background-surface animate-pulse rounded-2xl" />
         )}
 
         {videoSrc && shouldLoadVideo && !error ? (
@@ -55,12 +55,12 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
               loop
               playsInline
               preload="metadata"
-              width={1600}
-              height={900}
+              disablePictureInPicture
+              controls={false}
               onLoadedMetadata={handleLoaded}
               onCanPlay={handleLoaded}
               onError={handleError}
-              className={`relative w-full h-auto outline-none focus:outline-none rounded-2xl ${isContained
+              className={`relative w-full h-auto pointer-events-none outline-none focus:outline-none rounded-2xl ${isContained
                 ? 'py-[4%] px-0'
                 : 'block'
                 }`}
@@ -84,7 +84,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
           />
         ) : (
           /* Simple gray background placeholder */
-          <div className="absolute inset-0 bg-background-default" />
+          <div className="absolute inset-0 bg-background-default rounded-2xl" />
         )}
 
       </div>
