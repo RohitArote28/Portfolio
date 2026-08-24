@@ -189,12 +189,12 @@ export default function MainLayout({ children }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
-                className="relative mb-3 mr-2 bg-[#13141a]/85 backdrop-blur-xl border border-background-border text-content-primary px-5 py-2.5 rounded-2xl shadow-[0_0_25px_rgba(227,218,201,0.15)] text-[13px] font-medium tracking-tight whitespace-nowrap pointer-events-auto cursor-pointer"
+                className="relative mb-3 mr-2 bg-background-elevated/95 backdrop-blur-xl border border-background-border text-content-primary px-5 py-2.5 rounded-2xl shadow-lg dark:shadow-[0_0_25px_rgba(227,218,201,0.15)] text-[13px] font-medium tracking-tight whitespace-nowrap pointer-events-auto cursor-pointer"
                 onClick={() => setShowGreeting(false)}
               >
                 Ask me about Rohit's design work!
                 {/* Tooltip Tail pointing at the avatar */}
-                <div className="absolute -bottom-[7px] right-[24px] w-[14px] h-[14px] bg-[#13141a] border-b border-r border-background-border rotate-45 z-[-1]" />
+                <div className="absolute -bottom-[7px] right-[24px] w-[14px] h-[14px] bg-background-elevated border-b border-r border-background-border rotate-45 z-[-1]" />
               </motion.div>
             )}
           </AnimatePresence>

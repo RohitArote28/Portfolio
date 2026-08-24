@@ -49,26 +49,16 @@ function InteractivePortrait({ name }) {
           {name}
         </span>
 
-        {/* Sequential Glowing Dashed Underline */}
+        {/* Sequential Dashed Underline */}
         <div className="absolute bottom-[2px] left-0 w-full flex justify-between gap-[3px] z-[60] pointer-events-none">
           {Array.from({ length: 9 }).map((_, i) => (
             <motion.div
               key={i}
-              className="flex-1 rounded-full"
-              style={{ height: "0.5px", backgroundColor: "rgba(255,255,255,0.15)" }}
+              className="flex-1 rounded-full bg-content-primary"
+              style={{ height: "1.5px" }}
               animate={{
-                backgroundColor: [
-                  "rgba(255,255,255,0.15)",
-                  "rgba(255,255,255,1)",
-                  "rgba(227,218,201,1)",
-                  "rgba(255,255,255,0.15)"
-                ],
-                boxShadow: [
-                  "0px 0px 0px rgba(0,0,0,0)",
-                  "0px 0px 5px rgba(255,255,255,0.8)",
-                  "0px 0px 8px rgba(227,218,201,0.8)",
-                  "0px 0px 0px rgba(0,0,0,0)"
-                ]
+                opacity: [0.1, 1, 0.5, 0.1],
+                scaleY: [1, 1.5, 1, 1]
               }}
               transition={{
                 repeat: Infinity,
@@ -122,12 +112,17 @@ function AnimatedHeadline() {
                 <motion.span
                   initial={{ y: 80, opacity: 0, filter: 'blur(8px)' }}
                   animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+                  whileHover={{
+                    filter: 'url(#water-ripple)',
+                    scale: 1.03,
+                    transition: { duration: 0.2 }
+                  }}
                   transition={{
                     delay: 0.1 + lineIdx * 0.08 + wordIdx * 0.02, // Stagger rows, slight stagger words
                     duration: 1.2,
                     ease: "easeOut",
                   }}
-                  className={`inline-block leading-[1.12] will-change-transform ${isGradient
+                  className={`inline-block leading-[1.12] will-change-transform cursor-pointer ${isGradient
                     ? "font-serif italic font-normal tracking-[0.06em] md:tracking-[0.03em] text-accent-primary"
                     : "text-content-primary/95"
                     }`}

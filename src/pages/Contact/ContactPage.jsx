@@ -53,7 +53,7 @@ export default function ContactPage() {
             href={`mailto:${PERSONAL.email}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between p-6 rounded-2xl bg-background-surface border border-background-border hover:border-accent-primary/30 hover:bg-[#18181b] transition-all duration-300 shadow-lg"
+            className="group flex items-center justify-between p-6 rounded-2xl bg-background-surface border border-background-border hover:border-accent-primary/30 hover:bg-content-primary/[0.03] transition-all duration-300 shadow-lg"
           >
             <div className="flex items-center gap-5">
               <div className="w-12 h-12 rounded-full bg-content-primary/5 flex items-center justify-center text-accent-primary group-hover:scale-110 group-hover:bg-accent-primary/10 transition-transform">
@@ -72,7 +72,7 @@ export default function ContactPage() {
             href={PERSONAL.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between p-6 rounded-2xl bg-background-surface border border-background-border hover:border-accent-primary/30 hover:bg-[#18181b] transition-all duration-300 shadow-lg"
+            className="group flex items-center justify-between p-6 rounded-2xl bg-background-surface border border-background-border hover:border-accent-primary/30 hover:bg-content-primary/[0.03] transition-all duration-300 shadow-lg"
           >
             <div className="flex items-center gap-5">
               <div className="w-12 h-12 rounded-full bg-content-primary/5 flex items-center justify-center text-accent-primary group-hover:scale-110 group-hover:bg-accent-primary/10 transition-transform">
@@ -91,7 +91,7 @@ export default function ContactPage() {
             href={PERSONAL.twitter}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between p-6 rounded-2xl bg-background-surface border border-background-border hover:border-accent-primary/30 hover:bg-[#18181b] transition-all duration-300 shadow-lg"
+            className="group flex items-center justify-between p-6 rounded-2xl bg-background-surface border border-background-border hover:border-accent-primary/30 hover:bg-content-primary/[0.03] transition-all duration-300 shadow-lg"
           >
             <div className="flex items-center gap-5">
               <div className="w-12 h-12 rounded-full bg-content-primary/5 flex items-center justify-center text-accent-primary group-hover:scale-110 group-hover:bg-accent-primary/10 transition-transform">
