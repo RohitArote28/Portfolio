@@ -99,11 +99,11 @@ export default function CaseStudyDots({ sections, accentColor = "#e3dac9" }) {
                             >
                                 {/* Tooltip */}
                                 <div className="absolute right-9 top-1/2 -translate-y-1/2 pointer-events-none opacity-0 scale-95 translate-x-2 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-250 ease-out flex items-center select-none">
-                                    <div className="bg-[#0b0b0d]/90 border border-white/[0.08] backdrop-blur-md px-3 py-1.5 rounded-lg shadow-2xl flex items-center gap-2 whitespace-nowrap">
+                                    <div className="bg-background-elevated/90 border border-content-primary/[0.08] backdrop-blur-md px-3 py-1.5 rounded-lg shadow-2xl flex items-center gap-2 whitespace-nowrap">
                                         <span className="text-[11px] font-mono font-bold" style={{ color: accentColor }}>
                                             {String(index + 1).padStart(2, '0')}
                                         </span>
-                                        <span className="text-[12px] font-medium text-white/90 font-sans tracking-tight">
+                                        <span className="text-[12px] font-medium text-content-primary/90 font-sans tracking-tight">
                                             {section.label}
                                         </span>
                                     </div>
@@ -125,7 +125,7 @@ export default function CaseStudyDots({ sections, accentColor = "#e3dac9" }) {
                                     <div
                                         className={`rounded-full transition-all duration-300 ${isActive
                                             ? 'w-1.5 h-1.5'
-                                            : 'w-1 h-1 bg-white/40 group-hover:bg-white/80 group-hover:scale-[1.3]'
+                                            : 'w-1 h-1 bg-content-primary/40 group-hover:bg-content-primary/80 group-hover:scale-[1.3]'
                                             }`}
                                         style={isActive ? { backgroundColor: accentColor } : {}}
                                     />

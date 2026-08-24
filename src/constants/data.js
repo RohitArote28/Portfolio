@@ -23,7 +23,7 @@ export const PROJECTS = [
       'Redesigned the YouTube experience by improving comment discovery, moderation, and community engagement through AI-assisted features.',
     tags: ['90% Task Success', '29% Faster'],
     video: '/videos/youtube.mp4',
-    image: '/youtube-final-ui-mock.webp',
+    image: '/youtube-final-ui-mock.avif',
     align: 'left', // text block is on the left, preview on the right
     caseStudy: '/projects/youtube-reimagined',
   },

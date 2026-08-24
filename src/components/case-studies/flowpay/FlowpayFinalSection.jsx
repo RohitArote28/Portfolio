@@ -5,12 +5,12 @@ export default function FlowpayFinalSection() {
     <section className="py-24">
       <div className="container max-w-5xl">
         {/* Header */}
-        <div className="mb-12">
-          <div className="h-[1px] w-full bg-white/10 mb-5" />
-          <h2 className="text-white font-semibold text-[34px] leading-[1.47] tracking-[-0.374px] mb-5">
-            <span className="text-[#e3dac9]">04</span> Final UI
+        <div className="mb-12 w-full max-w-[1000px] mx-auto">
+          <div className="h-[1px] w-full bg-content-primary/20 mb-3" />
+          <h2 className="text-content-primary font-semibold text-[34px] leading-[1.47] tracking-[-0.374px] mb-3">
+            <span className="text-accent-primary">04</span> Final UI
           </h2>
-          <div className="h-[1px] w-full bg-white/10" />
+          <div className="h-[1px] w-full bg-content-primary/20" />
         </div>
 
         {/* Final Experience */}
@@ -21,8 +21,8 @@ export default function FlowpayFinalSection() {
           transition={{ duration: 0.5 }}
           className="pl-0 md:pl-16 max-w-4xl mb-16"
         >
-          <h3 className="text-white font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] mb-1">Final Experience</h3>
-          <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
+          <h3 className="text-content-primary font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] mb-1">Final Experience</h3>
+          <p className="text-content-secondary text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
             The final interface delivers a polished and scalable finance dashboard that balances functionality with simplicity. Every screen follows a consistent visual language, making financial information easier to explore, understand, and manage.
           </p>
         </motion.div>
@@ -35,7 +35,7 @@ export default function FlowpayFinalSection() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="w-full flex items-center justify-center"
         >
-          <div className="w-full min-h-[400px] md:min-h-[600px] rounded-2xl overflow-hidden border border-white/5 relative bg-white/[0.02]">
+          <div className="w-full min-h-[400px] md:min-h-[600px] rounded-2xl overflow-hidden border border-background-border relative bg-black/[0.04] dark:bg-white/[0.02]">
             <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
 
             <img
@@ -60,7 +60,7 @@ export default function FlowpayFinalSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View FlowPay Prototype in Figma (opens in new tab)"
-            className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[14px] font-medium px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
+            className="flex items-center gap-2 bg-content-primary/20 backdrop-blur-xl border border-background-border text-content-primary text-[14px] font-medium px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-content-primary/20 hover:border-content-primary/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-content-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background-default"
           >
             <span>View Prototype</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-80" aria-hidden="true">

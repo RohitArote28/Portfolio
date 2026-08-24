@@ -152,14 +152,14 @@ export default function MainLayout({ children }) {
       {/* ── Skip to content — visible ONLY on keyboard focus ── */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-1/2 focus:-translate-x-1/2 focus:z-[99999] focus:px-6 focus:py-2.5 focus:bg-white focus:text-black focus:text-[13px] focus:font-bold focus:rounded-full focus:shadow-xl focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-1/2 focus:-translate-x-1/2 focus:z-[99999] focus:px-6 focus:py-2.5 focus:bg-content-primary focus:text-black focus:text-[13px] focus:font-bold focus:rounded-full focus:shadow-xl focus:outline-none"
       >
         Skip to main content
       </a>
 
       {/* Thin scroll progress indicator bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#e3dac9] origin-left z-[9999] shadow-[0_0_8px_rgba(227,218,201,0.5)] pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-accent-primary origin-left z-[9999] shadow-[0_0_8px_rgba(227,218,201,0.5)] pointer-events-none"
         style={{ scaleX }}
       />
 
@@ -189,12 +189,12 @@ export default function MainLayout({ children }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
-                className="relative mb-3 mr-2 bg-[#13141a]/85 backdrop-blur-xl border border-white/10 text-white px-5 py-2.5 rounded-2xl shadow-[0_0_25px_rgba(227,218,201,0.15)] text-[13px] font-medium tracking-tight whitespace-nowrap pointer-events-auto cursor-pointer"
+                className="relative mb-3 mr-2 bg-[#13141a]/85 backdrop-blur-xl border border-background-border text-content-primary px-5 py-2.5 rounded-2xl shadow-[0_0_25px_rgba(227,218,201,0.15)] text-[13px] font-medium tracking-tight whitespace-nowrap pointer-events-auto cursor-pointer"
                 onClick={() => setShowGreeting(false)}
               >
                 Ask me about Rohit's design work!
                 {/* Tooltip Tail pointing at the avatar */}
-                <div className="absolute -bottom-[7px] right-[24px] w-[14px] h-[14px] bg-[#13141a] border-b border-r border-white/10 rotate-45 z-[-1]" />
+                <div className="absolute -bottom-[7px] right-[24px] w-[14px] h-[14px] bg-[#13141a] border-b border-r border-background-border rotate-45 z-[-1]" />
               </motion.div>
             )}
           </AnimatePresence>
@@ -216,7 +216,7 @@ export default function MainLayout({ children }) {
                 }}
                 whileHover={{ scale: 1.05, opacity: 1 }}
                 whileTap={{ scale: 0.95 }}
-                className="relative w-[52px] h-[52px] md:w-[68px] md:h-[68px] rounded-full flex items-center justify-center shadow-lg bg-[#0c0d12] border border-white/5 cursor-pointer backdrop-blur-md pointer-events-auto"
+                className="relative w-[52px] h-[52px] md:w-[68px] md:h-[68px] rounded-full flex items-center justify-center shadow-lg bg-[#0c0d12] border border-background-border cursor-pointer backdrop-blur-md pointer-events-auto"
               >
                 {/* Liquid / Jelly Edge Animation */}
                 <motion.svg
@@ -269,7 +269,7 @@ export default function MainLayout({ children }) {
             animate={{ opacity: 1, y: 0, x: '-50%', scale: 1 }}
             exit={{ opacity: 0, y: 20, x: '-50%', scale: 0.95 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-8 left-1/2 z-[99999] flex items-center gap-3 px-5 py-3 rounded-full border border-white/10 bg-[#0c0d12]/95 backdrop-blur-md shadow-2xl text-[12px] font-medium text-white tracking-wide"
+            className="fixed bottom-8 left-1/2 z-[99999] flex items-center gap-3 px-5 py-3 rounded-full border border-background-border bg-[#0c0d12]/95 backdrop-blur-md shadow-2xl text-[12px] font-medium text-content-primary tracking-wide"
           >
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>{toast.message}</span>

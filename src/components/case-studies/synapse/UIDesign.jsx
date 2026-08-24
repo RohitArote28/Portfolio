@@ -3,20 +3,20 @@ import { RiPlayFill } from 'react-icons/ri'
 
 function SmallAppScreen({ title, subtitle, color }) {
   return (
-    <div className="w-full max-w-[200px] aspect-[9/19.5] rounded-[2rem] bg-white/[0.02] border-[4px] border-[#161822] overflow-hidden flex flex-col relative shadow-mockup border border-white/5">
+    <div className="w-full max-w-[200px] aspect-[9/19.5] rounded-[2rem] bg-black/[0.04] dark:bg-white/[0.02] border-[4px] border-[#161822] overflow-hidden flex flex-col relative shadow-mockup border border-background-border">
       <div className={`absolute top-0 left-0 right-0 h-32 bg-gradient-to-b ${color} opacity-20`} />
       <div className="p-4 relative z-10 flex flex-col h-full">
-         <div className="w-8 h-8 rounded-full bg-white/10 mb-4" />
-         <h4 className="text-white font-bold text-sm">{title}</h4>
-         <p className="text-white/40 text-[10px] mb-4">{subtitle}</p>
+         <div className="w-8 h-8 rounded-full bg-content-primary/20 mb-4" />
+         <h4 className="text-content-primary font-bold text-sm">{title}</h4>
+         <p className="text-content-primary/40 text-[10px] mb-4">{subtitle}</p>
          
-         <div className="flex-1 rounded-xl bg-white/5 border border-white/5 mt-2 flex flex-col gap-2 p-3">
-           <div className="h-2 w-3/4 bg-white/20 rounded-full" />
-           <div className="h-2 w-1/2 bg-white/10 rounded-full" />
+         <div className="flex-1 rounded-xl bg-content-primary/5 border border-background-border mt-2 flex flex-col gap-2 p-3">
+           <div className="h-2 w-3/4 bg-content-primary/20 rounded-full" />
+           <div className="h-2 w-1/2 bg-content-primary/20 rounded-full" />
            <div className="mt-4 flex gap-2">
-             <div className="w-6 h-6 rounded bg-white/10" />
-             <div className="w-6 h-6 rounded bg-white/10" />
-             <div className="w-6 h-6 rounded bg-white/10" />
+             <div className="w-6 h-6 rounded bg-content-primary/20" />
+             <div className="w-6 h-6 rounded bg-content-primary/20" />
+             <div className="w-6 h-6 rounded bg-content-primary/20" />
            </div>
          </div>
       </div>
@@ -26,10 +26,10 @@ function SmallAppScreen({ title, subtitle, color }) {
 
 export default function UIDesign() {
   return (
-    <section className="py-24 border-t border-white/5">
+    <section className="py-24 border-t border-background-border">
       <div className="container max-w-5xl">
-        <h2 className="text-white font-bold text-3xl mb-4">UI Design</h2>
-        <p className="text-white/60 text-sm mb-16 max-w-2xl leading-relaxed">
+        <h2 className="text-content-primary font-bold text-3xl mb-4">UI Design</h2>
+        <p className="text-content-primary/60 text-sm mb-16 max-w-2xl leading-relaxed">
           The visual interface balances bold aesthetics with extreme usability. We created a custom design system that relies on glowing accents and deeply immersive dark backgrounds to let the album artwork shine.
         </p>
 
@@ -54,10 +54,10 @@ export default function UIDesign() {
                </svg>
             </div>
             
-            <h3 className="text-white font-bold tracking-[0.2em] uppercase text-xl relative z-10">Synapse</h3>
-            <p className="text-white/40 text-xs mt-2 relative z-10">Adaptive Music Engine</p>
+            <h3 className="text-content-primary font-bold tracking-[0.2em] uppercase text-xl relative z-10">Synapse</h3>
+            <p className="text-content-primary/40 text-xs mt-2 relative z-10">Adaptive Music Engine</p>
 
-            <button className="absolute bottom-8 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-white/20 hover:scale-105">
+            <button className="absolute bottom-8 w-12 h-12 rounded-full bg-content-primary/20 backdrop-blur-md border border-background-border flex items-center justify-center text-content-primary opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-content-primary/20 hover:scale-105">
               <RiPlayFill size={24} />
             </button>
           </div>

@@ -53,10 +53,10 @@ export default function SynapsePage() {
             {/* Soft background glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-accent-primary/20 blur-[100px] pointer-events-none" />
 
-            <h1 className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold tracking-tight text-white">
+            <h1 className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold tracking-tight text-content-primary">
               Synapse
             </h1>
-            <p className="text-[15px] md:text-[16px] text-white/60 max-w-2xl leading-relaxed">
+            <p className="text-[15px] md:text-[16px] text-content-primary/60 max-w-2xl leading-relaxed">
               An AI-powered music streaming platform designed to deliver personalized discovery,
               <br className="hidden md:block" /> collaborative listening, and immersive music experiences.
             </p>
@@ -68,25 +68,25 @@ export default function SynapsePage() {
       <section className="pb-16 pt-8">
         <div className="container max-w-5xl">
           <div className="flex flex-col mb-8">
-            <h4 className="text-white/60 text-[11px] font-bold uppercase tracking-[0.15em] mb-2">Project Overview</h4>
-            <h2 className="text-white text-3xl font-medium tracking-tight">Work overview</h2>
+            <h4 className="text-content-primary/60 text-[11px] font-bold uppercase tracking-[0.15em] mb-2">Project Overview</h4>
+            <h2 className="text-content-primary text-3xl font-medium tracking-tight">Work overview</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Role</span>
-              <span className="text-[13.5px] text-white/90 font-medium tracking-wide">UI/UX Designer</span>
+            <div className="bg-black/[0.04] dark:bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-background-border">
+              <span className="text-[10px] uppercase tracking-widest font-bold text-content-secondary">Role</span>
+              <span className="text-[13.5px] text-content-primary/90 font-medium tracking-wide">UI/UX Designer</span>
             </div>
-            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Timeline</span>
-              <span className="text-[13.5px] text-white/90 font-medium tracking-wide">5 Weeks</span>
+            <div className="bg-black/[0.04] dark:bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-background-border">
+              <span className="text-[10px] uppercase tracking-widest font-bold text-content-secondary">Timeline</span>
+              <span className="text-[13.5px] text-content-primary/90 font-medium tracking-wide">5 Weeks</span>
             </div>
-            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Platform</span>
-              <span className="text-[13.5px] text-white/90 font-medium tracking-wide">Mobile Application</span>
+            <div className="bg-black/[0.04] dark:bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-background-border">
+              <span className="text-[10px] uppercase tracking-widest font-bold text-content-secondary">Platform</span>
+              <span className="text-[13.5px] text-content-primary/90 font-medium tracking-wide">Mobile Application</span>
             </div>
-            <div className="bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-white/5">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-[#8f82be]">Tools</span>
-              <span className="text-[13.5px] text-white/90 font-medium tracking-wide">Figma, Protopie, Jitter</span>
+            <div className="bg-black/[0.04] dark:bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-background-border">
+              <span className="text-[10px] uppercase tracking-widest font-bold text-content-secondary">Tools</span>
+              <span className="text-[13.5px] text-content-primary/90 font-medium tracking-wide">Figma, Protopie, Jitter</span>
             </div>
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function SynapsePage() {
       {/* 3. Hero Video (Replaces Mocks) */}
       <section className="pb-24 overflow-hidden">
         <div className="container max-w-5xl relative">
-          <div className="w-full bg-[#121212] rounded-2xl border border-white/10 overflow-hidden relative z-10 shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
+          <div className="w-full bg-background-elevated rounded-2xl border border-background-border overflow-hidden relative z-10 shadow-mockup min-h-[300px] md:min-h-[500px] flex items-center justify-center">
 
             {/* Shimmer Loading Skeleton */}
             {!videoLoaded && !videoError && (
@@ -161,10 +161,10 @@ export default function SynapsePage() {
       </div>
 
       {/* 8. Conclusion & Up Next */}
-      <section className="py-24 border-t border-white/5">
+      <section className="py-24 border-t border-background-border">
         <div className="container max-w-3xl text-center mb-32">
-          <h2 className="text-white font-bold text-2xl mb-6">Conclusion</h2>
-          <p className="text-white/60 text-[15px] leading-relaxed">
+          <h2 className="text-content-primary font-bold text-2xl mb-6">Conclusion</h2>
+          <p className="text-content-primary/60 text-[15px] leading-relaxed">
             Synapse represents a paradigm shift in how we interact with our digital music libraries. By prioritizing emotional intelligence over rigid cataloging, the application becomes more than just a utility—it becomes a responsive companion. The design system established here proves that extreme aesthetic polish doesn't have to compromise usability, paving the way for the next generation of sensory-first digital products.
           </p>
         </div>
@@ -173,13 +173,13 @@ export default function SynapsePage() {
           <span className="text-[12px] uppercase tracking-[0.2em] text-accent-primary font-semibold">Up Next</span>
           <Link
             to="/projects/youtube-reimagined"
-            className="group flex flex-col items-center gap-6 text-white hover:text-accent-primary transition-colors relative"
+            className="group flex flex-col items-center gap-6 text-content-primary hover:text-accent-primary transition-colors relative"
           >
             <h2 className="text-[2rem] md:text-[3.5rem] font-bold tracking-tighter uppercase relative z-10">
               YouTube Reimagined
             </h2>
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-20 bg-accent-primary/0 group-hover:bg-accent-primary/20 blur-[60px] transition-all duration-500 rounded-full" />
-            <div className="flex items-center gap-2 text-[13px] uppercase tracking-widest font-bold text-white/50 group-hover:text-accent-primary transition-colors relative z-10">
+            <div className="flex items-center gap-2 text-[13px] uppercase tracking-widest font-bold text-content-primary/50 group-hover:text-accent-primary transition-colors relative z-10">
               View Case Study <RiArrowRightLine className="group-hover:translate-x-2 transition-transform duration-300" />
             </div>
           </Link>

@@ -34,7 +34,7 @@ function FooterLink({ link, withIcon = false }) {
   )
 
   const cls =
-    'group text-[13px] text-white/75 hover:text-white transition-colors duration-200'
+    'group text-[13px] text-content-primary/75 hover:text-content-primary transition-colors duration-200'
 
   return isExternal ? (
     <a
@@ -55,7 +55,7 @@ function FooterLink({ link, withIcon = false }) {
 function FooterColumn({ title, links, withIcons = false }) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white">
+      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-content-primary">
         {title}
       </p>
       <ul className="flex flex-col gap-3 list-none">
@@ -101,10 +101,10 @@ export default function Footer() {
                 className="w-9 h-9 object-contain rounded-lg"
               />
             </Link>
-            <p className="text-[13px] text-white/80 leading-relaxed max-w-[220px]">
+            <p className="text-[13px] text-content-primary/80 leading-relaxed max-w-[220px]">
               {PERSONAL.headline}
             </p>
-            <p className="text-[11px] text-white/60 mt-auto">
+            <p className="text-[11px] text-content-primary/60 mt-auto">
               &copy; {new Date().getFullYear()} {PERSONAL.name}
             </p>
           </div>
@@ -117,10 +117,10 @@ export default function Footer() {
 
         {/* ── Bottom bar ── */}
         <div className="mt-12 pt-6 border-t border-background-border flex flex-wrap justify-between items-center gap-2">
-          <p className="text-[11px] text-white/60">
+          <p className="text-[11px] text-content-primary/60">
             All rights reserved.
           </p>
-          <p className="text-[11px] text-white/60">
+          <p className="text-[11px] text-content-primary/60">
             Built in Figma, coded by hand.
           </p>
         </div>

@@ -32,12 +32,12 @@ export default function FlowpaySuccessSection() {
     <section className="py-24">
       <div className="container max-w-6xl">
         {/* Header */}
-        <div className="mb-12">
-          <div className="h-[1px] w-full bg-white/10 mb-5" />
-          <h2 className="text-white font-semibold text-[34px] leading-[1.47] tracking-[-0.374px] mb-5">
-            <span className="text-[#e3dac9]">05</span> Measuring success
+        <div className="mb-12 w-full max-w-[1000px] mx-auto">
+          <div className="h-[1px] w-full bg-content-primary/20 mb-3" />
+          <h2 className="text-content-primary font-semibold text-[34px] leading-[1.47] tracking-[-0.374px] mb-3">
+            <span className="text-accent-primary">05</span> Measuring success
           </h2>
-          <div className="h-[1px] w-full bg-white/10" />
+          <div className="h-[1px] w-full bg-content-primary/20" />
         </div>
 
         {/* Success Metrics */}
@@ -48,8 +48,8 @@ export default function FlowpaySuccessSection() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <h3 className="text-white font-semibold text-[15px] mb-2">Success Metrics</h3>
-          <p className="text-[#cccccc] text-[17px] font-normal leading-[1.47] tracking-[-0.374px] max-w-4xl">
+          <h3 className="text-content-primary font-semibold text-[15px] mb-2">Success Metrics</h3>
+          <p className="text-content-secondary text-[17px] font-normal leading-[1.47] tracking-[-0.374px] max-w-4xl">
             The project focused on creating a dashboard that improves usability, readability, and financial awareness while maintaining a scalable interface for future growth.
           </p>
         </motion.div>
@@ -62,11 +62,11 @@ export default function FlowpaySuccessSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="bg-white/[0.02] rounded-2xl py-4 px-6 md:py-5 md:px-8 flex flex-col gap-3 border-l-[4px] border-l-[#e3dac9] border-t border-r border-b border-white/5 border border-white/5"
+              className="bg-black/[0.04] dark:bg-white/[0.02] rounded-2xl py-4 px-6 md:py-5 md:px-8 flex flex-col gap-3 border-l-[4px] border-l-[#e3dac9] border-t border-r border-b border-background-border border border-background-border"
             >
               <div>
-                <h4 className="text-white font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] mb-2">{card.title}</h4>
-                <p className="text-[#cccccc] text-[14px] font-normal leading-[1.43] tracking-[-0.224px]">
+                <h4 className="text-content-primary font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] mb-2">{card.title}</h4>
+                <p className="text-content-secondary text-[14px] font-normal leading-[1.43] tracking-[-0.224px]">
                   {card.text}
                 </p>
               </div>

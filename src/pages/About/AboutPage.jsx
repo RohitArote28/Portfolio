@@ -26,7 +26,7 @@ function ImagePlaceholder({ src, alt, className = "", style = {} }) {
   }, [src])
 
   return (
-    <div className={`w-full h-full relative bg-[#0f0f12] flex items-center justify-center image-hover-zoom ${className}`} style={style}>
+    <div className={`w-full h-full relative bg-background-elevated flex items-center justify-center image-hover-zoom ${className}`} style={style}>
       {/* Premium minimal shimmer layout when loading */}
       {!loaded && !imgError && (
         <div className="absolute inset-0 bg-gradient-to-r from-[#121214] via-[#1c1c22] to-[#121214] bg-[length:200%_100%] animate-pulse" />
@@ -149,14 +149,14 @@ export default function AboutPage() {
   ]
 
   return (
-    <div className="bg-transparent min-h-screen text-white pt-32 pb-24 relative overflow-hidden">
+    <div className="bg-transparent min-h-screen text-content-primary pt-32 pb-24 relative overflow-hidden">
       <Helmet>
         <title>About — {PERSONAL.name} | {PERSONAL.title}</title>
         <meta name="description" content={`Read about ${PERSONAL.name} — product designer and computer engineering student.`} />
       </Helmet>
 
       {/* —— 1. Hero Section —— */}
-      <section className="relative py-16 md:py-24 border-b border-white/5">
+      <section className="relative py-16 md:py-24 border-b border-background-border">
 
         <div className="container max-w-[1000px] relative z-10">
           <div className="flex flex-col gap-6">
@@ -165,7 +165,7 @@ export default function AboutPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               style={{ willChange: 'transform, opacity' }}
-              className="text-[10px] md:text-[11px] font-bold tracking-[0.3em] text-[#e3dac9] uppercase block"
+              className="text-[10px] md:text-[11px] font-bold tracking-[0.3em] text-accent-primary uppercase block"
             >
               Rohit Arote — About
             </motion.span>
@@ -175,7 +175,7 @@ export default function AboutPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.12, duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
               style={{ willChange: 'transform, opacity' }}
-              className="text-[clamp(2.3rem,6vw,4.4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white max-w-[900px] text-balance"
+              className="text-[clamp(2.3rem,6vw,4.4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-content-primary max-w-[900px] text-balance"
             >
               Designing <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#e3dac9] via-[#e9d5ff] to-[#a78bfa] tracking-wide inline-block pb-1">intuitive</span> digital experiences that solve <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#e3dac9] via-[#e9d5ff] to-[#a78bfa] tracking-wide inline-block pb-1">real</span> problems
             </motion.h1>
@@ -185,9 +185,9 @@ export default function AboutPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
               style={{ willChange: 'transform, opacity' }}
-              className="text-[clamp(1.15rem,2vw,1.38rem)] font-light leading-[1.6] text-white/70 max-w-[850px] mt-2 tracking-tight"
+              className="text-[clamp(1.15rem,2vw,1.38rem)] font-light leading-[1.6] text-content-primary/70 max-w-[850px] mt-2 tracking-tight"
             >
-              I'm <span className="text-white font-medium">Rohit Arote</span>, I design <span className="text-white font-medium">UI/UX experiences</span> that improve usability through <span className="text-white/90 font-medium">research</span>, <span className="text-white/90 font-medium">interaction design</span>, and <span className="text-white/90 font-medium">thoughtful visual systems</span>.
+              I'm <span className="text-content-primary font-medium">Rohit Arote</span>, I design <span className="text-content-primary font-medium">UI/UX experiences</span> that improve usability through <span className="text-content-primary/90 font-medium">research</span>, <span className="text-content-primary/90 font-medium">interaction design</span>, and <span className="text-content-primary/90 font-medium">thoughtful visual systems</span>.
             </motion.p>
           </div>
         </div>
@@ -255,7 +255,7 @@ export default function AboutPage() {
                 </div>
                 {/* Card 1 (Beach Image) */}
                 <div
-                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${getCardStateClasses(0, activeCard, isSwapping)}`}
+                  className={`absolute inset-0 rounded-2xl border border-background-border overflow-hidden bg-background-elevated transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${getCardStateClasses(0, activeCard, isSwapping)}`}
                 >
                   <ImagePlaceholder
                     src="/about_beach.webp"
@@ -267,7 +267,7 @@ export default function AboutPage() {
 
                 {/* Card 2 (OG Image / Portfolio Mockup) */}
                 <div
-                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${getCardStateClasses(1, activeCard, isSwapping)}`}
+                  className={`absolute inset-0 rounded-2xl border border-background-border overflow-hidden bg-background-elevated transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${getCardStateClasses(1, activeCard, isSwapping)}`}
                 >
                   <ImagePlaceholder
                     src="/about_secondary.webp"
@@ -279,7 +279,7 @@ export default function AboutPage() {
 
                 {/* Card 3 (Professional Image) */}
                 <div
-                  className={`absolute inset-0 rounded-2xl border border-white/10 overflow-hidden bg-[#121212] transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${getCardStateClasses(2, activeCard, isSwapping)}`}
+                  className={`absolute inset-0 rounded-2xl border border-background-border overflow-hidden bg-background-elevated transition-all duration-500 ease-[0.25,1,0.5,1] shadow-2xl will-change-transform ${getCardStateClasses(2, activeCard, isSwapping)}`}
                 >
                   <ImagePlaceholder
                     src="/about_third.avif"
@@ -291,7 +291,7 @@ export default function AboutPage() {
 
               </div>
 
-              <p className="text-[13px] italic text-[#52525b] tracking-wide pl-1 mt-2">
+              <p className="text-[13px] italic text-content-muted tracking-wide pl-1 mt-2">
                 Click cards to cycle: {activeCard === 0 ? "outside of work, I love spending time near the water" : activeCard === 1 ? "love traveling too" : "some professional shots"}
               </p>
             </motion.div>
@@ -304,7 +304,7 @@ export default function AboutPage() {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col gap-6 pt-2"
             >
-              <span className="text-[11px] font-bold tracking-[0.25em] text-[#e3dac9] uppercase">
+              <span className="text-[11px] font-bold tracking-[0.25em] text-accent-primary uppercase">
                 Hello
               </span>
               <p className="text-[14px] leading-[1.65] text-[#d4d4d8]">
@@ -322,15 +322,15 @@ export default function AboutPage() {
         </div>
       </section>
       {/* —— 3. Tools Section —— */}
-      <section className="py-20 md:py-24 border-t border-white/5 bg-transparent">
+      <section className="py-20 md:py-24 border-t border-background-border bg-transparent">
         <div className="container max-w-[1000px]">
           <div className="flex flex-col gap-10">
 
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-bold tracking-[0.25em] text-[#e3dac9] uppercase">
+              <span className="text-[10px] font-bold tracking-[0.25em] text-accent-primary uppercase">
                 Arsenal
               </span>
-              <h2 className="text-3xl font-bold tracking-tight text-white">
+              <h2 className="text-3xl font-bold tracking-tight text-content-primary">
                 Tools
               </h2>
             </div>
@@ -352,7 +352,7 @@ export default function AboutPage() {
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative overflow-hidden inline-flex items-center gap-3 bg-[#111114] border border-white/10 px-5 py-2.5 rounded-full hover:bg-white/[0.03] hover:border-white/15 transition-colors shadow-sm group"
+                  className="relative overflow-hidden inline-flex items-center gap-3 bg-background-surface border border-background-border px-5 py-2.5 rounded-full hover:bg-content-primary/[0.03] hover:border-content-primary/15 transition-colors shadow-sm group"
                 >
                   {/* Glass Reflection Shimmer Animation (4s loop) */}
                   <motion.div
@@ -386,20 +386,20 @@ export default function AboutPage() {
       </section>
 
       {/* —— 4. Focus Areas Section —— */}
-      <section className="py-20 md:py-28 border-t border-white/5 bg-transparent">
+      <section className="py-20 md:py-28 border-t border-background-border bg-transparent">
         <div className="container max-w-[1000px]">
           <div className="flex flex-col gap-10">
 
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-bold tracking-[0.25em] text-[#e3dac9] uppercase">
+              <span className="text-[10px] font-bold tracking-[0.25em] text-accent-primary uppercase">
                 What I Do
               </span>
-              <h2 className="text-3xl font-bold tracking-tight text-white">
+              <h2 className="text-3xl font-bold tracking-tight text-content-primary">
                 Focus areas
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-0 border-t border-white/10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-0 border-t border-background-border">
               {focusAreas.map((area, index) => (
                 <motion.div
                   key={area.num}
@@ -407,9 +407,9 @@ export default function AboutPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.05 }}
-                  className="flex items-center gap-6 py-6 border-b border-white/5 hover:bg-white/[0.01] transition-colors px-2"
+                  className="flex items-center gap-6 py-6 border-b border-background-border hover:bg-content-primary/[0.01] transition-colors px-2"
                 >
-                  <span className="text-[11px] font-mono text-[#52525b] font-bold">
+                  <span className="text-[11px] font-mono text-content-muted font-bold">
                     {area.num}
                   </span>
                   <span className="text-[15px] font-medium text-[#e4e4e7] tracking-wide">

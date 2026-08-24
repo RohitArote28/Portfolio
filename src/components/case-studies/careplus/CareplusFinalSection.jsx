@@ -5,12 +5,12 @@ export default function CareplusFinalSection() {
     <section className="py-24">
       <div className="container max-w-6xl">
         {/* Header */}
-        <div className="mb-12 max-w-5xl mx-auto">
-          <div className="h-[1px] w-full bg-white/10 mb-5" />
-          <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
-            <span className="text-[#e3dac9]">05</span> Final UI
+        <div className="mb-12 w-full max-w-[1000px] mx-auto">
+          <div className="h-[1px] w-full bg-content-primary/20 mb-3" />
+          <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-content-primary mb-3">
+            <span className="text-accent-primary">05</span> Final UI
           </h2>
-          <div className="h-[1px] w-full bg-white/10" />
+          <div className="h-[1px] w-full bg-content-primary/20" />
         </div>
 
         {/* Final UI Image Placeholder without Carousel Arrows */}
@@ -21,7 +21,7 @@ export default function CareplusFinalSection() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="w-full flex items-center justify-center max-w-4xl mx-auto"
         >
-          <div className="w-full rounded-2xl overflow-hidden border border-white/5 relative bg-white/[0.02]">
+          <div className="w-full rounded-2xl overflow-hidden border border-background-border relative bg-black/[0.04] dark:bg-white/[0.02]">
             <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#121214] via-[#262626] to-[#121214] bg-[length:200%_100%] animate-pulse" />
 
             <img
@@ -56,7 +56,7 @@ export default function CareplusFinalSection() {
             href="https://www.figma.com/proto/bgRo6td2l79ReWkhpk1nYV/meddical?node-id=2017-5730&p=f&viewport=-534%2C183%2C0.08&t=id2snrJezxGYlJP1-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=2017%3A5730&page-id=2017%3A5695"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-[14px] text-white font-[600] leading-[1.29] tracking-[-0.224px] px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors"
+            className="flex items-center gap-2 bg-content-primary/20 backdrop-blur-xl border border-background-border text-[14px] text-content-primary font-[600] leading-[1.29] tracking-[-0.224px] px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-content-primary/20 hover:border-content-primary/30 transition-colors"
           >
             <span>View Prototype</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-80">

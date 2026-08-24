@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 
 export default function MissingResumePage() {
   return (
-    <div className="bg-[#050505] min-h-screen text-white pt-32 pb-24 relative overflow-hidden flex flex-col justify-center items-center text-center">
+    <div className="bg-background-default min-h-screen text-content-primary pt-32 pb-24 relative overflow-hidden flex flex-col justify-center items-center text-center">
       <Helmet>
         <title>Resume Missing — Rohit Arote</title>
       </Helmet>
@@ -20,7 +20,7 @@ export default function MissingResumePage() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="w-20 h-20 rounded-full bg-[#121214] border border-white/5 flex items-center justify-center text-[#ef4444] mb-8 shadow-lg"
+          className="w-20 h-20 rounded-full bg-background-surface border border-background-border flex items-center justify-center text-[#ef4444] mb-8 shadow-lg"
         >
           <RiFilePdfLine size={32} />
         </motion.div>
@@ -38,9 +38,9 @@ export default function MissingResumePage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-[#a1a1aa] text-[16px] leading-relaxed mb-12 max-w-md"
+          className="text-content-secondary text-[16px] leading-relaxed mb-12 max-w-md"
         >
-          To fix this, save your resume as <strong className="text-white font-semibold">Rohit_UIUX_Designer_Resume.pdf</strong> and place it directly into the <strong className="text-white font-semibold">public</strong> folder of your project.
+          To fix this, save your resume as <strong className="text-content-primary font-semibold">Rohit_UIUX_Designer_Resume.pdf</strong> and place it directly into the <strong className="text-content-primary font-semibold">public</strong> folder of your project.
         </motion.p>
 
         <motion.div
@@ -50,7 +50,7 @@ export default function MissingResumePage() {
         >
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#121214] border border-white/10 hover:bg-white hover:text-black transition-all font-medium text-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-background-surface border border-background-border hover:bg-content-primary hover:text-black transition-all font-medium text-sm"
           >
             <RiArrowLeftLine /> Back to Home
           </Link>

@@ -31,7 +31,7 @@ export default function ScrubTextSection() {
                             <motion.span
                                 key={i}
                                 style={{ opacity, filter, willChange: "opacity, filter" }}
-                                className={`inline-block ${isHighlight ? "font-serif italic font-normal text-[#e3dac9]" : "text-white"}`}
+                                className={`inline-block ${isHighlight ? "font-serif italic font-normal text-accent-primary" : "text-content-primary"}`}
                             >
                                 {word}
                             </motion.span>

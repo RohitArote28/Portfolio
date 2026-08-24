@@ -45,7 +45,7 @@ function InteractivePortrait({ name }) {
         onMouseLeave={() => setIsHovered(false)}
         className="relative inline-block font-medium cursor-crosshair group pb-1"
       >
-        <span className="relative z-[60] text-white transition-all duration-300 group-hover:text-[#e9d5ff]">
+        <span className="relative z-[60] text-content-primary transition-all duration-300 group-hover:text-[#e9d5ff]">
           {name}
         </span>
 
@@ -89,7 +89,7 @@ function InteractivePortrait({ name }) {
           scale: isHovered ? 1 : 0.8
         }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-0 left-0 w-[180px] md:w-[220px] aspect-[4/5] rounded-xl overflow-hidden pointer-events-none z-[9999] bg-background-default border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
+        className="fixed top-0 left-0 w-[180px] md:w-[220px] aspect-[4/5] rounded-xl overflow-hidden pointer-events-none z-[9999] bg-background-default border border-background-border shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
       >
         <img
           src="/about_third.avif"
@@ -111,7 +111,7 @@ function AnimatedHeadline() {
   ]
 
   return (
-    <h1 className="font-extrabold leading-[1.06] tracking-[-0.035em] text-white text-balance flex flex-col items-center justify-center gap-y-[0.02em]">
+    <h1 className="font-extrabold leading-[1.06] tracking-[-0.035em] text-content-primary text-balance flex flex-col items-center justify-center gap-y-[0.02em]">
       {lines.map((line, lineIdx) => (
         <div key={lineIdx} className="flex flex-wrap justify-center gap-x-[0.22em] gap-y-[0.02em]">
           {line.words.map((word, wordIdx) => {
@@ -128,8 +128,8 @@ function AnimatedHeadline() {
                     ease: "easeOut",
                   }}
                   className={`inline-block leading-[1.12] will-change-transform ${isGradient
-                    ? "font-serif italic font-normal tracking-[0.06em] md:tracking-[0.03em] text-[#e3dac9]"
-                    : "text-white/95"
+                    ? "font-serif italic font-normal tracking-[0.06em] md:tracking-[0.03em] text-accent-primary"
+                    : "text-content-primary/95"
                     }`}
                 >
                   {word}
@@ -172,7 +172,7 @@ export default function HeroSection() {
           transition={{ delay: 0.9, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-[720px] relative z-[50]"
         >
-          <p className="text-[16px] md:text-[18px] text-[#a1a1aa] leading-[1.65] font-light tracking-tight text-balance text-center relative z-[50]">
+          <p className="text-[16px] md:text-[18px] text-content-secondary leading-[1.65] font-light tracking-tight text-balance text-center relative z-[50]">
             {"I'm "}
             <InteractivePortrait name={PERSONAL.name} />
             {" — I design products that improve user experience and drive business growth."}

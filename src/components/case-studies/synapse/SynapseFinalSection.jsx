@@ -39,12 +39,12 @@ export default function SynapseFinalSection() {
       <div className="container max-w-[1200px] overflow-visible">
 
         {/* Header */}
-        <div className="mb-12 max-w-5xl mx-auto">
-          <div className="h-[1px] w-full bg-white/10 mb-5" />
-          <h2 className="text-white font-bold text-3xl mb-5">
-            <span className="text-white">05</span> Final UI
+        <div className="mb-12 w-full max-w-[1000px] mx-auto">
+          <div className="h-[1px] w-full bg-content-primary/20 mb-3" />
+          <h2 className="text-content-primary font-bold text-3xl mb-3">
+            <span className="text-content-primary">05</span> Final UI
           </h2>
-          <div className="h-[1px] w-full bg-white/10" />
+          <div className="h-[1px] w-full bg-content-primary/20" />
         </div>
 
         {/* Final Experience Text */}
@@ -55,7 +55,7 @@ export default function SynapseFinalSection() {
           transition={{ duration: 0.5 }}
           className="max-w-4xl mb-12 mx-auto"
         >
-          <p className="text-[#d1d1d6] text-[15px] md:text-[16px] leading-relaxed">
+          <p className="text-content-secondary text-[15px] md:text-[16px] leading-relaxed">
             The final experience combines AI-powered personalization, immersive visuals, and collaborative listening into a modern music platform designed for everyday use.
           </p>
         </motion.div>
@@ -69,7 +69,7 @@ export default function SynapseFinalSection() {
           className="relative w-full h-[460px] md:h-[540px] flex items-center justify-center max-w-[1100px] mx-auto mb-16"
         >
           {/* Spatial Glow behind the active element */}
-          <div className="absolute inset-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[40%] bg-[#e3dac9]/20 blur-[130px] rounded-full pointer-events-none z-0" />
+          <div className="absolute inset-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[40%] bg-accent-primary/20 blur-[130px] rounded-full pointer-events-none z-0" />
 
           {CAROUSEL_IMAGES.map((src, i) => (
             <motion.div
@@ -91,7 +91,7 @@ export default function SynapseFinalSection() {
               animate={getFramerState(i)}
               transition={springConfig}
               whileHover={{ scale: getFramerState(i).scale * 1.02, transition: { duration: 0.2 } }}
-              className="absolute w-[180px] md:w-[230px] aspect-[1/2.15] rounded-[24px] overflow-hidden cursor-pointer bg-white/[0.02] border border-white/5 will-change-transform shadow-[0_20px_50px_rgba(0,0,0,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050508]"
+              className="absolute w-[180px] md:w-[230px] aspect-[1/2.15] rounded-[24px] overflow-hidden cursor-pointer bg-black/[0.04] dark:bg-white/[0.02] border border-background-border will-change-transform shadow-[0_20px_50px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-content-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background-default"
             >
               <img
                 src={src}
@@ -113,7 +113,7 @@ export default function SynapseFinalSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View Synapse Prototype in Figma (opens in new tab)"
-            className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-white text-[14px] font-medium px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-white/20 hover:border-white/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050508]"
+            className="flex items-center gap-2 bg-content-primary/20 backdrop-blur-xl border border-background-border text-content-primary text-[14px] font-medium px-7 py-3 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.2)] hover:bg-content-primary/20 hover:border-content-primary/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-content-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background-default"
           >
             <span>View Prototype</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-80">

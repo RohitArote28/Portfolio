@@ -28,10 +28,10 @@ const IMAGE_DIMENSIONS = {
     '/synapse-home-screens-2.webp': { width: 201, height: 436 },
     '/synapse-home-screens-3.webp': { width: 201, height: 436 },
     '/synapse-home-screens.webp': { width: 681, height: 436 },
-    '/synapse-low-fidelity-wireframe.webp': { width: 1280, height: 832 },
-    '/synapse-onboarding-screens.webp': { width: 794, height: 405 },
+    '/synapse-low-fidelity-wireframe.avif': { width: 1280, height: 832 },
+    '/synapse-onboarding-screens.avif': { width: 794, height: 405 },
     '/synapse-splash.webp': { width: 349, height: 756 },
-    '/youtube-final-ui-mock.webp': { width: 588, height: 331 },
+    '/youtube-final-ui-mock.avif': { width: 588, height: 331 },
     '/youtube-low-fidelity-wireframe.webp': { width: 1222, height: 832 },
     '/yt_design_comments_redesign.webp': { width: 790, height: 444 },
     '/yt_design_search.webp': { width: 1200, height: 916 },
@@ -41,7 +41,7 @@ const IMAGE_DIMENSIONS = {
     '/yt_existing_home.webp': { width: 591, height: 333 },
     '/yt_test1_a.webp': { width: 590, height: 410 },
     '/yt_test1_b.webp': { width: 590, height: 410 },
-    '/yt_test2_a.webp': { width: 590, height: 333 },
+    '/yt_test2_a.avif': { width: 590, height: 333 },
     '/yt_test2_b.webp': { width: 588, height: 331 }
 };
 

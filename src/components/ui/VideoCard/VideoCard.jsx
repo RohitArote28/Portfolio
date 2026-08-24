@@ -34,7 +34,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
   return (
     <div
       className={`
-        group relative rounded-2xl border border-white/5
+        group relative rounded-2xl border border-background-border
         ${className}
       `}
     >
@@ -43,7 +43,7 @@ export default function VideoCard({ videoSrc, poster, alt, className = '', shoul
 
         {/* Shimmer Loading Skeleton */}
         {!loaded && !error && (
-          <div className="absolute inset-0 z-0 border border-white/5 bg-background-surface animate-pulse rounded-2xl" />
+          <div className="absolute inset-0 z-0 border border-background-border bg-background-surface animate-pulse rounded-2xl" />
         )}
 
         {videoSrc && shouldLoadVideo && !error ? (

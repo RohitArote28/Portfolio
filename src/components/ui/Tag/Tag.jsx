@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 
 export default function Tag({ children, index = 0 }) {
   return (
-    <span className="relative overflow-hidden inline-block px-3.5 py-1.5 rounded-full border border-white/20 bg-black text-[11px] font-semibold tracking-wide text-white select-none group">
+    <span className="relative overflow-hidden inline-block px-3.5 py-1.5 rounded-full border border-background-border bg-background-default text-[11px] font-semibold tracking-wide text-content-primary select-none group">
 
       {/* Glass Reflection Shimmer Animation (4s loop) */}
       <motion.div

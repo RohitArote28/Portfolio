@@ -1,0 +1,31 @@
+src\components\case-studies\careplus\CareplusDefineSection.jsx container max-w-5xl
+src\components\case-studies\careplus\CareplusDesignSection.jsx container max-w-6xl
+src\components\case-studies\careplus\CareplusFinalSection.jsx container max-w-6xl
+src\components\case-studies\careplus\CareplusHeroSection.jsx container max-w-[800px]
+src\components\case-studies\careplus\CareplusNextStepsSection.jsx container max-w-5xl
+src\components\case-studies\careplus\CareplusOverviewSection.jsx container max-w-5xl
+src\components\case-studies\careplus\CareplusResearchSection.jsx container max-w-6xl
+src\components\case-studies\careplus\CareplusResponsiveSection.jsx container max-w-6xl
+src\components\case-studies\careplus\CareplusSuccessSection.jsx container max-w-5xl
+src\components\case-studies\careplus\CareplusVideoSection.jsx container max-w-5xl
+src\components\case-studies\flowpay\FlowpayDefineSection.jsx container max-w-5xl
+src\components\case-studies\flowpay\FlowpayDesignSection.jsx container max-w-5xl
+src\components\case-studies\flowpay\FlowpayFinalSection.jsx container max-w-5xl
+src\components\case-studies\flowpay\FlowpayGoalsSection.jsx container max-w-6xl
+src\components\case-studies\flowpay\FlowpayNextStepsSection.jsx container max-w-5xl
+src\components\case-studies\flowpay\FlowpaySuccessSection.jsx container max-w-6xl
+src\components\case-studies\synapse\ContextSection.jsx container max-w-5xl
+src\components\case-studies\synapse\DeepDives.jsx container max-w-6xl
+src\components\case-studies\synapse\DefineSection.jsx container max-w-5xl
+src\components\case-studies\synapse\DesignSection.jsx container max-w-5xl
+src\components\case-studies\synapse\MeasuringSuccessSection.jsx container max-w-5xl
+src\components\case-studies\synapse\NextStepsSection.jsx container max-w-5xl
+src\components\case-studies\synapse\ProblemSolution.jsx container max-w-4xl
+src\components\case-studies\synapse\ResearchSection.jsx container max-w-6xl
+src\components\case-studies\synapse\SynapseFinalSection.jsx container max-w-[1200px]
+src\components\case-studies\synapse\TestingSection.jsx container max-w-5xl
+src\components\case-studies\synapse\UIDesign.jsx container max-w-5xl
+src\pages\CaseStudy\CareplusPage.jsx container max-w-[1000px]
+src\pages\CaseStudy\FlowpayDashboardPage.jsx container max-w-4xl, container max-w-5xl, container max-w-[1000px]
+src\pages\CaseStudy\SynapsePage.jsx container max-w-4xl, container max-w-5xl, container max-w-3xl
+src\pages\CaseStudy\YoutubeReimaginedPage.jsx container max-w-[1000px], container max-w-[1150px], container max-w-[1200px]

@@ -32,7 +32,7 @@ function ProjectText({ project, fromLeft }) {
             whileInView="visible"
             custom={0}
             viewport={{ once: true, margin: '-10% 0px' }}
-            className="text-[10.5px] font-semibold tracking-[0.15em] uppercase text-white/40 leading-none mb-1"
+            className="text-[10.5px] font-semibold tracking-[0.15em] uppercase text-content-primary/40 leading-none mb-1"
           >
             {project.tags.join(' \u00B7 ')}
           </motion.p>
@@ -45,7 +45,7 @@ function ProjectText({ project, fromLeft }) {
           whileInView="visible"
           custom={0.1}
           viewport={{ once: true, margin: '-10% 0px' }}
-          className="font-serif text-[2.8rem] md:text-[3.5rem] leading-[1.1] font-normal text-white tracking-normal"
+          className="font-serif text-[2.8rem] md:text-[3.5rem] leading-[1.1] font-normal text-content-primary tracking-normal"
         >
           {project.title}
         </motion.h2>
@@ -58,7 +58,7 @@ function ProjectText({ project, fromLeft }) {
         whileInView="visible"
         custom={0.35}
         viewport={{ once: true, margin: '-10% 0px' }}
-        className="text-[16px] md:text-[18px] leading-[1.65] tracking-[0.022em] text-white/70 font-normal max-w-[480px]"
+        className="text-[16px] md:text-[18px] leading-[1.65] tracking-[0.022em] text-content-primary/70 font-normal max-w-[480px]"
       >
         {project.description}
       </motion.p>
@@ -267,15 +267,15 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
                 // Define the 3 predefined structural positions (0: Back Right, 1: Back Left, 2: Front Center)
                 if (index === 0) {
                   // Back Right Wing
-                  posClass = "right-[-2%] top-[5%] w-[65%] shadow-[0_20px_40px_rgba(0,0,0,0.6)] ring-white/10 rotate-[4deg]";
+                  posClass = "right-[-2%] top-[5%] w-[65%] shadow-[0_20px_40px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.6)] ring-black/5 dark:ring-content-primary/10 rotate-[4deg]";
                   zIndex = 0;
                 } else if (index === 1) {
                   // Back Left Wing
-                  posClass = "left-[0%] top-[15%] w-[65%] shadow-[0_25px_50px_rgba(0,0,0,0.8)] ring-white/10 -rotate-[4deg]";
+                  posClass = "left-[0%] top-[15%] w-[65%] shadow-[0_25px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_50px_rgba(0,0,0,0.8)] ring-black/5 dark:ring-content-primary/10 -rotate-[4deg]";
                   zIndex = 10;
                 } else {
                   // Hero Front Center
-                  posClass = "left-[10%] bottom-[5%] w-[80%] shadow-[0_35px_75px_rgba(0,0,0,0.95)] ring-white/20";
+                  posClass = "left-[10%] bottom-[5%] w-[80%] shadow-[0_35px_75px_rgba(0,0,0,0.2)] dark:shadow-[0_35px_75px_rgba(0,0,0,0.95)] ring-black/10 dark:ring-content-primary/20";
                   zIndex = 20;
                 }
 
@@ -302,7 +302,7 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
                 alt={project.title}
                 message="Jam with your friends"
                 chipColorRGB="14,165,233"
-                className="w-[65%] h-auto drop-shadow-[0_24px_54px_rgba(0,0,0,0.8)] z-10 translate-x-[10%] -translate-y-[10%] animate-float"
+                className="w-[65%] h-auto drop-shadow-[0_24px_54px_rgba(0,0,0,0.15)] dark:drop-shadow-[0_24px_54px_rgba(0,0,0,0.8)] z-10 translate-x-[10%] -translate-y-[10%] animate-float"
                 onLoad={() => onLoadComplete && onLoadComplete()}
               />
               {/* Right Phone (Mock 2) - Positioned lower and tucked under */}
@@ -311,7 +311,7 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
                 alt={`${project.title} alternative view`}
                 message="AI design playlist"
                 chipColorRGB="154,130,214"
-                className="w-[65%] h-auto drop-shadow-[0_20px_44px_rgba(0,0,0,0.7)] z-0 -ml-[35%] translate-y-[5%] animate-float"
+                className="w-[65%] h-auto drop-shadow-[0_20px_44px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_20px_44px_rgba(0,0,0,0.7)] z-0 -ml-[35%] translate-y-[5%] animate-float"
                 style={{ animationDelay: '-3s' }}
               />
             </div>
@@ -319,7 +319,7 @@ function ProjectPreview({ project, shouldLoadVideo, onLoadComplete }) {
             <img
               src={project.image}
               alt={project.title}
-              className="w-full md:w-[75%] mx-auto h-auto object-contain drop-shadow-[0_24px_54px_rgba(0,0,0,0.8)] pointer-events-none"
+              className="w-full md:w-[75%] mx-auto h-auto object-contain drop-shadow-[0_24px_54px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_24px_54px_rgba(0,0,0,0.8)] pointer-events-none"
               onLoad={() => onLoadComplete && onLoadComplete()}
             />
           )

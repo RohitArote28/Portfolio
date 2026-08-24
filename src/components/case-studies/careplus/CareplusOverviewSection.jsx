@@ -18,10 +18,10 @@ export default function CareplusOverviewSection() {
           transition={{ duration: 0.5 }}
           className="flex flex-col gap-2 mb-10 pl-0 md:pl-2"
         >
-          <span className="text-[#cccccc] text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0]">
+          <span className="text-content-secondary text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0]">
             PROJECT OVERVIEW
           </span>
-          <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-white mb-5">
+          <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-content-primary mb-5">
             Work overview
           </h2>
         </motion.div>
@@ -34,12 +34,12 @@ export default function CareplusOverviewSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-white/[0.02] border border-white/5 rounded-xl py-8 px-4 flex flex-col items-center justify-center text-center gap-2 hover:bg-white/[0.02] transition-colors"
+              className="bg-black/[0.04] dark:bg-white/[0.02] border border-background-border rounded-xl py-8 px-4 flex flex-col items-center justify-center text-center gap-2 hover:bg-black/[0.04] dark:bg-white/[0.02] transition-colors"
             >
-              <span className="text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] text-[#c8ba9d]">
+              <span className="text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] text-content-secondary">
                 {item.label}
               </span>
-              <span className="text-[17px] text-white font-[600] leading-[1.24] tracking-[-0.374px] mt-1">
+              <span className="text-[17px] text-content-primary font-[600] leading-[1.24] tracking-[-0.374px] mt-1">
                 {item.value}
               </span>
             </motion.div>
