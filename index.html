@@ -61,13 +61,13 @@
     (function () {
       try {
         var localTheme = localStorage.getItem('theme');
-        var sysTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (localTheme === 'dark' || (!localTheme && sysTheme)) {
-          document.documentElement.classList.add('dark');
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#17150F');
-        } else {
+        var sysLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (localTheme === 'light' || (!localTheme && sysLight)) {
           document.documentElement.classList.remove('dark');
           document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F7F5F0');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#17150F');
         }
       } catch (e) { }
     })();

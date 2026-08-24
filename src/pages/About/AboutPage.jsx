@@ -177,7 +177,7 @@ export default function AboutPage() {
               style={{ willChange: 'transform, opacity' }}
               className="text-[clamp(2.3rem,6vw,4.4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-content-primary max-w-[900px] text-balance"
             >
-              Designing <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#e3dac9] via-[#e9d5ff] to-[#a78bfa] tracking-wide inline-block pb-1">intuitive</span> digital experiences that solve <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#e3dac9] via-[#e9d5ff] to-[#a78bfa] tracking-wide inline-block pb-1">real</span> problems
+              Designing <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#a855f7] via-[#9333ea] to-[#4f46e5] dark:from-[#e3dac9] dark:via-[#e9d5ff] dark:to-[#a78bfa] tracking-wide inline-block pb-1">intuitive</span> digital experiences that solve <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#a855f7] via-[#9333ea] to-[#4f46e5] dark:from-[#e3dac9] dark:via-[#e9d5ff] dark:to-[#a78bfa] tracking-wide inline-block pb-1">real</span> problems
             </motion.h1>
 
             <motion.p
@@ -307,13 +307,13 @@ export default function AboutPage() {
               <span className="text-[11px] font-bold tracking-[0.25em] text-accent-primary uppercase">
                 Hello
               </span>
-              <p className="text-[14px] leading-[1.65] text-[#d4d4d8]">
+              <p className="text-[14px] leading-[1.65] text-content-secondary">
                 I'm {PERSONAL.name.split(' ')[0]}, a self-taught UI/UX Designer and Computer Engineering student passionate about solving real-world problems through thoughtful design.
               </p>
-              <p className="text-[14px] leading-[1.65] text-[#d4d4d8]">
+              <p className="text-[14px] leading-[1.65] text-content-secondary">
                 Over the past few years, I've focused on building complete product experiences — from understanding users and defining product strategy to designing polished interfaces and reusable design systems. Every project has helped me strengthen my ability to balance user needs with business goals.
               </p>
-              <p className="text-[14px] leading-[1.65] text-[#d4d4d8]">
+              <p className="text-[14px] leading-[1.65] text-content-secondary">
                 My recent work Synapse Mood based Music Apps, social platforms, fintech, and healthcare, where I transform complex workflows into simple, user-centered digital experiences.
               </p>
             </motion.div>
@@ -352,7 +352,7 @@ export default function AboutPage() {
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative overflow-hidden inline-flex items-center gap-3 bg-background-surface border border-background-border px-5 py-2.5 rounded-full hover:bg-content-primary/[0.03] hover:border-content-primary/15 transition-colors shadow-sm group"
+                  className="relative overflow-hidden inline-flex items-center gap-3 bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-md border border-background-border px-5 py-2.5 rounded-full hover:bg-content-primary/[0.03] hover:border-content-primary/15 transition-colors shadow-sm group"
                 >
                   {/* Glass Reflection Shimmer Animation (4s loop) */}
                   <motion.div
@@ -366,7 +366,7 @@ export default function AboutPage() {
                       repeatDelay: 4,
                       delay: idx * 0.15 // Stagger the shine slightly across chips
                     }}
-                    className="absolute top-0 bottom-0 left-0 w-[40%] bg-gradient-to-r from-transparent via-white/[0.07] to-transparent skew-x-[-25deg] pointer-events-none z-0"
+                    className="absolute top-0 bottom-0 left-0 w-[40%] bg-gradient-to-r from-transparent via-content-primary/[0.07] to-transparent skew-x-[-25deg] pointer-events-none z-0"
                   />
 
                   <div className="relative z-10 flex items-center gap-1.5 opacity-90 group-hover:opacity-100">
@@ -374,7 +374,7 @@ export default function AboutPage() {
                       <item.Icon key={i} size={15} style={{ color: item.color }} />
                     ))}
                   </div>
-                  <span className="relative z-10 text-[14px] font-medium text-[#e4e4e7] tracking-wide">
+                  <span className="relative z-10 text-[14px] font-medium text-content-primary/80 tracking-wide">
                     {pill.label}
                   </span>
                 </motion.div>
@@ -412,7 +412,7 @@ export default function AboutPage() {
                   <span className="text-[11px] font-mono text-content-muted font-bold">
                     {area.num}
                   </span>
-                  <span className="text-[15px] font-medium text-[#e4e4e7] tracking-wide">
+                  <span className="text-[15px] font-medium text-content-primary/80 tracking-wide">
                     {area.title}
                   </span>
                 </motion.div>

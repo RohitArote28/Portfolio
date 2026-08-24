@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { RiMenu3Line, RiCloseLine, RiSunLine, RiMoonLine } from 'react-icons/ri'
+import { RiMenu3Line, RiCloseLine, RiSunLine, RiMoonLine, RiMoonClearLine } from 'react-icons/ri'
 import { NAV_LINKS, PERSONAL } from '../../../constants/data'
 
 const mobileMenuVariants = {
@@ -107,10 +107,16 @@ function MobileMenu({ menuOpen, NAV_LINKS, isActive, handleNavLinkClick, resumeU
 
 export default function Navbar() {
   const [theme, setTheme] = useState(() => {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-      return localStorage.getItem('theme')
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('theme')
+      if (stored) return stored
+
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
+      if (prefersLight) return 'light'
+
+      return 'dark'
     }
-    return 'light'
+    return 'dark'
   })
 
   // Theme Sync
@@ -300,9 +306,16 @@ export default function Navbar() {
               type="button"
               onClick={(e) => { e.preventDefault(); toggleTheme(); }}
               aria-label="Toggle Theme"
-              className="p-2 rounded-full border border-background-border bg-transparent text-content-primary transition-all hover:bg-background-default/5 dark:hover:bg-content-primary/10"
+              className="p-2 rounded-full border border-background-border bg-transparent text-content-primary transition-all hover:bg-background-default/5 dark:hover:bg-content-primary/10 relative overflow-hidden group"
             >
-              {theme === 'dark' ? <RiSunLine size={18} /> : <RiMoonLine size={18} />}
+              <motion.div
+                initial={false}
+                animate={{ rotate: theme === 'dark' ? 180 : 0, scale: theme === 'dark' ? 1 : 1.1 }}
+                transition={{ duration: 0.5, ease: "backOut" }}
+                className="flex items-center justify-center text-accent-primary"
+              >
+                {theme === 'dark' ? <RiSunLine size={18} /> : <RiMoonClearLine size={18} />}
+              </motion.div>
             </button>
             <a
               href={PERSONAL.resumeUrl}
@@ -323,7 +336,14 @@ export default function Navbar() {
               aria-label="Toggle Theme"
               className="flex justify-center items-center p-2 rounded-full text-content-secondary hover:text-content-primary focus:outline-none"
             >
-              {theme === 'dark' ? <RiSunLine size={20} /> : <RiMoonLine size={20} />}
+              <motion.div
+                initial={false}
+                animate={{ rotate: theme === 'dark' ? 180 : 0, scale: theme === 'dark' ? 1 : 1.1 }}
+                transition={{ duration: 0.5, ease: "backOut" }}
+                className="flex items-center justify-center text-accent-primary"
+              >
+                {theme === 'dark' ? <RiSunLine size={20} /> : <RiMoonClearLine size={20} />}
+              </motion.div>
             </button>
             <button
               type="button"
