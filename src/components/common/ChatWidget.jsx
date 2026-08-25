@@ -180,7 +180,7 @@ export default function ChatWidget({ isOpen, onClose }) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 15, scale: 0.95, pointerEvents: 'none' }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="absolute bottom-0 right-0 w-[288px] md:w-[342px] h-[580px] rounded-[1.5rem] bg-[#0c0d12]/95 backdrop-blur-3xl text-content-primary shadow-[0_15px_60px_-10px_rgba(227,218,201,0.25)] flex flex-col justify-between overflow-hidden pointer-events-auto border border-background-border"
+                    className="absolute bottom-0 right-0 w-[288px] md:w-[342px] h-[580px] rounded-[1.5rem] bg-background-elevated/95 backdrop-blur-3xl text-content-primary shadow-[0_15px_60px_-10px_rgba(227,218,201,0.25)] flex flex-col justify-between overflow-hidden pointer-events-auto border border-background-border"
                 >
                     {/* Ambient Brain Glow Background */}
                     <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none rounded-[1.5rem]">
@@ -211,12 +211,12 @@ export default function ChatWidget({ isOpen, onClose }) {
                                 ease: "easeInOut",
                                 delay: 1,
                             }}
-                            className="absolute top-[30%] -right-[20%] w-[250px] h-[250px] bg-[#3b82f6] rounded-full blur-[70px]"
+                            className="absolute top-[30%] -right-[20%] w-[250px] h-[250px] bg-[#3b82f6] rounded-full blur-[70px] opacity-50 dark:opacity-100"
                         />
                     </div>
 
                     {/* Header */}
-                    <div className="relative z-10 flex items-center justify-between px-5 pt-5 pb-3 border-b border-content-primary/[0.06] flex-shrink-0">
+                    <div className="relative z-10 flex items-center justify-between px-5 pt-5 pb-3 border-b border-background-border flex-shrink-0">
                         <h3 className="font-serif font-bold text-lg tracking-wide uppercase text-accent-primary">Rohit ✦</h3>
                         <button
                             onClick={onClose}
@@ -235,7 +235,7 @@ export default function ChatWidget({ isOpen, onClose }) {
 
                         {messages.length === 0 ? (
                             <div className="flex flex-col items-center justify-center h-full mb-10 fade-in mt-14">
-                                <p className="text-[17px] leading-[1.6] text-gray-200 text-center font-serif max-w-[270px] mx-auto mb-8">
+                                <p className="text-[17px] leading-[1.6] text-content-primary text-center font-serif max-w-[270px] mx-auto mb-8">
                                     Hey, I’m Rohit’s digital design assistant. I know his projects, process, skills, and design decisions. Ask away.
                                 </p>
 
@@ -244,7 +244,7 @@ export default function ChatWidget({ isOpen, onClose }) {
                                         <button
                                             key={i}
                                             onClick={() => handleSend(text)}
-                                            className="px-5 py-2.5 rounded-full border border-background-border bg-transparent text-[13px] font-medium text-content-primary hover:bg-content-primary/10 transition-colors text-center shadow-sm"
+                                            className="px-5 py-2.5 rounded-full border border-background-border bg-background-surface text-[13px] font-medium text-content-primary hover:bg-background-elevated transition-colors text-center shadow-sm"
                                         >
                                             {text}
                                         </button>
@@ -259,7 +259,7 @@ export default function ChatWidget({ isOpen, onClose }) {
                                         <span className="text-[10px] text-content-muted font-bold tracking-widest uppercase mb-1.5 mx-1">
                                             {msg.role === 'user' ? 'You' : 'Rohit'}
                                         </span>
-                                        <div className={`px-4 py-3 rounded-2xl ${msg.role === 'user' ? 'bg-[#21222c] border border-background-border text-content-primary rounded-br-sm' : 'bg-[#1a1b23] border border-background-border text-content-secondary rounded-tl-sm'}`}>
+                                        <div className={`px-4 py-3 rounded-2xl border border-background-border ${msg.role === 'user' ? 'bg-background-elevated text-content-primary rounded-br-sm' : 'bg-background-surface text-content-secondary rounded-tl-sm'}`}>
                                             <p className="text-[14px] leading-[1.6] whitespace-pre-wrap">{renderMessageContent(msg.content)}</p>
                                         </div>
                                     </div>
@@ -269,10 +269,10 @@ export default function ChatWidget({ isOpen, onClose }) {
                                 {isLoading && (
                                     <div className="flex flex-col items-start max-w-[90%]">
                                         <span className="text-[10px] text-content-muted font-bold tracking-widest uppercase mb-1.5 ml-1">Rohit</span>
-                                        <div className="bg-[#1a1b23] border border-background-border rounded-2xl rounded-tl-sm px-5 py-4 flex gap-1.5">
-                                            <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce" />
-                                            <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce [animation-delay:0.2s]" />
-                                            <div className="w-1.5 h-1.5 bg-gray-500 rounded-full animate-bounce [animation-delay:0.4s]" />
+                                        <div className="bg-background-surface border border-background-border rounded-2xl rounded-tl-sm px-5 py-4 flex gap-1.5">
+                                            <div className="w-1.5 h-1.5 bg-content-muted rounded-full animate-bounce" />
+                                            <div className="w-1.5 h-1.5 bg-content-muted rounded-full animate-bounce [animation-delay:0.2s]" />
+                                            <div className="w-1.5 h-1.5 bg-content-muted rounded-full animate-bounce [animation-delay:0.4s]" />
                                         </div>
                                     </div>
                                 )}
@@ -284,7 +284,7 @@ export default function ChatWidget({ isOpen, onClose }) {
                                             <button
                                                 key={i}
                                                 onClick={() => handleSend(text)}
-                                                className="px-3 py-1.5 rounded-full border border-background-border bg-transparent text-[11px] font-medium text-content-secondary hover:border-accent-primary/50 hover:bg-accent-primary/10 hover:text-content-primary transition-colors"
+                                                className="px-3 py-1.5 rounded-full border border-background-border bg-background-surface text-[11px] font-medium text-content-secondary hover:border-accent-primary/50 hover:bg-accent-primary/10 hover:text-content-primary transition-colors"
                                             >
                                                 {text}
                                             </button>
@@ -296,19 +296,19 @@ export default function ChatWidget({ isOpen, onClose }) {
                     </div>
 
                     {/* Footer Input */}
-                    <div className="relative z-10 p-4 border-t border-content-primary/[0.06] bg-background-default/50 flex-shrink-0">
+                    <div className="relative z-10 p-4 border-t border-background-border bg-background-default/50 flex-shrink-0">
                         <form onSubmit={(e) => { e.preventDefault(); handleSend(inputValue); }} className="relative">
                             <input
                                 type="text"
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
                                 placeholder="Ask about Rohit"
-                                className="w-full bg-background-default border border-background-border text-content-primary placeholder-gray-500 text-[14px] px-5 py-4 rounded-full outline-none focus:ring-2 focus:ring-[#e3dac9]/50 transition-all shadow-inner"
+                                className="w-full bg-background-surface border border-background-border text-content-primary placeholder-content-muted text-[14px] px-5 py-4 rounded-full outline-none focus:ring-2 focus:ring-accent-primary/50 transition-all shadow-inner"
                             />
                             <button
                                 type="submit"
                                 disabled={!inputValue.trim() || isLoading}
-                                className="absolute right-[6px] top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-[#2d2d2d] hover:bg-accent-primary disabled:bg-[#1a1a1a] disabled:text-content-muted text-content-primary rounded-full transition-all"
+                                className="absolute right-[6px] top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-background-elevated hover:bg-accent-primary hover:text-background-default disabled:bg-background-surface disabled:text-content-muted text-content-primary rounded-full transition-all border border-background-border"
                             >
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
