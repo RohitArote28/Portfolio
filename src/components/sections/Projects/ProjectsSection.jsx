@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, useTransform, useSpring, useMotionValue, useScroll } from 'framer-motion'
 import VideoCard from '../../ui/VideoCard/VideoCard'
 import Tag from '../../ui/Tag/Tag'
@@ -45,9 +46,13 @@ function ProjectText({ project, fromLeft }) {
           whileInView="visible"
           custom={0.1}
           viewport={{ once: true, margin: '-10% 0px' }}
-          className="font-serif text-[2.8rem] md:text-[3.5rem] leading-[1.1] font-normal text-content-primary tracking-normal"
+          className="font-serif text-[2.8rem] md:text-[3.5rem] leading-[1.1] font-normal text-content-primary tracking-normal w-fit"
         >
-          {project.title}
+          <Link to={project.caseStudy} className="relative inline-block group cursor-pointer w-fit pb-1">
+            <span className="relative z-10">{project.title}</span>
+            {/* Smooth left-to-right animated underline */}
+            <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-content-primary/80 transition-all duration-500 ease-[0.16,1,0.3,1] group-hover:w-full"></span>
+          </Link>
         </motion.h2>
       </div>
 

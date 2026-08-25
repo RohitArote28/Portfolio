@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
 import { PERSONAL } from '../../../constants/data'
-
 
 /**
  * Interactive "Peek" Portrait Component
@@ -9,6 +9,7 @@ import { PERSONAL } from '../../../constants/data'
  */
 function InteractivePortrait({ name }) {
   const [isHovered, setIsHovered] = useState(false)
+  const [mounted, setMounted] = useState(false)
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
 
@@ -21,16 +22,24 @@ function InteractivePortrait({ name }) {
   const rotate = useTransform(x, [0, typeof window !== 'undefined' ? window.innerWidth : 1200], [-12, 12])
 
   useEffect(() => {
+    setMounted(true)
     const handleMouseMove = (e) => {
       // Set to current mouse coordinates
       mouseX.set(e.clientX)
       mouseY.set(e.clientY)
     }
+    const handleScroll = () => {
+      setIsHovered(false)
+    }
 
     if (isHovered) {
       window.addEventListener('mousemove', handleMouseMove)
+      window.addEventListener('scroll', handleScroll, { passive: true })
     }
-    return () => window.removeEventListener('mousemove', handleMouseMove)
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [isHovered, mouseX, mouseY])
 
   return (
@@ -71,24 +80,27 @@ function InteractivePortrait({ name }) {
         </div>
       </span>
 
-      {/* Floating Portrait Node */}
-      <motion.div
-        style={{ x, y, rotate, translateX: '-50%', translateY: '-50%' }}
-        animate={{
-          opacity: isHovered ? 1 : 0,
-          scale: isHovered ? 1 : 0.8
-        }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-0 left-0 w-[180px] md:w-[220px] aspect-[4/5] rounded-xl overflow-hidden pointer-events-none z-[9999] bg-background-default border border-background-border shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
-      >
-        <img
-          src="/about_third.avif"
-          alt="Portrait of the designer"
-          className="w-full h-full object-cover"
-        />
-        {/* Subtle glassmorphism gloss */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/5 mix-blend-overlay" />
-      </motion.div>
+      {/* Floating Portrait Node via Portal so it escapes overflow-hidden parents */}
+      {mounted && createPortal(
+        <motion.div
+          style={{ x, y, rotate, translateX: '-50%', translateY: '-50%' }}
+          animate={{
+            opacity: isHovered ? 1 : 0,
+            scale: isHovered ? 1 : 0.8
+          }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed top-0 left-0 w-[180px] h-[225px] md:w-[220px] md:h-[275px] rounded-xl overflow-hidden pointer-events-none z-[9999] bg-background-default border border-background-border shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
+        >
+          <img
+            src="/about_third.avif"
+            alt="Portrait of the designer"
+            className="w-full h-full object-cover"
+          />
+          {/* Subtle glassmorphism gloss */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/5 mix-blend-overlay" />
+        </motion.div>,
+        document.body
+      )}
     </>
   )
 }
