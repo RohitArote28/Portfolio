@@ -6,7 +6,7 @@ export default function CareplusVideoSection() {
   const [videoLoaded, setVideoLoaded] = useState(false)
 
   return (
-    <section className="pb-24 overflow-hidden mt-8">
+    <section className="pb-16 md:pb-24 overflow-hidden mt-8">
       <div className="container max-w-5xl relative">
         {/* Ambient Glow behind video */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-accent-primary/10 blur-[120px] pointer-events-none" />

@@ -2,10 +2,10 @@ import { motion } from 'framer-motion'
 
 export default function CareplusHeroSection() {
   return (
-    <section className="pt-32 pb-16 relative">
+    <section className="pt-24 md:pt-32 pb-16 relative">
       {/* Soft background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-accent-primary/15 blur-[100px] pointer-events-none" />
-      <div className="container max-w-[800px] text-center flex flex-col items-center gap-8 relative z-10">
+      <div className="container max-w-[800px] text-center flex flex-col items-center gap-3 md:gap-8 relative z-10">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

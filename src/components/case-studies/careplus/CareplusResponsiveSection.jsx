@@ -2,9 +2,9 @@ import { motion } from 'framer-motion'
 
 export default function CareplusResponsiveSection() {
   return (
-    <section className="py-24">
+    <section className="py-16 md:py-24">
       <div className="container max-w-6xl">
-        <div className="mb-12 w-full max-w-[1000px] mx-auto">
+        <div className="mb-9 md:mb-12 w-full max-w-[1000px] mx-auto">
           <div className="h-[1px] w-full bg-content-primary/20 mb-3" />
           <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-content-primary mb-3">
             <span className="text-accent-primary">04</span> Responsive Design

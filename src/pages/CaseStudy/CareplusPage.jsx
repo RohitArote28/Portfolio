@@ -84,14 +84,14 @@ export default function CareplusPage() {
       </div>
 
       {/* ── 11. Up Next Navigation Footer ── */}
-      <section className="py-24 border-t border-background-border mt-16">
-        <div className="container max-w-[1000px] flex flex-col items-center justify-center text-center gap-6">
+      <section className="py-16 md:py-24 border-t border-background-border mt-12 md:mt-16">
+        <div className="container max-w-[1000px] flex flex-col items-center justify-center text-center gap-3 md:gap-6">
           <span className="text-[11px] uppercase tracking-[0.25em] text-accent-primary font-bold">
             Up Next
           </span>
           <Link
             to="/projects/synapse"
-            className="group flex flex-col items-center gap-6 text-content-primary hover:text-accent-primary transition-colors relative"
+            className="group flex flex-col items-center gap-3 md:gap-6 text-content-primary hover:text-accent-primary transition-colors relative"
           >
             <h2 className="text-[2.2rem] md:text-[4rem] font-bold tracking-tight uppercase relative z-10 transition-colors group-hover:text-accent-primary">
               Synapse Music

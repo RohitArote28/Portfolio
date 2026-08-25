@@ -26,10 +26,10 @@ export default function CareplusDesignSection() {
   ]
 
   return (
-    <section className="py-24">
+    <section className="py-16 md:py-24">
       <div className="container max-w-6xl">
         {/* Header */}
-        <div className="mb-12 w-full max-w-[1000px] mx-auto">
+        <div className="mb-9 md:mb-12 w-full max-w-[1000px] mx-auto">
           <div className="h-[1px] w-full bg-content-primary/20 mb-3" />
           <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-content-primary mb-3">
             <span className="text-accent-primary">03</span> Design
@@ -39,13 +39,13 @@ export default function CareplusDesignSection() {
 
         <div className="flex flex-col gap-32 max-w-5xl mx-auto">
           {/* Low-Fidelity Wireframes */}
-          <div className="flex flex-col gap-6 border-b border-background-border pb-16">
+          <div className="flex flex-col gap-3 md:gap-6 border-b border-background-border pb-16">
             <h3 className="text-content-primary font-[600] text-[21px] leading-[1.19] tracking-[0.231px]">Low-Fidelity Wireframes</h3>
             <p className="text-content-secondary text-[17px] font-normal leading-[1.47] tracking-[-0.374px] max-w-3xl mb-4">
               Before developing high-fidelity user interfaces, I designed low-fidelity concepts. This mapping process allowed me to structure the patient appointment booking system, specialized doctor profiles, and specialized search directories for smooth navigation paths.
             </p>
 
-            <div className="flex flex-col md:flex-row gap-6 w-full mt-6">
+            <div className="flex flex-col md:flex-row gap-3 md:gap-6 w-full mt-6">
               <img
                 src="/low-fi%20careplus1.avif"
                 alt="CarePlus Low-Fidelity Wireframe 1"
@@ -104,7 +104,7 @@ export default function CareplusDesignSection() {
                 <h3 className="text-content-primary font-[600] text-[21px] leading-[1.19] tracking-[0.231px] mb-6">
                   {block.id} {block.title}
                 </h3>
-                <p className="text-content-secondary text-[17px] font-normal leading-[1.47] tracking-[-0.374px] mb-10">
+                <p className="text-content-secondary text-[17px] font-normal leading-[1.47] tracking-[-0.374px] mb-6 md:mb-10">
                   {block.text}
                 </p>
 

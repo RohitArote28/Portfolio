@@ -9,10 +9,10 @@ export default function CareplusDefineSection() {
   ]
 
   return (
-    <section className="py-24">
+    <section className="py-16 md:py-24">
       <div className="container max-w-5xl">
         {/* Header */}
-        <div className="mb-12 w-full max-w-[1000px] mx-auto">
+        <div className="mb-9 md:mb-12 w-full max-w-[1000px] mx-auto">
           <div className="h-[1px] w-full bg-content-primary/20 mb-3" />
           <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-content-primary mb-3">
             <span className="text-accent-primary">02</span> Define
@@ -21,7 +21,7 @@ export default function CareplusDefineSection() {
         </div>
 
         {/* Product Vision */}
-        <div className="flex flex-col items-center text-center mb-16">
+        <div className="flex flex-col items-center text-center mb-12 md:mb-16">
           <span className="text-content-secondary text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] mb-4">
             PRODUCT VISION
           </span>
@@ -36,7 +36,7 @@ export default function CareplusDefineSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="bg-black/[0.04] dark:bg-white/[0.02] border border-background-border rounded-2xl p-8 md:p-12 mb-20 max-w-4xl mx-auto shadow-lg"
+          className="bg-black/[0.04] dark:bg-white/[0.02] border border-background-border rounded-2xl p-5 md:p-12 mb-20 max-w-4xl mx-auto shadow-lg"
         >
           <h4 className="text-[21px] font-[600] leading-[1.19] tracking-[0.231px] text-content-primary mb-6">Problem Statement</h4>
           <p className="text-content-secondary text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
@@ -53,7 +53,7 @@ export default function CareplusDefineSection() {
           className="flex flex-col md:flex-row justify-between items-center md:items-start max-w-4xl mx-auto relative"
         >
           {journeySteps.map((step, i) => (
-            <div key={i} className="flex flex-row md:flex-col items-center md:flex-1 relative w-full md:w-auto py-6 md:py-0 text-center">
+            <div key={i} className="flex flex-row md:flex-col items-center md:flex-1 relative w-full md:w-auto py-4 md:py-0 text-center">
               {/* Divider between items on desktop */}
               {i !== 0 && (
                 <div className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-32 bg-content-primary/5" />

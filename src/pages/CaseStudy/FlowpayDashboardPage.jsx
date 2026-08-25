@@ -39,7 +39,7 @@ export default function FlowpayDashboardPage() {
       </Helmet>
 
       {/* ── 1. Hero Title Section ── */}
-      <section className="pt-32 pb-16 relative">
+      <section className="pt-24 md:pt-32 pb-16 relative">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-accent-primary/20 blur-[100px] pointer-events-none" />
         <div className="container max-w-4xl flex flex-col items-center text-center relative z-10">
           <h1 className="text-[40px] md:text-[56px] font-semibold leading-[1.07] tracking-[-0.28px] text-content-primary mb-6">
@@ -56,11 +56,11 @@ export default function FlowpayDashboardPage() {
       {/* ── 2. Meta Details Grid ── */}
       <section className="pb-16 pt-8">
         <div className="container max-w-5xl">
-          <div className="flex flex-col mb-8">
+          <div className="flex flex-col mb-6 md:mb-8">
             <h4 className="text-content-secondary text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] mb-2">Project Overview</h4>
             <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-content-primary">Work overview</h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             <div className="bg-black/[0.04] dark:bg-white/[0.02] rounded-[10px] p-5 md:p-6 flex flex-col gap-1.5 items-center justify-center text-center border border-background-border">
               <span className="text-[12px] uppercase tracking-[-0.12px] font-normal leading-[1.0] text-content-secondary">Role</span>
               <span className="text-[14px] text-content-primary font-semibold leading-[1.29] tracking-[-0.224px]">UI/UX Designer</span>
@@ -145,14 +145,14 @@ export default function FlowpayDashboardPage() {
       </div>
 
       {/* ── 10. Up Next Navigation Footer ── */}
-      <section className="py-24 border-t border-background-border">
-        <div className="container max-w-[1000px] flex flex-col items-center justify-center text-center gap-6">
+      <section className="py-16 md:py-24 border-t border-background-border">
+        <div className="container max-w-[1000px] flex flex-col items-center justify-center text-center gap-3 md:gap-6">
           <span className="text-[11px] uppercase tracking-[0.25em] text-content-secondary font-bold">
             Up Next
           </span>
           <Link
             to="/projects/careplus"
-            className="group flex flex-col items-center gap-6 text-content-primary hover:text-accent-primary transition-colors relative"
+            className="group flex flex-col items-center gap-3 md:gap-6 text-content-primary hover:text-accent-primary transition-colors relative"
           >
             <h2 className="text-[2rem] md:text-[3.5rem] font-bold tracking-tight uppercase relative z-10 transition-colors group-hover:text-accent-primary">
               Careplus

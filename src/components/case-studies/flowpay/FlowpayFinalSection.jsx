@@ -2,10 +2,10 @@ import { motion } from 'framer-motion'
 
 export default function FlowpayFinalSection() {
   return (
-    <section className="py-24">
+    <section className="py-16 md:py-24">
       <div className="container max-w-5xl">
         {/* Header */}
-        <div className="mb-12 w-full max-w-[1000px] mx-auto">
+        <div className="mb-9 md:mb-12 w-full max-w-[1000px] mx-auto">
           <div className="h-[1px] w-full bg-content-primary/20 mb-3" />
           <h2 className="text-content-primary font-semibold text-[34px] leading-[1.47] tracking-[-0.374px] mb-3">
             <span className="text-accent-primary">04</span> Final UI
@@ -19,7 +19,7 @@ export default function FlowpayFinalSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="pl-0 md:pl-16 max-w-4xl mb-16"
+          className="pl-0 md:pl-16 max-w-4xl mb-12 md:mb-16"
         >
           <h3 className="text-content-primary font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] mb-1">Final Experience</h3>
           <p className="text-content-secondary text-[17px] font-normal leading-[1.47] tracking-[-0.374px]">
@@ -51,7 +51,7 @@ export default function FlowpayFinalSection() {
         </motion.div>
 
         {/* View Prototype Button */}
-        <div className="w-full flex justify-center mt-12 relative z-50">
+        <div className="w-full flex justify-center mt-9 md:mt-12 relative z-50">
           <motion.a
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.95 }}

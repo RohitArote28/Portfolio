@@ -9,10 +9,10 @@ export default function FlowpayDefineSection() {
   ]
 
   return (
-    <section className="py-24">
+    <section className="py-16 md:py-24">
       <div className="container max-w-5xl">
         {/* Header */}
-        <div className="mb-12 w-full max-w-[1000px] mx-auto">
+        <div className="mb-9 md:mb-12 w-full max-w-[1000px] mx-auto">
           <div className="h-[1px] w-full bg-content-primary/20 mb-3" />
           <h2 className="text-content-primary font-semibold text-[34px] leading-[1.47] tracking-[-0.374px] mb-3">
             <span className="text-accent-primary">02</span> Define
@@ -35,9 +35,9 @@ export default function FlowpayDefineSection() {
         </motion.div>
 
         {/* Design Goals */}
-        <div className="flex flex-col items-center mb-10">
-          <h3 className="text-content-primary font-semibold text-[21px] leading-[1.19] tracking-[0.231px] mb-10 text-center">Design goals</h3>
-          <div className="flex flex-col gap-4 w-full max-w-[500px]">
+        <div className="flex flex-col items-center mb-6 md:mb-10">
+          <h3 className="text-content-primary font-semibold text-[21px] leading-[1.19] tracking-[0.231px] mb-6 md:mb-10 text-center">Design goals</h3>
+          <div className="flex flex-col gap-3 md:gap-4 w-full max-w-[500px]">
             {goals.map((goal, i) => (
               <motion.div
                 key={goal}
@@ -45,7 +45,7 @@ export default function FlowpayDefineSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="py-5 px-6 rounded-2xl bg-gradient-to-b from-black/[0.04] to-black/[0.01] dark:from-[#3a3a3e] dark:to-[#2c2c30] border border-background-border text-center text-content-primary font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] shadow-sm"
+                className="py-5 px-4 md:px-6 rounded-2xl bg-gradient-to-b from-black/[0.04] to-black/[0.01] dark:from-[#3a3a3e] dark:to-[#2c2c30] border border-background-border text-center text-content-primary font-semibold text-[17px] leading-[1.24] tracking-[-0.374px] shadow-sm"
               >
                 {goal}
               </motion.div>

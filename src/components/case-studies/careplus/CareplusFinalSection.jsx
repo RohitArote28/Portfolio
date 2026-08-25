@@ -2,10 +2,10 @@ import { motion } from 'framer-motion'
 
 export default function CareplusFinalSection() {
   return (
-    <section className="py-24">
+    <section className="py-16 md:py-24">
       <div className="container max-w-6xl">
         {/* Header */}
-        <div className="mb-12 w-full max-w-[1000px] mx-auto">
+        <div className="mb-9 md:mb-12 w-full max-w-[1000px] mx-auto">
           <div className="h-[1px] w-full bg-content-primary/20 mb-3" />
           <h2 className="text-[34px] font-[600] leading-[1.47] tracking-[-0.374px] text-content-primary mb-3">
             <span className="text-accent-primary">05</span> Final UI
@@ -48,7 +48,7 @@ export default function CareplusFinalSection() {
         </motion.div>
 
         {/* View Prototype Button */}
-        <div className="w-full flex justify-center mt-12 relative z-50">
+        <div className="w-full flex justify-center mt-9 md:mt-12 relative z-50">
           <motion.a
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.95 }}
