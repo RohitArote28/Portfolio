@@ -126,7 +126,7 @@ export default function ChatWidget({ isOpen, onClose }) {
             let res;
 
             const reqBody = {
-                model: "groq/compound-mini",
+                model: "openai/gpt-oss-20b",
                 messages: [
                     { role: "system", content: getSystemPrompt() },
                     ...newMessages

@@ -1,15 +1,13 @@
 [
-  "canopylabs/orpheus-v1-english",
-  "groq/compound-mini",
-  "openai/gpt-oss-20b",
-  "whisper-large-v3-turbo",
-  "allam-2-7b",
+  "qwen/qwen3.8-27b",
   "openai/gpt-oss-safeguard-20b",
-  "meta-llama/llama-prompt-guard-2-22m",
-  "groq/compound",
   "openai/gpt-oss-120b",
-  "meta-llama/llama-prompt-guard-2-86m",
-  "canopylabs/orpheus-arabic-saudi",
+  "whisper-large-v3-turbo",
   "whisper-large-v3",
-  "qwen/qwen3.6-27b"
+  "allam-2-7b",
+  "meta-llama/llama-prompt-guard-2-86m",
+  "meta-llama/llama-prompt-guard-2-22m",
+  "canopylabs/orpheus-arabic-saudi",
+  "canopylabs/orpheus-v1-english",
+  "openai/gpt-oss-20b"
 ]

@@ -46,7 +46,7 @@ CRITICAL RULES:
 
         // 3. Force safe constraints (never trust the client for model or max_tokens)
         const securePayload = {
-            model: "groq/compound-mini",
+            model: "openai/gpt-oss-20b",
             temperature: 0.6,
             max_tokens: 300,
             messages: [
