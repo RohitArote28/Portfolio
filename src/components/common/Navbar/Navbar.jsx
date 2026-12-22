@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { RiMenu3Line, RiCloseLine, RiSunLine, RiMoonLine, RiMoonClearLine } from 'react-icons/ri'
+import { RiMenu3Line, RiCloseLine, RiSunLine, RiMoonClearLine } from 'react-icons/ri'
 import { NAV_LINKS, PERSONAL } from '../../../constants/data'
 
 const mobileMenuVariants = {

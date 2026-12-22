@@ -1,11 +1,8 @@
 import { useRef, useState, useEffect } from 'react'
-import { motion, useTransform, useSpring, useMotionValue, useScroll } from 'framer-motion'
+import { motion, useTransform, useSpring, useMotionValue } from 'framer-motion'
 import VideoCard from '../../ui/VideoCard/VideoCard'
-import Tag from '../../ui/Tag/Tag'
 import CaseStudyButton from '../../ui/Button/CaseStudyButton'
 import { PROJECTS } from '../../../constants/data'
-
-import ScrollReveal from '../../ui/ScrollReveal/ScrollReveal'
 
 /* ── Shared reveal transition ── */
 const revealVariants = {

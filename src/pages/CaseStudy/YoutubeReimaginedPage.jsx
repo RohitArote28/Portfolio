@@ -256,7 +256,7 @@ export default function YoutubeReimaginedPage() {
                 controls={false}
                 className={`w-full h-auto pointer-events-none block object-cover relative z-10 transition-opacity duration-500 rounded-[18px] md:rounded-[18px] ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
                 onError={() => setVideoError(true)}
-                onLoadedData={(e) => {
+                onLoadedData={() => {
                   setVideoLoaded(true);
                 }}
               >

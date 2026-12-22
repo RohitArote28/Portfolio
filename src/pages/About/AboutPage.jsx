@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
-import { RiArrowRightUpLine, RiArrowRightLine, RiRobot2Fill, RiFlashlightFill, RiPenNibFill, RiBrushFill } from 'react-icons/ri'
+import { RiRobot2Fill, RiFlashlightFill, RiPenNibFill, RiBrushFill } from 'react-icons/ri'
 import { SiFigma, SiMiro, SiFramer, SiHtml5, SiCss } from 'react-icons/si'
 import { PERSONAL } from '../../constants/data'
 import { getImageDimensions } from '../../utils/imageDimensions'

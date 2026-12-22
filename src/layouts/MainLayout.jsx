@@ -56,7 +56,7 @@ export default function MainLayout({ children }) {
         }
       }
 
-      if (footerEl) {
+      if (footerEl && window.scrollY > 50) {
         const top = footerEl.getBoundingClientRect().top;
         if (top <= window.innerHeight - 50) {
           newVisible = false;
@@ -68,11 +68,25 @@ export default function MainLayout({ children }) {
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
 
-    // Slight delay to ensure child components are mounted before first check
-    requestAnimationFrame(handleScroll);
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(handleScroll)
+      : null;
+    if (resizeObserver) {
+      resizeObserver.observe(document.body);
+    }
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    // Run immediately on mount and on the next frame for initial stability
+    handleScroll();
+    const rafId = requestAnimationFrame(handleScroll);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (resizeObserver) resizeObserver.disconnect();
+    }
   }, [isHome]);
 
   useEffect(() => {
@@ -172,7 +186,7 @@ export default function MainLayout({ children }) {
       />
 
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="outline-none">
+      <main id="main-content" tabIndex={-1} className="outline-none min-h-screen">
         {children}
       </main>
       <Footer />
@@ -252,8 +266,8 @@ export default function MainLayout({ children }) {
                 <img
                   src="/ai-icon.webp?v=2"
                   alt="AI Assistant"
-                  className="w-[88%] h-[88%] object-cover rounded-full pointer-events-none"
-                  loading="lazy"
+                  className="no-lazy w-[88%] h-[88%] object-cover rounded-full pointer-events-none"
+                  loading="eager"
                 />
               </motion.div>
             )}
