@@ -1,13 +1,19 @@
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react'
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'framer-motion'
 import { PROJECTS } from '../../../constants/data'
 import { introAudio } from '../../../utils/introAudio'
 
 /**
- * Experimental Audio-Reactive Kinetic Showreel (>= 10s before reveal):
- * - Act 1 (0 - 3800ms): Liquid SVG contour, hollow-stroke placeholders -> live kinetic typewriter
- * - Act 2 (3800 - 10600ms): Counter-scrolling giant marquee typography + 3D floating project mockups
- * - Act 3 (10600 - 12200ms): Audio-reactive concentric eclipse & typed signature lockup
+ * Audio-Reactive Kinetic Showreel (GPU-driven, zero per-frame React re-renders):
+ * - Act 1 (0 - 3800ms): Liquid contour, audio horizon & kinetic typewriter
+ * - Act 2 (3800 - 10600ms): Counter-scrolling marquee typography + floating project mockups
+ * - Act 3 (10600 - 12200ms): Concentric eclipse & typed signature lockup
  * - Act 4 (12200 - 13150ms): Luminous horizon slit + split architectural shutter reveal
  */
 const ACT_1_END = 3800
@@ -80,62 +86,81 @@ const EXHIBITION_PROJECTS = [
   },
 ]
 
-/** Smooth breathing caret */
+const CHAPTER_SEGMENTS = [
+  { label: 'Draft', start: 0, duration: ACT_1_END },
+  { label: 'Synapse', start: ACT_1_END, duration: REEL_SLOT_MS },
+  { label: 'YouTube', start: ACT_1_END + REEL_SLOT_MS, duration: REEL_SLOT_MS },
+  { label: 'Flowpay', start: ACT_1_END + REEL_SLOT_MS * 2, duration: REEL_SLOT_MS },
+  { label: 'Careplus', start: ACT_1_END + REEL_SLOT_MS * 3, duration: REEL_SLOT_MS },
+]
+
+/** Smooth breathing caret (GPU opacity only) */
 function SmoothCaret({ className = '' }) {
   return (
     <motion.span
       aria-hidden="true"
       animate={{ opacity: [0.95, 0.15, 0.95] }}
       transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
-      className={`inline-block w-[2px] h-[0.88em] ml-[3px] align-[-0.08em] bg-accent-primary ${className}`}
+      className={`inline-block w-[2px] h-[0.86em] ml-[3px] align-[-0.08em] bg-accent-primary will-change-[opacity] ${className}`}
     />
   )
 }
 
-/** Timeline-synced typewriter with smooth fading ghost placeholder */
+/** Self-contained typewriter (only re-renders this tiny span, never the stage) */
 function TypedLine({
   text,
-  elapsedMs,
-  startMs,
+  startMs = 0,
   msPerChar = 36,
   placeholder = '',
   showCursor = true,
   className = '',
 }) {
-  const localElapsed = Math.max(0, elapsedMs - startMs)
-  const charCount = Math.min(text.length, Math.floor(localElapsed / msPerChar))
-  const isStarted = elapsedMs >= startMs
+  const [charCount, setCharCount] = useState(startMs === 0 ? 1 : 0)
+  const started = charCount > 0
+
+  useEffect(() => {
+    let intervalId = null
+    const startTimer = setTimeout(() => {
+      let current = 1
+      setCharCount(1)
+      if (text.length <= 1) return
+      intervalId = setInterval(() => {
+        current += 1
+        setCharCount(current)
+        if (current >= text.length) {
+          clearInterval(intervalId)
+          intervalId = null
+        }
+      }, msPerChar)
+    }, startMs)
+
+    return () => {
+      clearTimeout(startTimer)
+      if (intervalId) clearInterval(intervalId)
+    }
+  }, [text, startMs, msPerChar])
+
   const isFinished = charCount >= text.length
-  const visibleText = text.slice(0, charCount)
+  const visibleText = text.slice(0, Math.min(text.length, charCount))
 
   return (
-    <span className={`relative inline-block ${className}`}>
-      {placeholder && (
-        <span
-          className={`transition-opacity duration-500 ease-out text-content-primary/15 border-b border-dashed border-content-primary/20 pb-0.5 select-none ${
-            isStarted ? 'opacity-0 absolute inset-0 pointer-events-none' : 'opacity-100'
-          }`}
-        >
+    <span className={`inline ${className}`}>
+      {!started && placeholder ? (
+        <span className="text-content-primary/15 border-b border-dashed border-content-primary/20 pb-0.5 select-none">
           {placeholder}
         </span>
-      )}
-
-      {isStarted && (
-        <motion.span
-          initial={{ opacity: 0.45 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.25 }}
-        >
+      ) : (
+        <span>
           {visibleText}
           {showCursor && !isFinished && <SmoothCaret />}
-        </motion.span>
+        </span>
       )}
     </span>
   )
 }
 
-/** Live letterpress rewrite over hollow-stroke ghost placeholder */
-function LetterpressRewrite({ elapsedMs, startMs }) {
+/** Self-contained letterpress rewrite (isolated re-renders) */
+function LetterpressRewrite({ startMs = 850 }) {
   const frames = useMemo(() => {
     const seq = []
     const prefix = 'into interfaces that '
@@ -157,16 +182,34 @@ function LetterpressRewrite({ elapsedMs, startMs }) {
     return seq
   }, [])
 
-  const msPerStep = 40
-  const localElapsed = Math.max(0, elapsedMs - startMs)
-  const stepIdx = elapsedMs < startMs
-    ? -1
-    : Math.min(frames.length - 1, Math.floor(localElapsed / msPerStep))
+  const [stepIdx, setStepIdx] = useState(-1)
+
+  useEffect(() => {
+    let intervalId = null
+    const startTimer = setTimeout(() => {
+      let current = 0
+      setStepIdx(0)
+      intervalId = setInterval(() => {
+        current += 1
+        if (current >= frames.length) {
+          clearInterval(intervalId)
+          intervalId = null
+          return
+        }
+        setStepIdx(current)
+      }, 40)
+    }, startMs)
+
+    return () => {
+      clearTimeout(startTimer)
+      if (intervalId) clearInterval(intervalId)
+    }
+  }, [frames, startMs])
 
   if (stepIdx < 0) {
     return (
       <span
-        className="font-serif italic font-normal text-transparent select-none"
+        className="font-serif italic font-normal text-content-primary/20 md:text-transparent select-none"
         style={{ WebkitTextStroke: '1px rgba(var(--text-primary), 0.22)' }}
       >
         into interfaces that feel effortless.
@@ -179,108 +222,77 @@ function LetterpressRewrite({ elapsedMs, startMs }) {
   const accentPart = current.text.slice(current.accentFrom)
 
   return (
-    <span className="relative inline">
+    <span className="inline">
       <span className="text-content-primary">{plainPart}</span>
       <span className="font-serif italic font-normal text-accent-primary">{accentPart}</span>
-      <SmoothCaret className="w-[2.5px] ml-1" />
+      <SmoothCaret className="w-[2px] md:w-[2.5px] ml-1" />
     </span>
   )
 }
 
-/** Audio-reactive SVG wave horizon running smoothly across the background */
-function AudioHorizonWave({ elapsedMs, energy }) {
-  const t = elapsedMs * 0.0022
-  const amp = 6 + energy * 24
+/** Organic contour frame (GPU transform only on mobile, smooth morph on desktop) */
+function LiquidMorphBackdrop({ energyMv, isMobile }) {
+  const scale = useTransform(energyMv, [0, 1], [1, 1.09])
+  const staticD =
+    'M300,48 C445,62 550,162 538,300 C524,442 428,548 300,538 C172,526 52,432 62,300 C74,168 158,36 300,48 Z'
 
-  const buildWavePath = (phaseOffset, ampScale) => {
-    const points = []
-    const steps = 24
-    for (let i = 0; i <= steps; i++) {
-      const x = (i / steps) * 1200
-      const env = Math.sin((i / steps) * Math.PI)
-      const y = 40 + Math.sin(i * 0.55 + t + phaseOffset) * amp * ampScale * env
-      points.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`)
-    }
-    return points.join(' ')
-  }
-
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1200 80"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 w-full h-[90px] opacity-35"
-    >
-      <path
-        d={buildWavePath(0, 1)}
-        fill="none"
-        stroke="rgba(var(--accent-primary), 0.45)"
-        strokeWidth="1"
-      />
-      <path
-        d={buildWavePath(1.4, 0.58)}
-        fill="none"
-        stroke="rgba(var(--accent-primary), 0.2)"
-        strokeWidth="0.75"
-      />
-    </svg>
-  )
-}
-
-/** Organic SVG morphing liquid contour frame */
-function LiquidMorphBackdrop({ energy }) {
   return (
     <motion.svg
       aria-hidden="true"
       viewBox="0 0 600 600"
-      animate={{ rotate: 360, scale: 1 + energy * 0.08 }}
-      transition={{
-        rotate: { duration: 36, repeat: Infinity, ease: 'linear' },
-        scale: { duration: 0.18, ease: 'easeOut' },
-      }}
-      className="pointer-events-none absolute w-[520px] h-[520px] md:w-[680px] md:h-[680px] opacity-[0.14]"
+      style={{ scale }}
+      animate={{ rotate: 360 }}
+      transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
+      className="pointer-events-none absolute w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] md:w-[680px] md:h-[680px] opacity-[0.14] will-change-transform"
     >
-      <motion.path
-        fill="none"
-        stroke="rgba(var(--accent-primary), 0.9)"
-        strokeWidth="1"
-        initial={{
-          d: 'M300,60 C430,60 540,170 540,300 C540,430 430,540 300,540 C170,540 60,430 60,300 C60,170 170,60 300,60 Z',
-        }}
-        animate={{
-          d: [
-            'M300,60 C430,60 540,170 540,300 C540,430 430,540 300,540 C170,540 60,430 60,300 C60,170 170,60 300,60 Z',
-            'M300,45 C450,75 555,155 535,300 C515,445 425,555 300,535 C175,515 45,425 65,300 C85,175 150,15 300,45 Z',
-            'M300,70 C420,40 520,185 545,300 C570,415 415,530 300,545 C185,560 75,445 55,300 C35,155 180,100 300,70 Z',
-            'M300,60 C430,60 540,170 540,300 C540,430 430,540 300,540 C170,540 60,430 60,300 C60,170 170,60 300,60 Z',
-          ],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-      />
+      {isMobile ? (
+        <path
+          d={staticD}
+          fill="none"
+          stroke="rgba(var(--accent-primary), 0.9)"
+          strokeWidth="1"
+        />
+      ) : (
+        <motion.path
+          fill="none"
+          stroke="rgba(var(--accent-primary), 0.9)"
+          strokeWidth="1"
+          initial={{
+            d: 'M300,60 C430,60 540,170 540,300 C540,430 430,540 300,540 C170,540 60,430 60,300 C60,170 170,60 300,60 Z',
+          }}
+          animate={{
+            d: [
+              'M300,60 C430,60 540,170 540,300 C540,430 430,540 300,540 C170,540 60,430 60,300 C60,170 170,60 300,60 Z',
+              'M300,45 C450,75 555,155 535,300 C515,445 425,555 300,535 C175,515 45,425 65,300 C85,175 150,15 300,45 Z',
+              'M300,70 C420,40 520,185 545,300 C570,415 415,530 300,545 C185,560 75,445 55,300 C35,155 180,100 300,70 Z',
+              'M300,60 C430,60 540,170 540,300 C540,430 430,540 300,540 C170,540 60,430 60,300 C60,170 170,60 300,60 Z',
+            ],
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      )}
     </motion.svg>
   )
 }
 
 /** Act 1: Liquid morph lens, audio horizon & live typewriter */
-function ActOneExperimental({ elapsedMs, energy }) {
+function ActOneExperimental({ energyMv, isMobile }) {
   return (
     <motion.div
       key="act-1"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, y: -20, scale: 0.985 }}
-      transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
-      className="absolute inset-0 flex items-center justify-center px-6 md:px-14"
+      exit={{ opacity: 0, y: -18, scale: 0.985 }}
+      transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
+      className="absolute inset-0 flex items-center justify-center px-6 sm:px-10 md:px-14 overflow-hidden"
     >
-      <LiquidMorphBackdrop energy={energy} />
-      <AudioHorizonWave elapsedMs={elapsedMs} energy={energy} />
+      <LiquidMorphBackdrop energyMv={energyMv} isMobile={isMobile} />
 
-      <div className="relative z-10 w-full max-w-[980px] mx-auto flex flex-col items-start md:items-center text-left md:text-center">
-        <div className="mb-6 flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] sm:tracking-[0.22em] text-content-secondary">
+      <div className="relative z-10 w-full max-w-[340px] sm:max-w-[560px] md:max-w-[980px] mx-auto flex flex-col items-center text-center">
+        <div className="mb-5 md:mb-6 flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4 gap-y-1 text-[9.5px] sm:text-[11px] font-mono uppercase tracking-[0.14em] sm:tracking-[0.22em] text-content-secondary">
           <TypedLine
             text="ROHIT AROTE"
             placeholder="[ AUTHOR ]"
-            elapsedMs={elapsedMs}
             startMs={120}
             msPerChar={32}
             showCursor={false}
@@ -289,35 +301,33 @@ function ActOneExperimental({ elapsedMs, energy }) {
           <TypedLine
             text="PRODUCT DESIGNER"
             placeholder="[ DISCIPLINE ]"
-            elapsedMs={elapsedMs}
             startMs={450}
             msPerChar={26}
             showCursor={false}
           />
         </div>
 
-        <div className="space-y-1 md:space-y-2">
-          <div className="text-[clamp(2.2rem,5.5vw,4.5rem)] font-bold tracking-[-0.04em] leading-[1.06] text-content-primary">
+        <div className="w-full space-y-1.5 md:space-y-2">
+          <div className="text-[clamp(1.6rem,5.5vw,4.5rem)] font-bold tracking-[-0.03em] md:tracking-[-0.04em] leading-[1.12] md:leading-[1.06] text-content-primary text-balance">
             <TypedLine
               text="Turning complex ideas"
               placeholder="Turning complex ideas"
-              elapsedMs={elapsedMs}
               startMs={320}
               msPerChar={28}
               showCursor={false}
             />
           </div>
 
-          <h2 className="text-[clamp(2.1rem,5.3vw,4.4rem)] font-bold tracking-[-0.035em] leading-[1.1] min-h-[1.3em]">
-            <LetterpressRewrite elapsedMs={elapsedMs} startMs={850} />
+          <h2 className="text-[clamp(1.5rem,5.2vw,4.4rem)] font-bold tracking-[-0.025em] md:tracking-[-0.035em] leading-[1.18] md:leading-[1.1] min-h-[2.4em] md:min-h-[1.3em] text-balance">
+            <LetterpressRewrite startMs={850} />
           </h2>
         </div>
 
         <motion.div
           initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: elapsedMs > 2200 ? 1 : 0, y: elapsedMs > 2200 ? 0 : 12 }}
-          transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
-          className="mt-12 flex flex-wrap items-center md:justify-center gap-x-8 gap-y-2 text-[11px] font-mono uppercase tracking-[0.2em] text-content-secondary"
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 2.15, ease: EASE_EDITORIAL }}
+          className="mt-9 md:mt-12 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-8 gap-y-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] sm:tracking-[0.2em] text-content-secondary"
         >
           <span>01 · Research</span>
           <span className="text-accent-primary/50">×</span>
@@ -330,26 +340,33 @@ function ActOneExperimental({ elapsedMs, energy }) {
   )
 }
 
-/** Floating 3D mockups with scanning sheen on cinema frames */
-function FloatingArtworkLayer({ project }) {
+/** Floating mockups optimized for locked 60fps on mobile GPUs */
+function FloatingArtworkLayer({ project, isMobile }) {
+  const imgProps = {
+    decoding: 'async',
+    loading: 'eager',
+  }
+
   if (project.layout === 'phones') {
     return (
       <div className="relative w-full h-full flex items-center justify-center">
         <motion.img
+          {...imgProps}
           src={project.images[0]}
           alt={project.displayWord}
-          initial={{ opacity: 0, y: 65, x: '6%', rotate: -9, scale: 0.85 }}
-          animate={{ opacity: 1, y: -26, x: '17%', rotate: -5, scale: 0.95 }}
-          transition={{ duration: 0.95, ease: EASE_EDITORIAL }}
-          className="shrink-0 w-[56%] sm:w-[46%] md:w-[40%] max-w-[380px] max-h-[270px] sm:max-h-[360px] md:max-h-[440px] h-auto object-contain drop-shadow-[0_36px_70px_rgba(0,0,0,0.55)] z-20 will-change-transform"
+          initial={{ opacity: 0, y: 42, x: '6%', rotate: -7, scale: 0.88 }}
+          animate={{ opacity: 1, y: -18, x: '15%', rotate: -4, scale: 0.96 }}
+          transition={{ duration: 0.85, ease: EASE_EDITORIAL }}
+          className="shrink-0 w-[52%] sm:w-[46%] md:w-[40%] max-w-[380px] max-h-[250px] sm:max-h-[360px] md:max-h-[440px] h-auto object-contain md:drop-shadow-[0_36px_70px_rgba(0,0,0,0.55)] z-20 will-change-transform"
         />
         <motion.img
+          {...imgProps}
           src={project.images[1]}
           alt={`${project.displayWord} screen`}
-          initial={{ opacity: 0, y: 85, x: '-6%', rotate: 11, scale: 0.88 }}
-          animate={{ opacity: 1, y: 20, x: '-17%', rotate: 6, scale: 0.96 }}
-          transition={{ duration: 1.0, delay: 0.08, ease: EASE_EDITORIAL }}
-          className="shrink-0 -ml-[34px] sm:-ml-[44px] md:-ml-[50px] w-[56%] sm:w-[46%] md:w-[40%] max-w-[380px] max-h-[270px] sm:max-h-[360px] md:max-h-[440px] h-auto object-contain drop-shadow-[0_28px_55px_rgba(0,0,0,0.45)] z-10 will-change-transform"
+          initial={{ opacity: 0, y: 54, x: '-6%', rotate: 9, scale: 0.9 }}
+          animate={{ opacity: 1, y: 16, x: '-15%', rotate: 5, scale: 0.96 }}
+          transition={{ duration: 0.9, delay: 0.06, ease: EASE_EDITORIAL }}
+          className="shrink-0 -ml-[30px] sm:-ml-[44px] md:-ml-[50px] w-[52%] sm:w-[46%] md:w-[40%] max-w-[380px] max-h-[250px] sm:max-h-[360px] md:max-h-[440px] h-auto object-contain md:drop-shadow-[0_28px_55px_rgba(0,0,0,0.45)] z-10 will-change-transform"
         />
       </div>
     )
@@ -359,28 +376,31 @@ function FloatingArtworkLayer({ project }) {
     return (
       <div className="relative w-full h-full flex items-center justify-center">
         <motion.img
+          {...imgProps}
           src={project.images[0]}
           alt={`${project.displayWord} layer 1`}
-          initial={{ opacity: 0, x: '4%', y: 30, rotate: 2, scale: 0.82 }}
-          animate={{ opacity: 0.9, x: '22%', y: '-14%', rotate: 7, scale: 0.86 }}
-          transition={{ duration: 0.95, ease: EASE_EDITORIAL }}
-          className="absolute w-[54%] max-w-[330px] rounded-xl border border-background-border/80 shadow-2xl object-contain will-change-transform"
+          initial={{ opacity: 0, x: '4%', y: 20, rotate: 2, scale: 0.85 }}
+          animate={{ opacity: 0.88, x: '20%', y: '-12%', rotate: 6, scale: 0.86 }}
+          transition={{ duration: 0.85, ease: EASE_EDITORIAL }}
+          className="absolute w-[52%] max-w-[330px] rounded-xl border border-background-border/70 md:shadow-2xl object-contain will-change-transform"
         />
         <motion.img
+          {...imgProps}
           src={project.images[1]}
           alt={`${project.displayWord} layer 2`}
-          initial={{ opacity: 0, x: '-4%', y: 30, rotate: -2, scale: 0.82 }}
-          animate={{ opacity: 0.92, x: '-22%', y: '-4%', rotate: -7, scale: 0.88 }}
-          transition={{ duration: 0.95, delay: 0.06, ease: EASE_EDITORIAL }}
-          className="absolute w-[54%] max-w-[330px] rounded-xl border border-background-border/80 shadow-2xl object-contain will-change-transform"
+          initial={{ opacity: 0, x: '-4%', y: 20, rotate: -2, scale: 0.85 }}
+          animate={{ opacity: 0.9, x: '-20%', y: '-3%', rotate: -6, scale: 0.88 }}
+          transition={{ duration: 0.85, delay: 0.05, ease: EASE_EDITORIAL }}
+          className="absolute w-[52%] max-w-[330px] rounded-xl border border-background-border/70 md:shadow-2xl object-contain will-change-transform"
         />
         <motion.img
+          {...imgProps}
           src={project.images[2]}
           alt={project.displayWord}
-          initial={{ opacity: 0, y: 45, scale: 0.92 }}
+          initial={{ opacity: 0, y: 30, scale: 0.93 }}
           animate={{ opacity: 1, y: '10%', scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.1, ease: EASE_EDITORIAL }}
-          className="relative z-20 w-[68%] max-w-[420px] rounded-xl border border-background-border shadow-[0_40px_80px_rgba(0,0,0,0.6)] object-contain will-change-transform"
+          transition={{ duration: 0.82, delay: 0.08, ease: EASE_EDITORIAL }}
+          className="relative z-20 w-[68%] max-w-[420px] rounded-xl border border-background-border shadow-xl md:shadow-[0_40px_80px_rgba(0,0,0,0.6)] object-contain will-change-transform"
         />
       </div>
     )
@@ -390,20 +410,22 @@ function FloatingArtworkLayer({ project }) {
     return (
       <div className="relative w-full h-full flex items-center justify-center">
         <motion.img
+          {...imgProps}
           src={project.images[0]}
           alt={project.displayWord}
-          initial={{ opacity: 0, x: '-16%', y: 12, scale: 0.92 }}
-          animate={{ opacity: 1, x: '-9%', y: '-8%', scale: 1 }}
-          transition={{ duration: 0.95, ease: EASE_EDITORIAL }}
-          className="w-[64%] max-w-[410px] rounded-xl border border-background-border shadow-[0_32px_68px_rgba(0,0,0,0.5)] object-contain will-change-transform"
+          initial={{ opacity: 0, x: '-14%', y: 10, scale: 0.93 }}
+          animate={{ opacity: 1, x: '-8%', y: '-7%', scale: 1 }}
+          transition={{ duration: 0.85, ease: EASE_EDITORIAL }}
+          className="w-[62%] max-w-[410px] rounded-xl border border-background-border shadow-lg md:shadow-[0_32px_68px_rgba(0,0,0,0.5)] object-contain will-change-transform"
         />
         <motion.img
+          {...imgProps}
           src={project.images[1]}
           alt={`${project.displayWord} booking`}
-          initial={{ opacity: 0, x: '28%', y: '34%', scale: 0.88 }}
-          animate={{ opacity: 1, x: '18%', y: '16%', scale: 0.96 }}
-          transition={{ duration: 1.0, delay: 0.08, ease: EASE_EDITORIAL }}
-          className="absolute w-[48%] max-w-[300px] rounded-xl border border-background-border shadow-[0_36px_72px_rgba(0,0,0,0.6)] object-contain z-20 will-change-transform"
+          initial={{ opacity: 0, x: '24%', y: '26%', scale: 0.9 }}
+          animate={{ opacity: 1, x: '16%', y: '15%', scale: 0.96 }}
+          transition={{ duration: 0.9, delay: 0.06, ease: EASE_EDITORIAL }}
+          className="absolute w-[48%] max-w-[300px] rounded-xl border border-background-border shadow-xl md:shadow-[0_36px_72px_rgba(0,0,0,0.6)] object-contain z-20 will-change-transform"
         />
       </div>
     )
@@ -412,50 +434,74 @@ function FloatingArtworkLayer({ project }) {
   return (
     <div className="relative w-full h-full flex items-center justify-center">
       <motion.div
-        initial={{ opacity: 0, y: 40, scale: 0.92, rotateX: 8 }}
-        animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-        transition={{ duration: 0.95, ease: EASE_EDITORIAL }}
-        className="relative w-[78%] max-w-[500px] rounded-2xl overflow-hidden border border-background-border shadow-[0_40px_90px_rgba(0,0,0,0.6)] bg-background-surface will-change-transform"
+        initial={
+          isMobile
+            ? { opacity: 0, y: 26, scale: 0.94 }
+            : { opacity: 0, y: 40, scale: 0.92, rotateX: 8 }
+        }
+        animate={
+          isMobile
+            ? { opacity: 1, y: 0, scale: 1 }
+            : { opacity: 1, y: 0, scale: 1, rotateX: 0 }
+        }
+        transition={{ duration: 0.85, ease: EASE_EDITORIAL }}
+        className="relative w-[84%] sm:w-[78%] max-w-[500px] rounded-2xl overflow-hidden border border-background-border shadow-xl md:shadow-[0_40px_90px_rgba(0,0,0,0.6)] bg-background-surface will-change-transform"
       >
         <motion.img
+          {...imgProps}
           src={project.images[0]}
           alt={project.displayWord}
-          initial={{ scale: 1.09 }}
+          initial={{ scale: 1.06 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 1.7, ease: EASE_EDITORIAL }}
+          transition={{ duration: 1.6, ease: EASE_EDITORIAL }}
           className="w-full h-auto object-cover will-change-transform"
         />
-        {/* Sweeping specular sheen across surface */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ x: '-120%' }}
-          animate={{ x: '220%' }}
-          transition={{ duration: 1.4, delay: 0.2, ease: 'easeInOut' }}
-          className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent"
-        />
+        {!isMobile && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ x: '-120%' }}
+            animate={{ x: '220%' }}
+            transition={{ duration: 1.4, delay: 0.2, ease: 'easeInOut' }}
+            className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent will-change-transform"
+          />
+        )}
       </motion.div>
     </div>
   )
 }
 
-/** Counter-scrolling dual hollow marquee backdrop */
-function KineticMarqueeRibbon({ text }) {
-  const repeated = text.repeat(4)
+/** Counter-scrolling dual marquee (GPU fill on mobile, hollow stroke on desktop) */
+function KineticMarqueeRibbon({ text, isMobile }) {
+  const repeated = text.repeat(isMobile ? 3 : 4)
+  const shift = isMobile ? '-33.333%' : '-25%'
+
   return (
-    <div className="pointer-events-none select-none absolute inset-0 flex flex-col justify-center gap-6 overflow-hidden opacity-90">
+    <div className="pointer-events-none select-none absolute inset-0 flex flex-col justify-center gap-5 md:gap-6 overflow-hidden opacity-90">
       <motion.div
-        animate={{ x: ['0%', '-25%'] }}
+        animate={{ x: ['0%', shift] }}
         transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
-        className="font-serif italic text-[clamp(3.5rem,9vw,7.5rem)] leading-none whitespace-nowrap text-transparent"
-        style={{ WebkitTextStroke: '1px rgba(var(--accent-primary), 0.16)' }}
+        className={`font-serif italic text-[clamp(2.8rem,9vw,7.5rem)] leading-none whitespace-nowrap will-change-transform ${
+          isMobile ? 'text-accent-primary/[0.085]' : 'text-transparent'
+        }`}
+        style={
+          isMobile
+            ? undefined
+            : { WebkitTextStroke: '1px rgba(var(--accent-primary), 0.16)' }
+        }
       >
         {repeated}
       </motion.div>
       <motion.div
-        animate={{ x: ['-25%', '0%'] }}
+        animate={{ x: [shift, '0%'] }}
         transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
-        className="font-serif italic text-[clamp(3.5rem,9vw,7.5rem)] leading-none whitespace-nowrap text-transparent"
-        style={{ WebkitTextStroke: '1px rgba(var(--accent-primary), 0.11)' }}
+        className={`font-serif italic text-[clamp(2.8rem,9vw,7.5rem)] leading-none whitespace-nowrap will-change-transform ${
+          isMobile ? 'text-accent-primary/[0.06]' : 'text-transparent'
+        }`}
+        style={
+          isMobile
+            ? undefined
+            : { WebkitTextStroke: '1px rgba(var(--accent-primary), 0.11)' }
+        }
       >
         {repeated}
       </motion.div>
@@ -463,84 +509,91 @@ function KineticMarqueeRibbon({ text }) {
   )
 }
 
-/** Act 2: Counter-scrolling marquee + 3D floating project exhibition */
-function ActTwoExhibition({ elapsedMs, stageRotateX, stageRotateY, energy }) {
-  const reelElapsed = Math.max(0, elapsedMs - ACT_1_END)
-  const activeIdx = Math.min(EXHIBITION_PROJECTS.length - 1, Math.floor(reelElapsed / REEL_SLOT_MS))
-  const slideElapsed = reelElapsed - activeIdx * REEL_SLOT_MS
-  const project = EXHIBITION_PROJECTS[activeIdx]
+/** Act 2: Counter-scrolling marquee + floating project exhibition */
+function ActTwoExhibition({ stageRotateX, stageRotateY, isMobile }) {
+  const [activeIdx, setActiveIdx] = useState(0)
 
-  const prevIdxRef = useRef(-1)
   useEffect(() => {
-    if (activeIdx !== prevIdxRef.current) {
-      prevIdxRef.current = activeIdx
-      introAudio.playProjectTransition(activeIdx)
-    }
-  }, [activeIdx])
+    introAudio.playProjectTransition(0)
+    let idx = 0
+    const intervalId = setInterval(() => {
+      idx += 1
+      if (idx >= EXHIBITION_PROJECTS.length) {
+        clearInterval(intervalId)
+        return
+      }
+      setActiveIdx(idx)
+      introAudio.playProjectTransition(idx)
+    }, REEL_SLOT_MS)
+
+    return () => clearInterval(intervalId)
+  }, [])
+
+  const project = EXHIBITION_PROJECTS[activeIdx]
 
   return (
     <motion.div
       key="act-2"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
+      exit={{ opacity: 0, scale: 0.985 }}
+      transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
       className="absolute inset-0 flex items-center justify-center overflow-hidden"
-      style={{ perspective: 1400 }}
+      style={isMobile ? undefined : { perspective: 1400 }}
     >
-      <AudioHorizonWave elapsedMs={elapsedMs} energy={energy} />
-
       <motion.div
-        style={{ rotateX: stageRotateX, rotateY: stageRotateY, transformStyle: 'preserve-3d' }}
-        className="relative w-full h-full max-w-[1280px] mx-auto px-6 md:px-14 flex flex-col justify-center"
+        style={
+          isMobile
+            ? undefined
+            : { rotateX: stageRotateX, rotateY: stageRotateY, transformStyle: 'preserve-3d' }
+        }
+        className="relative w-full h-full max-w-[1280px] mx-auto px-5 sm:px-8 md:px-14 flex flex-col justify-center"
       >
-        <AnimatePresence>
+        <AnimatePresence mode="wait">
           <motion.div
             key={project.id}
-            initial={{ opacity: 0, scale: 0.97, y: 18 }}
+            initial={{ opacity: 0, scale: 0.98, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 1.03, y: -18 }}
-            transition={{ duration: 0.62, ease: EASE_EDITORIAL }}
-            className="absolute inset-0 flex flex-col justify-center items-center px-6 md:px-14"
+            exit={{ opacity: 0, scale: 1.02, y: -14 }}
+            transition={{ duration: 0.42, ease: EASE_EDITORIAL }}
+            className="absolute inset-0 flex flex-col justify-center items-center px-5 sm:px-8 md:px-14 will-change-transform"
           >
             {/* Layer 1: Dual counter-scrolling kinetic typography */}
-            <KineticMarqueeRibbon text={project.marquee} />
+            <KineticMarqueeRibbon text={project.marquee} isMobile={isMobile} />
 
-            {/* Layer 2: Floating 3D Mockups */}
-            <div className="relative z-10 w-full h-[290px] sm:h-[360px] md:h-[420px]">
-              <FloatingArtworkLayer project={project} />
+            {/* Layer 2: Floating Mockups */}
+            <div className="relative z-10 w-full h-[260px] sm:h-[340px] md:h-[420px]">
+              <FloatingArtworkLayer project={project} isMobile={isMobile} />
             </div>
 
             {/* Layer 3: Editorial typed caption */}
-            <div className="relative z-30 mt-3 md:mt-5 w-full max-w-[820px] flex flex-col md:flex-row md:items-end justify-between gap-3 border-t border-background-border/60 pt-4">
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-3">
-                  <span className="font-serif italic text-[18px] text-accent-primary">
+            <div className="relative z-30 mt-3 md:mt-5 w-full max-w-[340px] sm:max-w-[540px] md:max-w-[820px] flex flex-col items-center text-center md:flex-row md:items-end md:text-left justify-between gap-2.5 md:gap-3 border-t border-background-border/60 pt-4">
+              <div className="flex flex-col items-center md:items-start gap-1">
+                <div className="flex items-center justify-center md:justify-start gap-2.5 md:gap-3">
+                  <span className="font-serif italic text-[17px] md:text-[18px] text-accent-primary">
                     {project.num}
                   </span>
-                  <h2 className="font-serif text-[26px] md:text-[32px] leading-none text-content-primary">
+                  <h2 className="font-serif text-[24px] sm:text-[28px] md:text-[32px] leading-none text-content-primary">
                     <TypedLine
                       text={project.displayWord}
                       placeholder={project.placeholderTitle}
-                      elapsedMs={slideElapsed}
-                      startMs={90}
+                      startMs={70}
                       msPerChar={34}
                     />
                   </h2>
                 </div>
-                <p className="text-[13.5px] md:text-[15px] text-content-secondary min-h-[22px]">
+                <p className="text-[13px] sm:text-[14px] md:text-[15px] leading-[1.45] text-content-secondary min-h-[38px] md:min-h-[22px] text-balance">
                   <TypedLine
                     text={project.caption}
                     placeholder={project.placeholderCaption}
-                    elapsedMs={slideElapsed}
-                    startMs={360}
-                    msPerChar={17}
+                    startMs={300}
+                    msPerChar={16}
                     showCursor={false}
                   />
                 </p>
               </div>
 
-              <span className="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-content-muted sm:whitespace-nowrap">
+              <span className="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.1em] sm:tracking-[0.16em] text-content-muted sm:whitespace-nowrap text-balance">
                 {project.meta}
               </span>
             </div>
@@ -552,8 +605,9 @@ function ActTwoExhibition({ elapsedMs, stageRotateX, stageRotateY, energy }) {
 }
 
 /** Act 3: Audio-reactive concentric eclipse rings + typed signature */
-function ActThreeEclipse({ elapsedMs, energy }) {
-  const actElapsed = Math.max(0, elapsedMs - ACT_2_END)
+function ActThreeEclipse({ energyMv }) {
+  const outerScale = useTransform(energyMv, [0, 1], [1, 1.14])
+  const innerScale = useTransform(energyMv, [0, 1], [0.84, 0.94])
 
   useEffect(() => {
     introAudio.playSignatureSwell()
@@ -565,29 +619,25 @@ function ActThreeEclipse({ elapsedMs, energy }) {
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
-      className="absolute inset-0 flex flex-col items-center justify-center text-center px-6"
+      transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
+      className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 overflow-hidden"
     >
-      {/* Audio-reactive outer & inner concentric rings */}
       <motion.div
         aria-hidden="true"
-        animate={{ scale: 1 + energy * 0.14, opacity: 0.25 + energy * 0.25 }}
-        transition={{ duration: 0.16, ease: 'easeOut' }}
-        className="pointer-events-none absolute w-[300px] h-[300px] sm:w-[390px] sm:h-[390px] rounded-full border border-accent-primary/45 shadow-[0_0_90px_rgba(227,218,201,0.14)]"
+        style={{ scale: outerScale }}
+        className="pointer-events-none absolute w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] md:w-[390px] md:h-[390px] rounded-full border border-accent-primary/45 opacity-30 md:shadow-[0_0_90px_rgba(227,218,201,0.14)] will-change-transform"
       />
       <motion.div
         aria-hidden="true"
-        animate={{ scale: 0.84 + energy * 0.08, opacity: 0.18 + energy * 0.15 }}
-        transition={{ duration: 0.2, ease: 'easeOut' }}
-        className="pointer-events-none absolute w-[260px] h-[260px] sm:w-[330px] sm:h-[330px] rounded-full border border-dashed border-accent-primary/40"
+        style={{ scale: innerScale }}
+        className="pointer-events-none absolute w-[225px] h-[225px] sm:w-[310px] sm:h-[310px] md:w-[330px] md:h-[330px] rounded-full border border-dashed border-accent-primary/40 opacity-20 will-change-transform"
       />
 
-      <div className="relative z-10 flex flex-col items-center">
-        <h2 className="font-serif italic text-[3.2rem] sm:text-[4.4rem] md:text-[5.5rem] leading-none tracking-tight text-content-primary min-h-[1.1em]">
+      <div className="relative z-10 w-full max-w-[340px] sm:max-w-none mx-auto flex flex-col items-center">
+        <h2 className="font-serif italic text-[clamp(2.4rem,10vw,5.5rem)] leading-none tracking-tight text-content-primary min-h-[1.1em]">
           <TypedLine
             text="rohit arote."
             placeholder="rohit arote."
-            elapsedMs={actElapsed}
             startMs={140}
             msPerChar={48}
           />
@@ -595,16 +645,15 @@ function ActThreeEclipse({ elapsedMs, energy }) {
 
         <motion.div
           initial={{ scaleX: 0 }}
-          animate={{ scaleX: actElapsed > 620 ? 1 : 0 }}
-          transition={{ duration: 0.85, ease: EASE_EDITORIAL }}
-          className="mt-4 h-[1px] w-full max-w-[320px] origin-center bg-gradient-to-r from-transparent via-accent-primary to-transparent"
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.85, delay: 0.62, ease: EASE_EDITORIAL }}
+          className="mt-4 h-[1px] w-full max-w-[240px] sm:max-w-[320px] origin-center bg-gradient-to-r from-transparent via-accent-primary to-transparent will-change-transform"
         />
 
-        <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.26em] text-content-secondary min-h-[18px]">
+        <p className="mt-5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.26em] text-content-secondary min-h-[18px]">
           <TypedLine
             text="Portfolio · Selected Works"
             placeholder="Portfolio"
-            elapsedMs={actElapsed}
             startMs={660}
             msPerChar={24}
             showCursor={false}
@@ -655,18 +704,24 @@ function SoundIcon({ muted }) {
 }
 
 export default function PreLandingIntro({ onRevealStart, onComplete }) {
-  const [elapsedMs, setElapsedMs] = useState(0)
-  const [audioEnergy, setAudioEnergy] = useState(0)
+  const [activeAct, setActiveAct] = useState('act-1')
+  const [displaySec, setDisplaySec] = useState(0)
   const [coords, setCoords] = useState({ x: '0.00', y: '0.00' })
   const [isExiting, setIsExiting] = useState(false)
   const [isMuted, setIsMuted] = useState(true)
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
+  )
 
   const hasExitedRef = useRef(false)
-  const startRef = useRef(null)
-  const elapsedRef = useRef(0)
+  const startTimeRef = useRef(null)
   const exitTimerRef = useRef(null)
 
-  // Interactive 3D camera tilt & spotlight driven by cursor
+  // Audio energy drives MotionValue directly (ZERO React re-renders)
+  const energyMv = useMotionValue(0)
+  const smoothEnergy = useSpring(energyMv, { stiffness: 180, damping: 24 })
+
+  // Interactive 3D camera tilt & spotlight driven by desktop cursor
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
   const spotX = useMotionValue(typeof window !== 'undefined' ? window.innerWidth / 2 : 600)
@@ -679,7 +734,16 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
   const stageRotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5])
   const stageRotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4])
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const mq = window.matchMedia('(max-width: 767px)')
+    const onChange = (e) => setIsMobile(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
   const handlePointerMove = (e) => {
+    if (isMobile || e.pointerType === 'touch') return
     const nx = e.clientX / window.innerWidth - 0.5
     const ny = e.clientY / window.innerHeight - 0.5
     pointerX.set(nx)
@@ -708,11 +772,15 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
     }
   }, [])
 
-  // Preload project visuals
+  // Preload AND decode project visuals so mobile doesn't stall mid-animation
   useEffect(() => {
     PRELOAD_IMAGES.forEach((src) => {
       const img = new Image()
+      img.decoding = 'async'
       img.src = src
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {})
+      }
     })
   }, [])
 
@@ -741,27 +809,42 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [triggerExit])
 
-  // Master rAF clock + real-time audio analyser sampling
+  // Discrete timeline timers (only 3 act switches + 1Hz clock — ZERO per-frame renders)
   useEffect(() => {
-    let rafId
-    const tick = (now) => {
-      if (hasExitedRef.current) return
-      if (startRef.current === null) startRef.current = now
-      const elapsed = now - startRef.current
-      elapsedRef.current = elapsed
-      setElapsedMs(elapsed)
-      const nextEnergy = introAudio.isReady() ? introAudio.getEnergy() : 0
-      setAudioEnergy((prev) => (Math.abs(prev - nextEnergy) > 0.008 ? nextEnergy : prev))
+    startTimeRef.current = performance.now()
+    const t1 = setTimeout(() => setActiveAct('act-2'), ACT_1_END)
+    const t2 = setTimeout(() => setActiveAct('act-3'), ACT_2_END)
+    const t3 = setTimeout(() => triggerExit(), REVEAL_START_MS)
 
-      if (elapsed >= REVEAL_START_MS) {
-        triggerExit()
-        return
-      }
-      rafId = requestAnimationFrame(tick)
+    let sec = 0
+    const secInterval = setInterval(() => {
+      sec = Math.min(12, sec + 1)
+      setDisplaySec(sec)
+    }, 1000)
+
+    return () => {
+      clearTimeout(t1)
+      clearTimeout(t2)
+      clearTimeout(t3)
+      clearInterval(secInterval)
     }
-    rafId = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(rafId)
   }, [triggerExit])
+
+  // Audio-reactive MotionValue sampling ONLY when unmuted (zero React re-renders)
+  useEffect(() => {
+    if (isMuted) {
+      energyMv.set(0)
+      return
+    }
+    let rafId
+    const sample = () => {
+      if (hasExitedRef.current) return
+      energyMv.set(introAudio.isReady() ? introAudio.getEnergy() : 0)
+      rafId = requestAnimationFrame(sample)
+    }
+    rafId = requestAnimationFrame(sample)
+    return () => cancelAnimationFrame(rafId)
+  }, [isMuted, energyMv])
 
   const handleToggleMute = async (e) => {
     e.stopPropagation()
@@ -772,7 +855,7 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
     if (!nextMuted) {
       const ok = await introAudio.unlock()
       if (ok) {
-        const elapsed = elapsedRef.current
+        const elapsed = startTimeRef.current ? performance.now() - startTimeRef.current : 0
         if (elapsed < ACT_1_END) {
           introAudio.playOpeningSound()
         } else if (elapsed < ACT_2_END) {
@@ -789,12 +872,7 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
     }
   }
 
-  const progressPct = Math.min(100, (elapsedMs / REVEAL_START_MS) * 100)
-  const currentSec = String(Math.min(12, Math.floor(elapsedMs / 1000))).padStart(2, '0')
-
-  let activeAct = 'act-1'
-  if (elapsedMs >= ACT_2_END) activeAct = 'act-3'
-  else if (elapsedMs >= ACT_1_END) activeAct = 'act-2'
+  const currentSec = String(displaySec).padStart(2, '0')
 
   return (
     <div
@@ -805,20 +883,24 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
         isExiting ? 'pointer-events-none' : 'pointer-events-auto'
       }`}
     >
-      {/* Split Architectural Shutter Panels */}
+      {/* Split Architectural Shutter Panels (seam border only during exit) */}
       <motion.div
         aria-hidden="true"
         initial={{ y: '0%' }}
         animate={isExiting ? { y: '-100%' } : { y: '0%' }}
         transition={{ duration: EXIT_DURATION_MS / 1000, ease: [0.77, 0, 0.175, 1] }}
-        className="absolute top-0 left-0 right-0 h-1/2 bg-background-default border-b border-accent-primary/25 will-change-transform"
+        className={`absolute top-0 left-0 right-0 h-[50.5%] bg-background-default will-change-transform ${
+          isExiting ? 'border-b border-accent-primary/25' : ''
+        }`}
       />
       <motion.div
         aria-hidden="true"
         initial={{ y: '0%' }}
         animate={isExiting ? { y: '100%' } : { y: '0%' }}
         transition={{ duration: EXIT_DURATION_MS / 1000, ease: [0.77, 0, 0.175, 1] }}
-        className="absolute bottom-0 left-0 right-0 h-1/2 bg-background-default border-t border-accent-primary/25 will-change-transform"
+        className={`absolute bottom-0 left-0 right-0 h-[50.5%] bg-background-default will-change-transform ${
+          isExiting ? 'border-t border-accent-primary/25' : ''
+        }`}
       />
 
       {/* Center horizon light slit when parting */}
@@ -827,7 +909,7 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
         initial={{ scaleX: 0, opacity: 0 }}
         animate={isExiting ? { scaleX: 1, opacity: [0, 0.9, 0] } : { scaleX: 0, opacity: 0 }}
         transition={{ duration: 0.55, ease: EASE_EDITORIAL }}
-        className="pointer-events-none absolute top-1/2 left-0 right-0 h-[1.5px] -translate-y-1/2 bg-gradient-to-r from-transparent via-accent-primary to-transparent z-30"
+        className="pointer-events-none absolute top-1/2 left-0 right-0 h-[1.5px] -translate-y-1/2 bg-gradient-to-r from-transparent via-accent-primary to-transparent z-30 will-change-transform"
       />
 
       {/* Foreground Stage */}
@@ -836,7 +918,7 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
         transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
         className="relative z-10 w-full h-full flex flex-col justify-between text-content-primary"
       >
-        {/* Interactive cursor magnetic glow */}
+        {/* Interactive cursor magnetic glow (desktop only) */}
         <motion.div
           aria-hidden="true"
           style={{
@@ -845,26 +927,31 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
             translateX: '-50%',
             translateY: '-50%',
           }}
-          className="pointer-events-none fixed top-0 left-0 w-[420px] h-[420px] rounded-full bg-accent-primary/[0.065] blur-[100px]"
+          className="hidden md:block pointer-events-none fixed top-0 left-0 w-[420px] h-[420px] rounded-full bg-accent-primary/[0.065] blur-[100px]"
         />
 
-        {/* Subtle grain overlay */}
+        {/* Subtle grain overlay (desktop only to avoid expensive mobile SVG filter repaints) */}
         <div
-          className="absolute inset-0 pointer-events-none opacity-[0.04]"
+          className="hidden md:block absolute inset-0 pointer-events-none opacity-[0.04]"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
           }}
         />
 
-        {/* Top hairline progress */}
-        <div className="relative z-20 w-full h-[2px] bg-background-border/40">
-          <div className="h-full bg-accent-primary" style={{ width: `${progressPct}%` }} />
+        {/* Top hairline progress (pure GPU scaleX, zero React re-renders) */}
+        <div className="relative z-20 w-full h-[2px] bg-background-border/40 overflow-hidden">
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: REVEAL_START_MS / 1000, ease: 'linear' }}
+            className="h-full w-full origin-left bg-accent-primary will-change-transform"
+          />
         </div>
 
         {/* Top editorial bar */}
-        <header className="relative z-20 flex items-center justify-between px-6 md:px-14 pt-6 md:pt-8">
+        <header className="relative z-20 flex items-center justify-between px-5 sm:px-8 md:px-14 pt-5 sm:pt-6 md:pt-8">
           <div className="flex items-center gap-4">
-            <span className="font-serif italic text-[24px] md:text-[28px] text-content-primary tracking-tight">
+            <span className="font-serif italic text-[22px] sm:text-[26px] md:text-[28px] text-content-primary tracking-tight">
               rohit.
             </span>
             <span className="hidden md:inline-block font-mono text-[10px] tracking-[0.16em] text-content-muted">
@@ -872,14 +959,14 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-3 md:gap-4">
+          <div className="flex items-center gap-2.5 md:gap-4">
             <button
               type="button"
               onClick={handleToggleMute}
               aria-label={isMuted ? 'Unmute intro audio' : 'Mute intro audio'}
               aria-pressed={!isMuted}
               title={isMuted ? 'Unmute sound' : 'Mute sound'}
-              className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-background-border bg-background-surface/60 backdrop-blur-md text-content-secondary hover:text-content-primary hover:border-content-primary/30 transition-colors cursor-pointer"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-background-border bg-background-surface/70 md:backdrop-blur-md text-content-secondary hover:text-content-primary hover:border-content-primary/30 transition-colors cursor-pointer"
             >
               <SoundIcon muted={isMuted} />
             </button>
@@ -898,54 +985,60 @@ export default function PreLandingIntro({ onRevealStart, onComplete }) {
         <div className="relative z-20 flex-1 w-full">
           <AnimatePresence>
             {activeAct === 'act-1' && (
-              <ActOneExperimental key="act-1" elapsedMs={elapsedMs} energy={audioEnergy} />
+              <ActOneExperimental
+                key="act-1"
+                energyMv={smoothEnergy}
+                isMobile={isMobile}
+              />
             )}
             {activeAct === 'act-2' && (
               <ActTwoExhibition
                 key="act-2"
-                elapsedMs={elapsedMs}
                 stageRotateX={stageRotateX}
                 stageRotateY={stageRotateY}
-                energy={audioEnergy}
+                isMobile={isMobile}
               />
             )}
             {activeAct === 'act-3' && (
-              <ActThreeEclipse key="act-3" elapsedMs={elapsedMs} energy={audioEnergy} />
+              <ActThreeEclipse key="act-3" energyMv={smoothEnergy} />
             )}
           </AnimatePresence>
         </div>
 
-        {/* Bottom minimalist chapter strip */}
-        <footer className="relative z-20 px-6 md:px-14 pb-7 md:pb-9 flex items-center justify-between gap-6">
+        {/* Bottom minimalist chapter strip (pure GPU scaleX, zero React re-renders) */}
+        <footer className="relative z-20 px-5 sm:px-8 md:px-14 pb-6 sm:pb-7 md:pb-9 flex items-center justify-between gap-4 sm:gap-6">
           <div className="flex items-center gap-2 sm:gap-3 flex-1 max-w-[460px]">
-            {['Draft', 'Synapse', 'YouTube', 'Flowpay', 'Careplus'].map((label, idx) => {
-              const segmentStart = idx === 0 ? 0 : ACT_1_END + (idx - 1) * REEL_SLOT_MS
-              const segmentEnd = idx === 0 ? ACT_1_END : segmentStart + REEL_SLOT_MS
-              const pct =
-                elapsedMs <= segmentStart
-                  ? 0
-                  : elapsedMs >= segmentEnd
-                    ? 100
-                    : ((elapsedMs - segmentStart) / (segmentEnd - segmentStart)) * 100
-
+            {CHAPTER_SEGMENTS.map((seg, idx) => {
+              const isActive =
+                (idx === 0 && activeAct === 'act-1') ||
+                (idx > 0 && activeAct === 'act-2')
               return (
-                <div key={label} className="flex-1 flex flex-col gap-1.5">
+                <div key={seg.label} className="flex-1 flex flex-col gap-1.5">
                   <span
                     className={`hidden sm:block text-[9.5px] tracking-[0.12em] uppercase transition-colors duration-300 ${
-                      pct > 0 && pct < 100 ? 'text-content-primary' : 'text-content-muted'
+                      isActive ? 'text-content-primary' : 'text-content-muted'
                     }`}
                   >
-                    {label}
+                    {seg.label}
                   </span>
                   <div className="h-[2px] w-full bg-background-border/60 rounded-full overflow-hidden">
-                    <div className="h-full bg-accent-primary" style={{ width: `${pct}%` }} />
+                    <motion.div
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{
+                        delay: seg.start / 1000,
+                        duration: seg.duration / 1000,
+                        ease: 'linear',
+                      }}
+                      className="h-full w-full origin-left bg-accent-primary will-change-transform"
+                    />
                   </div>
                 </div>
               )
             })}
           </div>
 
-          <span className="font-mono text-[11px] tabular-nums tracking-[0.14em] text-content-secondary">
+          <span className="font-mono text-[10.5px] sm:text-[11px] tabular-nums tracking-[0.12em] sm:tracking-[0.14em] text-content-secondary whitespace-nowrap">
             00:{currentSec} / 00:12
           </span>
         </footer>
