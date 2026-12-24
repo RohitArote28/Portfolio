@@ -152,7 +152,7 @@ export default function AboutPage() {
     <div className="bg-transparent min-h-screen text-content-primary pt-32 pb-24 relative overflow-hidden">
       <Helmet>
         <title>About — {PERSONAL.name} | {PERSONAL.title}</title>
-        <meta name="description" content={`Read about ${PERSONAL.name} — product designer and computer engineering student.`} />
+        <meta name="description" content={`Read about ${PERSONAL.name} — product designer and 2026 Computer Engineering graduate open to full-time roles.`} />
       </Helmet>
 
       {/* —— 1. Hero Section —— */}
@@ -308,13 +308,13 @@ export default function AboutPage() {
                 Hello
               </span>
               <p className="text-[14px] leading-[1.65] text-content-secondary">
-                I'm {PERSONAL.name.split(' ')[0]}, a self-taught UI/UX Designer and Computer Engineering student passionate about solving real-world problems through thoughtful design.
+                I'm {PERSONAL.name.split(' ')[0]}, a UI/UX Designer and 2026 Computer Engineering graduate passionate about solving real-world problems through thoughtful design. I'm currently open for full-time Product Design and UI/UX roles.
               </p>
               <p className="text-[14px] leading-[1.65] text-content-secondary">
                 Over the past few years, I've focused on building complete product experiences — from understanding users and defining product strategy to designing polished interfaces and reusable design systems. Every project has helped me strengthen my ability to balance user needs with business goals.
               </p>
               <p className="text-[14px] leading-[1.65] text-content-secondary">
-                My recent work Synapse Mood based Music Apps, social platforms, fintech, and healthcare, where I transform complex workflows into simple, user-centered digital experiences.
+                My recent work spans music discovery (Synapse), social platforms, fintech, and healthcare — transforming complex workflows into simple, user-centered digital experiences.
               </p>
             </motion.div>
 

@@ -6,9 +6,12 @@ import { lazy, Suspense, useState, useCallback, useEffect } from 'react'
 import MainLayout from './layouts/MainLayout'
 import PageTransition from './components/ui/PageTransition/PageTransition'
 import PreLandingIntro from './components/sections/PreLanding/PreLandingIntro'
+import HomePage from './pages/Home/HomePage'
+
+// Temporarily disabled so recruiters land directly on the hero & projects
+const SHOW_PRE_LANDING_INTRO = false
 
 // Lazy loaded dynamically to optimize JS bundle sizing
-const HomePage = lazy(() => import('./pages/Home/HomePage'))
 const SynapsePage = lazy(() => import('./pages/CaseStudy/SynapsePage'))
 const YoutubeReimaginedPage = lazy(() => import('./pages/CaseStudy/YoutubeReimaginedPage'))
 const FlowpayDashboardPage = lazy(() => import('./pages/CaseStudy/FlowpayDashboardPage'))
@@ -23,16 +26,19 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
  */
 function AppRoutes() {
   const location = useLocation()
-  const [showIntro, setShowIntro] = useState(() => location.pathname === '/')
-  const [portfolioReady, setPortfolioReady] = useState(() => location.pathname !== '/')
+  const [showIntro, setShowIntro] = useState(
+    () => SHOW_PRE_LANDING_INTRO && location.pathname === '/'
+  )
+  const [portfolioReady, setPortfolioReady] = useState(
+    () => !SHOW_PRE_LANDING_INTRO || location.pathname !== '/'
+  )
 
-  // Warm HomePage + ProjectsSection chunks during the pre-landing animation
+  // Warm ProjectsSection chunk immediately (and during the intro if enabled)
   useEffect(() => {
-    if (showIntro) {
-      import('./pages/Home/HomePage')
+    if (showIntro || location.pathname === '/') {
       import('./components/sections/Projects/ProjectsSection')
     }
-  }, [showIntro])
+  }, [showIntro, location.pathname])
 
   const handleRevealStart = useCallback(() => {
     setPortfolioReady(true)

@@ -18,7 +18,7 @@ export const PROJECTS = [
   {
     id: 'youtube',
     slug: 'youtube-reimagined',
-    title: 'Youtube Reimagined',
+    title: 'YouTube Reimagined',
     description:
       'Redesigned the YouTube experience by improving comment discovery, moderation, and community engagement through AI-assisted features.',
     tags: ['90% Task Success', '29% Faster'],
